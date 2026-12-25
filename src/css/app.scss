@@ -1,0 +1,100 @@
+@import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
+@import '@fontsource-variable/sofia-sans-semi-condensed/wght.css';
+@import '@fontsource-variable/vollkorn/wght.css';
+@import '@fontsource-variable/vollkorn/wght-italic.css';
+
+/* Night is the harbour after dark. Morning is fog with the ink still wet. */
+:root {
+  --display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --ui: 'Sofia Sans Semi Condensed Variable', 'Arial Narrow', sans-serif;
+  --prose: 'Vollkorn Variable', Georgia, serif;
+  --taxi: #ebc04a;
+  --taxi-ink: #14262f;
+  --lipstick: #b8324a;
+  --prose-size: 1.1875rem;
+}
+body.body--dark {
+  --page: #0e222c;
+  --surface: #17313d;
+  --line: #2f4d5a;
+  --text: #dfe7e4;
+  --muted: #9db2b6;
+  --mark: #ebc04a;
+  --alarm: #f0808f;
+  --calm: #8fcdb2;
+  --water: #0a1a22;
+  --land: #1d3d4a;
+  --land-far: #15303b;
+  --street: #2c5261;
+  --park: #22503f;
+  --trail: #e0566c;
+  --sky-1: #12303d; --sky-2: #1a4250; --city-1: #1b4553; --city-2: #0f2a36; --sea: #0b1c25; --hull: #0a171e; --hull-lit: #24505f; --lamp: #ebc04a; --figure: #060f14;
+}
+body.body--light {
+  --page: #d5dedd;
+  --surface: #e6edeb;
+  --line: #a9babb;
+  --text: #12262f;
+  --muted: #43595f;
+  --mark: #7c2035;
+  --alarm: #a0243c;
+  --calm: #1f6249;
+  --water: #b4c7ca;
+  --land: #e3eae8;
+  --land-far: #cbd7d6;
+  --street: #bccbcb;
+  --park: #b9d0bf;
+  --trail: #b8324a;
+  --sky-1: #d5dedd; --sky-2: #c3d0d1; --city-1: #afc1c3; --city-2: #8fa7ab; --sea: #7d989d; --hull: #1f3e4a; --hull-lit: #47707e; --lamp: #f0cb5c; --figure: #0f222a;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-size: 1.0625rem;
+  -webkit-font-smoothing: antialiased;
+}
+body.body--dark, body.body--light { background: var(--page); color: var(--text); }
+.q-layout { background: transparent; }
+
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 0.95; letter-spacing: 0; text-wrap: balance; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+ul, ol { list-style: none; }
+
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.q-focus-helper { display: none; }
+.q-btn { line-height: 1.2; }
+.q-btn .q-icon { font-size: 24px; }
+.q-btn:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+.main-btn {
+  background: var(--taxi) !important;
+  color: var(--taxi-ink) !important;
+  min-height: 52px;
+  padding: 8px 24px;
+  font-size: 1.1875rem;
+  transition: background-color .15s;
+  &:hover { background: #f5d16a !important; }
+}
+.quiet-btn {
+  color: var(--text) !important;
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  &:hover { border-color: var(--mark); }
+}
+.icon-btn { color: var(--text); min-width: 44px; min-height: 44px; }
+
+.muted { color: var(--muted); }
+.sheet { background: var(--surface); color: var(--text); border-radius: 0 !important; box-shadow: none !important; }
+
+.q-dialog__backdrop { background: rgb(6 15 20 / .72); }
+.q-dialog__inner--right { padding: 0 !important; > div { height: 100%; max-height: 100% !important; } }
+.q-notification { border-radius: 0; font-size: 1.0625rem; }
+.q-field__control { border-radius: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
