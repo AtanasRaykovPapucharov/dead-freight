@@ -9,6 +9,7 @@ export default {
       `#f.dutch_turned# Somebody had pushed a note under my door, unsigned: "Gates open. I'm sick."`,
       `#f.hattie# Hattie sent a boy over with a sandwich and one line: "Seven columns. Midnight. Don't make me fill it with the crossword."`,
       `#f.lena_ready# Lena left a message of a single word. She'd said it in eight languages, to be sure I'd get it: "Ready."`,
+      `#s.j_pub_no# My pass to the building had run out that morning. Hattie had me down with the doorman as the plumber.`,
       `#f.air# Walt Pruitt had left a cigar on my desk, and a note: "Nine thirty. The door's open. Don't be late like me."`,
       `#f.ruby_saved# Ruby was asleep on the couch under my trench coat with her fists beneath her chin, like a child guarding something.`,
       `#f.ruby_dead# A green silk scarf was hanging on the chair. I couldn't move it and I couldn't look at it.`,

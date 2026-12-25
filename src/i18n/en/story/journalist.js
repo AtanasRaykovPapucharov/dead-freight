@@ -16,7 +16,7 @@ export default {
     b: [
       `The log was kept in the hand of a man who believes that some day somebody's going to check.`,
       `note> NOV. 24. T. REESE, RED HOOK, BROOKLYN. TO MR. {last}, PERSONAL. REGISTERED. RECEIVED BY: W. P.`,
-      `I read it three times. Tommy Reese hadn't written to the paper. He'd written to me. Three weeks ago, when he still had something to hold a pen with.`,
+      `I read it three times. Tommy Reese hadn't written to the paper. He'd written to me. Three weeks ago, when he still had something to hold a pencil with.`,
       `W. P. Walt Pruitt. The star of page three, the voice on the radio Thursday nights, the man who taught me to ask who's paying. Godfather to my first byline.`,
       `ozzie> Is it bad?`,
       `me> Depends when you ask me, Ozzie. Three weeks ago it wouldn't have been.`

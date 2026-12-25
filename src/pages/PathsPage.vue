@@ -83,7 +83,7 @@ const turns = computed(() => game.s.log
   .filter((e) => e.index >= 0 && !scenes[e.scene].hub && scenes[e.scene].choices.length > 1)
   .map((e) => {
     const rest = scenes[e.scene].choices.map((c, index) => ({ ...c, index })).filter((c) => c.index !== e.index)
-    const open = rest.filter((c) => test(game.s, c.if) || library.taken[`${e.scene}:${c.index}`])
+    const open = rest.filter((c) => (e.open ? e.open.includes(c.index) : test(game.s, c.if)) || library.taken[`${e.scene}:${c.index}`])
     return {
       scene: e.scene,
       text: choiceText(e.scene, e.index),

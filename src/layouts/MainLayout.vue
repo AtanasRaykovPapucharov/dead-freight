@@ -31,7 +31,7 @@ const mood = computed(() => (route.name === 'play' && game.scene?.mood) || 'rain
 watch(() => (route.name === 'play' && game.s?.loc) || 'office', sound.setPlace, { immediate: true })
 
 // A new version was downloaded in the background.
-window.addEventListener('df:update', () => $q.notify({
-  message: t('settings.update'), color: 'secondary', timeout: 0, actions: [{ label: t('settings.reload'), color: 'primary', noCaps: true, handler: () => location.reload() }]
+window.addEventListener('df:update', (e) => $q.notify({
+  message: t('settings.update'), color: 'secondary', timeout: 0, actions: [{ label: t('settings.reload'), color: 'primary', noCaps: true, handler: e.detail }]
 }))
 </script>

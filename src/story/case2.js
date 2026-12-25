@@ -30,7 +30,7 @@ export default {
   k_pens: { loc: 'pens', mood: 'smoke', choices: [roll('charm', 8, 'k_pens_ok', 'k_pens_no'), go('k_pens_ok', { if: 'money>=20', fx: { money: -20 } })] },
   k_pens_ok: { loc: 'pens', mood: 'smoke', fx: { clue: ['ink'] }, choices: back },
   k_pens_no: { loc: 'pens', mood: 'smoke', choices: back },
-  k_harlem: { loc: 'harlem', mood: 'rain', fx: { clue: ['specimen'] }, choices: [go('k_harlem_tea', { if: 'w.ruby_alive' }), go('hub')] },
+  k_harlem: { loc: 'harlem', mood: 'rain', fx: { clue: ['specimen'] }, choices: [go('k_harlem_tea', { if: '!w.ruby_dead' }), go('hub')] },
   k_harlem_tea: { loc: 'harlem', mood: 'rain', fx: { luck: 1, trust: { ruby: 1 } }, choices: back },
   k_vivian: { loc: 'prison', mood: 'smoke', fx: { clue: ['numbers'], trust: { vivian: 1 } }, choices: back },
   k_lena: { loc: 'un', mood: 'fog', fx: { clue: ['grammar'], trust: { lena: 1 } }, choices: back },
@@ -82,9 +82,11 @@ export default {
   k_clock_ok: { loc: 'grand', mood: 'smoke', fx: { flag: ['mina_safe'], luck: 1 }, choices: [go('k_court')] },
   k_clock_bad: { loc: 'grand', mood: 'smoke', fx: { hp: -3 }, choices: [go('k_court')] },
 
+  // The order of these choices matches k_court.c in both languages.
   k_court: { act: 4, loc: 'court', mood: 'smoke', at: ['mon', '10:00'], choices: [
     go('k_c1_ok', { if: 'c.specimen' }),
-    go('k_c1_ok', { if: 'c.pencil | c.ink | c.enlarged' }),
+    go('k_c1_ok', { if: 'c.pencil | c.ink' }),
+    go('k_c1_ok', { if: 'c.enlarged' }),
     go('k_c1_ok', { if: 'c.numbers | c.grammar' }),
     roll('nerve', 9, 'k_c1_ok', 'k_c1_no')
   ] },

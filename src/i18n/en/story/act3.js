@@ -274,7 +274,7 @@ export default {
     b: [
       `At night the Brooklyn Bridge is a cathedral for people who don't believe. The cables climbed into the fog and stopped there.`,
       `Vivian was standing under the first arch with a small suitcase. No veil, no makeup, a plain gray coat. She looked like a girl from Red Hook waiting for the last trolley.`,
-      `vivian> Tomorrow night at ten there's a plane to Lisbon from Idlewild. The consul will be on it with a suitcase from the Daybreak Fund. Two million. I'm supposed to go with him. Thorne thinks I'll be going only that far.`,
+      `vivian> Tonight at ten there's a plane to Lisbon from Idlewild. The consul will be on it with a suitcase from the Daybreak Fund. Two million. I'm supposed to go with him. Thorne thinks I'll be going only that far.`,
       `me> And after that?`,
       `vivian> After that I'll be something they counted that isn't there.`,
       `She opened the suitcase. Under a folded nightgown lay a black book and a packet of letters.`,
@@ -293,7 +293,7 @@ export default {
       `vivian> I've been checking other people's figures all my life. You're the first one that doesn't come out. I can't see where your profit is.`,
       `me> Neither can I. You get used to it.`,
       `She gave me the book and the letters. Her hands stayed out a moment longer, as if they didn't know what empty hands were for.`,
-      `vivian> I have to get into that car tomorrow or they'll know. But if you're at the airport, {last}, and if you call me… I might turn around.`,
+      `vivian> I have to get into that car tonight or they'll know. But if you're at the airport, {last}, and if you call me… I might turn around.`,
       `She started back toward Manhattan. In the middle of the bridge she stopped, took off her wedding ring, and dropped it over the rail. There wasn't any splash. It was too far down.`
     ],
     c: [`I've got a president's career in my hands. It weighs about two pounds.`]
@@ -304,7 +304,7 @@ export default {
       `She stepped back exactly as far as I'd stepped forward.`,
       `vivian> No. I'm sorry. For a moment I thought I could work this one out too.`,
       `She shut the suitcase. The locks clicked one after the other, like the last two words of a conversation.`,
-      `vivian> If you see me at the airport tomorrow, don't call me by name. I might turn around.`,
+      `vivian> If you see me at the airport tonight, don't call me by name. I might turn around.`,
       `The fog took her in fifteen steps. I counted them. I'd learned it from her.`
     ],
     c: [`Stand there until it's too cold for foolishness.`]
@@ -317,7 +317,7 @@ export default {
       `vivian> Two million and two tickets. Nobody will look for us, {last}. They'll think we killed each other over the suitcase.`,
       `me> What about the children in Porto Sale?`,
       `She put a finger on my lips. It was ice, the same as the first night.`,
-      `vivian> Don't ask me about them. Please. Not you. Just come tomorrow at ten. Or don't come. But don't come with the face you have on now.`
+      `vivian> Don't ask me about them. Please. Not you. Just come tonight at ten. Or don't come. But don't come with the face you have on now.`
     ],
     c: [`Watch her go. I'm holding a ticket to Lisbon in another man's name.`]
   }

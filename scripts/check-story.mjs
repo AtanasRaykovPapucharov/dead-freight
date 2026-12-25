@@ -30,7 +30,7 @@ for (const [id, scene] of Object.entries(scenes)) {
     try { test(probe, a.cond) } catch (e) { errors.push(`${id}: ${e.message}`) }
   })
   for (const t of [bg, en]) for (const s of [t.t, ...t.b, ...t.c.flat()]) {
-    if (/[@|]/.test(s)) errors.push(`${id}: reserved character in "${s.slice(0, 40)}"`)
+    if (/[@|]/.test(parseBlock(s).text)) errors.push(`${id}: reserved character in "${s.slice(0, 40)}"`)
     if (/\{(?!first\}|last\})/.test(s)) errors.push(`${id}: unknown placeholder`)
   }
 }
@@ -41,6 +41,15 @@ const flags = new Set(Object.values(scenes).flatMap((s) => s.fx?.flag || []))
 const used = JSON.stringify(Object.values(scenes).map((s) => s.choices)) + JSON.stringify(langs.bg)
 for (const f of flags) if (!used.includes(`f.${f}`)) errors.push(`flag ${f} is set but never remembered`)
 for (const [, id] of used.matchAll(/[#!& ]s\.(\w+)/g)) if (!scenes[id]) errors.push(`condition s.${id}: no such scene`)
+
+const { PLACES } = await import('../src/audio/places.js')
+const map = JSON.parse((await import('node:fs')).readFileSync(new URL('../src/data/newyork.json', import.meta.url)))
+const ui = { bg: (await import('../src/i18n/bg/ui.js')).default, en: (await import('../src/i18n/en/ui.js')).default }
+for (const s of Object.values(scenes)) {
+  for (const loc of [...(typeof s.loc === 'object' ? Object.values(s.loc) : [s.loc]), ...s.choices.map((c) => c.lead)].filter(Boolean)) {
+    if (!map.points[loc] || !PLACES[loc] || !ui.bg.place[loc] || !ui.en.place[loc]) errors.push(`place ${loc} lacks a point, a sound or a name`)
+  }
+}
 
 const GAMES = +(process.argv[2] || 6000)
 const seen = new Set()
@@ -53,6 +62,11 @@ function play (s) {
     if (++n > 90) { errors.push('endless game'); break }
     seen.add(s.scene)
     const opts = available(s)
+    for (const o of opts) {
+      if (o.index < 0 || o.route) continue
+      const raw = langs.bg[s.scene].c[o.index]
+      if (Array.isArray(raw) && !raw.some((v) => test(s, parseBlock(v).cond))) errors.push(`${s.scene}: choice ${o.index} can come up without a text`)
+    }
     if (!opts.length) { errors.push(`stuck in ${s.scene}`); break }
     let pick = opts[Math.floor(Math.random() * opts.length)]
     if (['end_florida', 'kend_silence'].includes(pick.to) && opts.length > 1 && Math.random() < 0.7) pick = opts.find((o) => o !== pick)

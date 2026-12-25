@@ -318,7 +318,7 @@ export const scenes = {
       go('j3_radio', { lead: 'radio', if: 'rep & f.air | rep & f.decoy' })
     ] },
 
-  f_pier: { loc: 'pier', mood: 'snow', choices: [
+  f_pier: { loc: 'pier', mood: 'snow', at: ['thu', '22:30'], choices: [
     go('f_raid', { if: 'f.ally' }),
     go('f_crate', { if: 'f.dutch_turned' }),
     roll('street', 10, 'f_crate', 'f_dutch'),
@@ -340,7 +340,7 @@ export const scenes = {
   f_raid: { loc: 'pier', mood: 'snow', fx: { clue: ['rifles'], flag: ['stopped'] }, choices: [go('a4_dawn')] },
   f_sunk: { loc: 'pier', mood: 'snow', fx: { clue: ['rifles'], flag: ['stopped'] }, choices: [go('a4_dawn')] },
 
-  f_air: { loc: 'idlewild', mood: 'snow', choices: [
+  f_air: { loc: 'idlewild', mood: 'snow', at: ['thu', '21:45'], choices: [
     go('f_vivian'),
     roll('fists', 9, 'f_suitcase', 'f_air_lost', { gun: true }),
     go('end_lisbon', { if: 'f.lisbon' })
@@ -357,7 +357,7 @@ export const scenes = {
   f_suitcase: { loc: 'idlewild', mood: 'snow', fx: { clue: ['suitcase'], hp: -1 }, choices: [go('a4_dawn')] },
   f_air_lost: { loc: 'idlewild', mood: 'snow', fx: { hp: -3 }, choices: [go('a4_dawn')] },
 
-  f_press: { loc: 'courier', mood: 'smoke', choices: [
+  f_press: { loc: 'courier', mood: 'smoke', at: ['thu', '23:50'], choices: [
     go('f_roll', { if: 'f.hattie' }),
     go('f_umbrella', { if: 'c.witness' }),
     roll('nerve', 10, 'f_roll', 'f_injunction'),
@@ -367,7 +367,7 @@ export const scenes = {
   f_roll: { loc: 'courier', mood: 'smoke', fx: { flag: ['printed'] }, choices: [go('a4_dawn')] },
   f_injunction: { loc: 'courier', mood: 'smoke', fx: { hp: -1 }, choices: [go('a4_dawn')] },
 
-  f_un: { loc: 'un', mood: 'snow', choices: [
+  f_un: { loc: 'un', mood: 'snow', at: ['thu', '21:00'], choices: [
     go('f_un_read'),
     roll('nerve', 9, 'f_un_you', 'f_un_cut')
   ] },

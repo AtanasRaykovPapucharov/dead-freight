@@ -33,7 +33,7 @@ export default defineConfig(() => ({
     injectPWAMetaTags: false,
     extendPWAGenerateSWOptions (cfg) {
       cfg.maximumFileSizeToCacheInBytes = 4 * 1024 * 1024 // everything, so the whole game plays offline
-      cfg.skipWaiting = true
+      cfg.skipWaiting = false // the player decides when to switch, see src-pwa/register-sw.js
       cfg.clientsClaim = true
     }
   }

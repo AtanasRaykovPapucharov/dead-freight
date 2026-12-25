@@ -27,7 +27,7 @@ export default {
   j_pub_ok: { loc: L, mood: 'smoke', fx: { clue: ['mortgage'], luck: 1 }, choices: [go('a3_car')] },
   j_pub_no: { loc: L, mood: 'smoke', fx: { heat: 1 }, choices: [go('a3_car')] },
 
-  j3_radio: { loc: 'radio', mood: 'snow', choices: [
+  j3_radio: { loc: 'radio', mood: 'snow', at: ['thu', '21:28'], choices: [
     go('j3_air', { if: 'f.air' }),
     roll('street', 9, 'j3_air', 'j3_cut'),
     roll('charm', 9, 'j3_air', 'j3_cut')

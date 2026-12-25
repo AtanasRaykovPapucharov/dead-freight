@@ -4,7 +4,7 @@ export default {
     b: [
       `April 1954. The snow had left without saying goodbye, and the rain took the city back like a tenant who'd never turned in his key.`,
       `#w.fell# Warren Haldane wasn't a senator anymore, but he was still rich, and the rich appeal. Monday at ten the court at Foley Square was going to decide if the case against him would go on at all.`,
-      `#!w.fell# Warren Haldane was still a senator, and he was suing me for libel. Monday at ten, at Foley Square, a judge was going to say out loud which of us was the liar.`,
+      `#!w.fell# Warren Haldane was still a senator, and he was suing me for libel, for telling it to anybody who'd listen. Monday at ten, at Foley Square, a judge was going to say out loud which of us was the liar.`,
       `Miss Edith Abel came in without an umbrella. Twenty-six years at Continental Maritime Trust had taught her not to make puddles, so she stood on the mat and dripped exactly on that.`,
       `abel> Forgive my coming like this. I've had a letter, Mr. {last}. Today, in the regular mail.`,
       `me> Who from?`,
@@ -57,7 +57,7 @@ export default {
     c: [
       `Green-Wood Cemetery. Miss Abel says somebody else is bringing Tommy violets.`,
       `A pen shop on Fourth Avenue. Ink has a father.`,
-      [`#w.ruby_alive# Harlem. Ruby keeps his real letters.`, `Harlem. Ruby's room is still locked up, and the landlady's got a key.`],
+      [`#!w.ruby_dead & w.ruby# Harlem. Ruby keeps his real letters.`, `#!w.ruby_dead# Harlem. Tommy has a sister who sings, and I never did find her in December.`, `Harlem. Ruby's room is still locked up, and the landlady's got a key.`],
       `The women's prison in Greenwich Village. Vivian reads numbers the way other people read faces.`,
       `The United Nations. Lena Markova can hear an accent in a comma.`
     ]
@@ -142,12 +142,15 @@ export default {
     t: `The tin with the real ones`,
     b: [
       `135th Street. The trumpet player behind the wall had come along. He was playing tunes now.`,
-      `#w.ruby_alive# ruby> {last}. I told you not to come with news.`,
-      `#w.ruby_alive# me> I came with a question.`,
-      `#w.ruby_alive# She read the letter in the doorway. She didn't cry and she didn't shout. She just folded it and gave it back to me with two fingers, the same way Miss Abel had carried it in.`,
-      `#w.ruby_alive# ruby> That's not him. He never once made me ashamed of him.`,
-      `#!w.ruby_alive# The landlady unlocked it and stayed at the door. The room was tidy. The chair creaked even with nobody in it. The two drawings of ships were still on the wall, and one of them was still smiling.`,
-      `#!w.ruby_alive# voice> The rent's paid through summer. Some club pays it. I don't ask.`,
+      `#!w.ruby_dead & w.ruby# ruby> {last}. I told you not to come with news.`,
+      `#!w.ruby_dead & w.ruby# me> I came with a question.`,
+      `#!w.ruby_dead & !w.ruby# A woman with red hair and a green scarf opened the door. She looked me over the way you look over mail that's come late.`,
+      `#!w.ruby_dead & !w.ruby# ruby> You're the one who spent all December digging around about my brother. Ruby Reese. I was wondering when it'd occur to you there was somebody to ask.`,
+      `#!w.ruby_dead & !w.ruby# me> I'm late. I'm sorry. Would you take a look at this?`,
+      `#!w.ruby_dead# She read the letter in the doorway. She didn't cry and she didn't shout. She just folded it and gave it back to me with two fingers, the same way Miss Abel had carried it in.`,
+      `#!w.ruby_dead# ruby> That's not him. He never once made me ashamed of him.`,
+      `#w.ruby_dead# The landlady unlocked it and stayed at the door. The room was tidy. The chair creaked even with nobody in it. The two drawings of ships were still on the wall, and one of them was still smiling.`,
+      `#w.ruby_dead# voice> The rent's paid through summer. Some club pays it. I don't ask.`,
       `In the tea tin were thirty-one letters. Real ones. In indelible pencil, with spelling mistakes, always the same ones. And the figures: Tommy put a bar through his sevens so nobody would take one for a one. The habit of a man who counts other people's money.`,
       `In Tuesday's letter there were two sevens. No bars.`
     ],
@@ -183,6 +186,9 @@ export default {
   k_lena: {
     t: `Foreign syntax`,
     b: [
+      `#!w.met_lena# Hattie had recommended her: an interpreter with a silver pin in her hair who could tell from one comma where a person came from.`,
+      `#w.lena_cut# After that evening in the hall they'd moved her out of the booth and down to the basement, with the speeches nobody reads. She said it was quieter there, and more honest.`,
+      `#w.world# She didn't translate speeches anymore. You can't go back to being only a voice once you've been a person. But they still kept her table for her in the cafeteria.`,
       `Lena Markova read the letter once to herself and once aloud, without sound, with only her lips.`,
       `lena> Who translated it?`,
       `me> Nobody. It was written in English.`,
@@ -343,7 +349,7 @@ export default {
     b: [
       `I sat there a long time. He talked about paper, about Vienna, about how the sparrows were the only ones who came in here without documents and nobody sent them back.`,
       `He didn't say anything about Tommy. When I mentioned an umbrella his face closed, quietly, like a drawer with good hardware.`,
-      `fein> Your boat is at five, Mr. {last}. After that the people here forget anyone came.`,
+      `fein> Your boat leaves soon, Mr. {last}. After that the people here forget anyone came.`,
       `At the door I looked back. He'd taken out a pencil and was drawing something in the air. It looked like a flower.`
     ],
     c: [`Back to the city. It's so close it's indecent.`]
@@ -351,6 +357,7 @@ export default {
   k_brannigan: {
     t: `Sunday duty`,
     b: [
+      `#!w.met_brannigan# Lieutenant Mike Brannigan was the one who'd closed the Reese case in a day. They said he'd been sleeping badly ever since. I thought I'd offer him a cure.`,
       `#w.stopped# They'd made him a captain. His desk was bigger and his window looked out on a wall, but it was his wall.`,
       `#!w.stopped# They'd moved him to the basement with the old files. He said he liked it: dead cases at least don't telephone.`,
       `brannigan> It's Sunday, {last}. Katie's got a recital. Tell me it's important or tell me something funny.`,
@@ -368,7 +375,7 @@ export default {
       `me> And the girl?`,
       `brannigan> Mina Fein, in care of a "guardian" on Lexington. I'll put two men on her window. Volunteers. The kind that can look in the mirror.`,
       `He got up and put on his raincoat. It was still tired, the raincoat.`,
-      `brannigan> The recital's at four. If anything happens, I'm the one in the third row, crying.`
+      `brannigan> The recital's at seven. If anything happens, I'm the one in the third row, crying.`
     ],
     c: [`"Say hello to Katie. Tell her you're catching them. One at a time."`]
   },
@@ -378,7 +385,7 @@ export default {
       `brannigan> I can't, {last}. Ellis Island's federal. I lay a finger on a federal island on a Sunday, Monday I'm guarding a lighthouse.`,
       `He looked at the program in his hands. He'd folded it so many times that the note had lost its legs.`,
       `brannigan> I promised her I'd be in the third row. You know how many times I've promised?`,
-      `I didn't blame him. A man can only save so many children in a day, and his was playing at four.`
+      `I didn't blame him. A man can only save so many children in a day, and his was playing at seven.`
     ],
     c: [`Let him leave on time. At least one of us will make it.`]
   },
@@ -515,6 +522,7 @@ export default {
     c: [
       `Open the tea tin. "Thirty-one letters, Your Honor. Look at the sevens."`,
       `"Look at what it was written with. Tommy Reese never held a pen in his life."`,
+      `Unfold the enlargement, as big as a door. "This wasn't written, Your Honor. It was drawn."`,
       `"Don't look at the handwriting. Listen to the sentence. That isn't the way his head worked."`,
       `I've got nothing on paper. I've only got what I remember about him. Stand up.`
     ]
@@ -611,8 +619,8 @@ export default {
       `#!w.fell# On Wednesday Warren Haldane withdrew the libel suit. On Friday he withdrew himself. They took the posters down in one night, and the horizon was finally left alone.`,
       `Judge Morse wrote a letter to Immigration. By hand. She wrote that the country could use a man who had written out four hundred lives. In June they put August Fein on the launch going the other way, and in November they closed the island too.`,
       `It's Sunday now. At Green-Wood there are three people with violets and one with tea. Mina is wiping the letters. Her father has made a new inscription for the stone, in pencil, and the stonecutter cut it just that way, with a little slant.`,
-      `#w.ruby_alive# ruby> "Sorry for the trouble. Tommy Reese." That's him. Now that's him.`,
-      `#!w.ruby_alive# There's a second stone by his now. There are violets for that one too. It says "Lake" on the poster, and "Reese" here. Down below, the ships are waiting their turn, and they're riding low.`,
+      `#!w.ruby_dead# ruby> "Sorry for the trouble. Tommy Reese." That's him. Now that's him.`,
+      `#w.ruby_dead# There's a second stone by his now. There are violets for that one too. It says "Lake" on the poster, and "Reese" here. Down below, the ships are waiting their turn, and they're riding low.`,
       `I still hurry in the middle of words. Fein says I'll get over it. He says it and watches me write, with those clean hands on his knees, and he doesn't reach out to fix a thing.`
     ], c: []
   },
@@ -624,7 +632,8 @@ export default {
       `#!w.fell# Haldane withdrew his suit in a three-line statement. Two of the lines were about his health. He's still a senator. But when he comes into a room now, people look at his hands.`,
       `Tommy Reese is an honest man again. Officially, with a seal.`,
       `#f.stood# August Fein told the truth under oath, and the oath wanted it back with interest. Immigration doesn't know what to do with a forger who's confessed. They gave him ninety days. Hattie's writing editorials. Miss Abel is writing to Congress, one letter a day, in pencil.`,
-      `#!f.stood# On Tuesday I took the launch out to the island. The bench was empty. "Transferred," said the guard. Where to? "Transferred." The sparrows were still there. On the wall by the bench was a violet the size of a fingernail, drawn in pencil, and under it, in his own crooked hand: "Thank you for noticing."`,
+      `#!f.stood# On Tuesday I took the launch out to the island to look for the man who'd been writing with other people's hands. His bench was empty. "Transferred," said the guard. Where to? "Transferred." Sparrows were flying around under the vaults. On the wall by the bench was a violet the size of a fingernail, drawn in pencil, and under it, in his own crooked hand: "Thank you for noticing."`,
+      `#!f.mina_safe# Brannigan took a girl in a red beret off the Chicago train. She'd been traveling by herself with a suitcase of pencils, drawing the conductor. She's living with Miss Abel until somebody finds her father.`,
       `I sign my bills slowly these days. I watch the r come out. It's mine. It's strange to know what it's worth.`
     ], c: []
   },
@@ -635,8 +644,8 @@ export default {
       `thorne> You see? No one was hurt.`,
       `He kept his word. He always does, that's what makes him so dangerous. August Fein got his papers, real ones this time. Mina started school in Queens, and she gets an A in drawing.`,
       `Tommy Reese went into the record as a liar. I went in after him.`,
-      `#w.ruby_alive# Ruby didn't open the door. Through it I heard the chair creak. Then the music. Then nothing.`,
-      `#!w.ruby_alive# I went out to Green-Wood to explain it to him. The stone was wet. I stood there until I understood there was nobody to explain it to.`,
+      `#!w.ruby_dead & w.ruby | !w.ruby_dead & s.k_harlem# Ruby didn't open the door. Through it I heard the chair creak. Then the music. Then nothing.`,
+      `#w.ruby_dead# I went out to Green-Wood to explain it to him. The stone was wet. I stood there until I understood there was nobody to explain it to.`,
       `At Christmas I got a card. It was drawn by hand: a little ship riding very low, and on the deck a man with a cup of tea. Underneath was a violet.`,
       `There wasn't any message. Fein doesn't write in other people's names anymore, and in his own he didn't know what to say to me.`,
       `One child has a father. I tell myself that in the evenings. The total isn't my job.`
@@ -650,6 +659,8 @@ export default {
       `#!w.fell# By evening I owed Senator Haldane damages that I'll have paid off around 1991. He announced he'd donate them to the children of Litoria. They applauded him.`,
       `#pi# They took my license away in an envelope. They wanted me to sign that I'd turned it in.`,
       `#rep# The Courier ran an apology. I wrote it. They asked me to, because I know my style.`,
+      `#f.mina_safe# Mina Fein still comes to Green-Wood every Friday. She brings two bunches now. I haven't asked her who the second one's for.`,
+      `#!f.mina_safe# I never did find the little girl with the beret. In stations, sometimes, I turn around after something red.`,
       `Miss Abel left the bank. She said she couldn't read anyone's handwriting anymore without wondering who was in there.`,
       `I hear the folder in the files at Foley Square is thin and tidy. Whoever opens it a hundred years from now will find a confession, a signature and a date. It all comes out to the penny.`,
       `I'm sitting here writing this in indelible pencil. I lick it. It leaves your lips purple, and it's bitter.`,

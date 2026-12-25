@@ -24,7 +24,10 @@ export function newState ({ trade = 'pi', first = '', last = '', named = true, s
 /** The hero as he walks out of the first case, ready to be carried into the second. */
 export function carryOver (s) {
   const flags = [...s.flags]
-  if (flags.includes('ruby') && !flags.includes('ruby_dead')) flags.push('ruby_alive')
+  const been = (...ids) => ids.some((id) => s.visits[id])
+  if (been('u2_lena', 'u2_wary', 'f_un')) flags.push('met_lena')
+  if (been('f_un_cut')) flags.push('lena_cut')
+  if (been('m1_brannigan', 'b2_police', 'a3_cops', 'f_raid')) flags.push('met_brannigan')
   if (['edition', 'assembly', 'witness', 'air'].includes(s.ended)) flags.push('fell')
   const { trade, first, last, named, keepsake, skills } = s
   return { trade, first, last, named, keepsake, skills: { ...skills }, past: { ending: s.ended, flags } }
@@ -170,7 +173,8 @@ export function choose (s, choice, result = null) {
   s.changes = []
   const from = s.scene
   s.echo = { scene: from, index: choice.index, roll: result && { skill: result.skill, ok: result.ok, total: result.total, dc: result.dc } }
-  s.log.push({ scene: from, index: choice.index, time: s.time, ok: result ? result.ok : null })
+  // `open` remembers which roads could really be taken at that moment
+  s.log.push({ scene: from, index: choice.index, time: s.time, ok: result ? result.ok : null, open: available(s).map((c) => c.index) })
   if (choice.lead) {
     const hub = scenes[from].hub
     s.time = hub.slots[Math.min(s.hub.done.length, hub.slots.length - 1)]

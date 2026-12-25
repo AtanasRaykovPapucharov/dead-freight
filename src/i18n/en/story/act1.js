@@ -109,10 +109,10 @@ export default {
   },
 
   hub1: {
-    t: `Three threads at midnight`,
+    t: `Threads at midnight`,
     b: [
       `#v.0# I had a dead man, a ship and a book of matches. Sober, you couldn't make a story out of that. But at that hour in New York the sober people are asleep.`,
-      `#v.0# I could make two stops before morning. The third would go cold. I spread the map under the lamp.`,
+      `#v.0# I could make two stops before morning. The rest would go cold. I spread the map under the lamp.`,
       `#v.1# The rain kept at it. The cab smelled of wet wool and other people's decisions. I had time for one more stop before the city woke up and started acting innocent.`
     ],
     c: [
@@ -142,7 +142,7 @@ export default {
   m1_alone: {
     t: `Tommy Reese`,
     b: [
-      `I pulled back the sheet. He had the face of a man who apologized a lot. Freckled, fair-haired, with ink under his nails that even the harbor hadn't managed to wash out.`,
+      `I pulled back the sheet. He had the face of a man who apologized a lot. Freckled, fair-haired, with purple from an indelible pencil under his nails that even the harbor hadn't managed to wash out.`,
       `There was a dent in the back of his skull the size of a half dollar. The chart had been filled out in a hurry: "drowning, alcohol." Farther down the same hand had written something else and scratched it out, but you could read the pressure: "lungs dry."`,
       `A drowned man with dry lungs. Somebody had put him in the water when he was already done with air.`,
       `His clothes were folded on the chair. I had a minute, maybe two.`
