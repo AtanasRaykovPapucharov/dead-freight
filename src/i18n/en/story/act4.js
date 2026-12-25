@@ -3,7 +3,8 @@ export default {
     t: `Thursday`,
     b: [
       `Around noon on Thursday it started to snow. The first of the year. It fell on the garbage and on the Cadillacs with the same tenderness, and by dusk the city looked like something worth saving.`,
-      `I spread out everything I had on the table. Tonight three things were going to happen at once, in three different places. The ship would weigh anchor at eleven. The plane for Lisbon would take off at ten. And the presses at the Courier would roll at midnight, with us or without us.`,
+      `I spread out everything I had on the table. Tonight three things were going to happen at once, in three different places. The ship would weigh anchor at eleven. Consul Sandor, according to the society page, was flying to Lisbon at ten, right after his speech. And the presses at the Courier would roll at midnight, with us or without us.`,
+      `#f.crane_scared# The afternoon edition said the banker Julian Crane had checked into a private clinic. Overwork.`,
       `#f.ally# Brannigan called from a pay phone: "The six are ready. We're on the pier. Just say the word."`,
       `#f.dutch_turned# Somebody had pushed a note under my door, unsigned: "Gates open. I'm sick."`,
       `#f.hattie# Hattie sent a boy over with a sandwich and one line: "Seven columns. Midnight. Don't make me fill it with the crossword."`,
@@ -15,7 +16,7 @@ export default {
     ],
     c: [
       `Red Hook. The twelfth ship must not sail.`,
-      `Idlewild Airport. The consul, the suitcase and Vivian.`,
+      [`#s.a3_viv# Idlewild Airport. The consul, the suitcase and Vivian.`, `#!s.a3_viv# Idlewild Airport. The consul's running tonight, and I doubt his hands are empty.`],
       `The Courier. The truth has to get on paper before somebody buys it.`,
       `The United Nations. Lena's in the booth, and there are sixty delegations in the hall.`
     ]
@@ -68,6 +69,7 @@ export default {
     b: [
       `The hook went by a hand's breadth from my face and bit into the crate. Dutch Kessler pulled it out without any effort. There was snow on his white scarf.`,
       `#f.ruby_dead# I thought of a green scarf on the back of a chair. After that I wasn't thinking.`,
+      `#f.dutch_turned# dutch> I was gonna be sick. Then I figured a man ought to see how it ends.`,
       `dutch> Thirty years I been on this pier. I started with one hook and two hands. You know what I learned? The water don't ask.`,
       `me> Did Tommy Reese ask?`,
       `dutch> He asked. Real polite. I still hear him.`,
@@ -112,7 +114,7 @@ export default {
       `The stewardess on the steps was smiling at everybody the same. There was something soothing about it.`
     ],
     c: [
-      `Call her by name. Not her husband's. "Vera!"`,
+      [`#f.unmasked# Call her by name. Not her husband's. "Vera!"`, `#!f.unmasked# Call to her through the snow. "Vivian!"`],
       `The consul's twenty paces away. So is the suitcase.`,
       `Take out the ticket to Lisbon. That other man's name is starting to suit me.`
     ]
@@ -124,8 +126,12 @@ export default {
       `She took her hand out of the muff. The pistol was small, with a pearl grip, the kind men give without thinking.`,
       `vivian> I told somebody once I might turn around.`,
       `me> You didn't say what with.`,
-      `vivian> My name. How did you…`,
-      `me> The bank keeps maiden names. Red Hook remembers them. A girl who multiplied in her head. Your father bragged about it all over the pier.`,
+      `#f.unmasked# vivian> Nobody's called me that in fifteen years.`,
+      `#f.unmasked# me> Then it was about time.`,
+      `#!f.unmasked# vivian> You don't even know my name.`,
+      `#!f.unmasked# me> Tell me.`,
+      `#!f.unmasked# vivian> Vera. Vera Cole, from Red Hook. I could multiply in my head before I owned a pair of shoes. There's nobody left who remembers.`,
+      `#f.deal# vivian> You promised me breakfast. Remember?`,
       `Snowflakes landed on the barrel and melted. Her hand wasn't shaking, but her eyes didn't agree with her hand.`,
       `vivian> If I stay they'll hang me next to them. If I go I'm one of them. I've worked it out a hundred times, {last}. There's no remainder.`
     ],
@@ -205,6 +211,7 @@ export default {
       `hattie> "THE SENATOR'S EMPTY SHIPS." Ten years I've been waiting to set a headline like that.`,
       `Then the door opened. Lucius Thorne came in, shook the snow off his umbrella, and hung it on the lever of the first press. Behind him were two men who hadn't come to read.`,
       `thorne> A court order. Signed twenty minutes ago. If these presses start, madam, tomorrow the newspaper will belong to the bank. And you will belong to history.`,
+      `#f.thorne_killer# I was looking at the umbrella. Vivian had told me about it, what he'd told her between the soup and the fish.`,
       `The pressmen were looking at Hattie. Hattie was looking at me. The clock on the wall had no opinion.`
     ],
     c: [
@@ -272,7 +279,9 @@ export default {
       `Sandor was talking about brotherhood. In sixty earphones, in five languages, a woman's voice was saying something else.`,
       `lena> "Porto Sale. Two hundred fourteen children in the typhus ward. Not one crate of medicine since June. Where are the ships."`,
       `First a man in the third row stopped writing. Then another one turned around. The consul kept going, smiling, hand on his heart, and the hall wasn't looking at him. It was looking at the glass.`,
-      `lena> This is a telegram I was ordered to translate falsely. My name is Lena Markova. I will now read the dates of eleven empty ships and the name of the man who took the money for them.`,
+      `lena> This is a telegram I was ordered to translate falsely. My name is Lena Markova.`,
+      `#proof>=6# lena> I will now read what was paid for eleven empty ships, and the name of the man who took the money.`,
+      `#proof<6# lena> I will now read the little that two people were able to gather in four days. The rest you will have to ask for yourselves.`,
       `She read for eleven minutes. Nobody interrupted her: the guards had gotten as far as the door, and they were listening.`,
       `When she finished she took off the headset, drew the pin out of her hair, and laid it on the desk, like someone handing over a weapon.`
     ],
@@ -283,7 +292,7 @@ export default {
     b: [
       `I locked the door and wedged the chair under the handle. The booth was the size of a confessional.`,
       `lena> Speak simply. I will make it accurate.`,
-      `I leaned toward the microphone. I'd never made a speech in my life. I told them about a tally clerk who didn't drink and who counted crates of sand. I said the names: Kessler, Thorne, Crane. Then I said the other name, the one on the posters, and I repeated his words about expensive cargo and who pays the freight.`,
+      `I leaned toward the microphone. I'd never made a speech in my life. I told them about a tally clerk who didn't drink and who counted ships full of nothing. I said the names: Kessler, Thorne, Crane. Then I said the other name, the one on the posters, and I repeated his words about expensive cargo and who pays the freight.`,
       `Lena translated at my shoulder, quiet and exact, and in the other language it all sounded even worse.`,
       `Somebody was kicking the door. Down below the consul stopped in the middle of the word "generosity" and took off his earphone as if it had stung him.`,
       `lena> He heard. They all heard.`,
@@ -321,10 +330,13 @@ export default {
     b: [
       `"THE SENATOR'S EMPTY SHIPS." By noon there wasn't a Courier left on any stand in town. By evening Warren Haldane wasn't a senator.`,
       `They arrested Thorne while he was buying a ticket. It was snowing, and he was holding the umbrella closed, like an exhibit. Julian Crane turned himself in and asked for tea. Dutch Kessler asked for a lawyer, but the only one he knew was in the next cell.`,
-      `In January a ship came into Porto Sale. She was riding low. Dr. Orelli sent a telegram, and Lena Markova translated it exactly: "They have arrived. We counted them."`,
+      `In January a ship came into Porto Sale. She was riding low. The doctor at the hospital, a man named Orelli, sent a telegram: "They have arrived. We counted them."`,
       `#f.ruby_saved# Every Thursday at the Blue Canary there's a cup of tea on table three that nobody drinks. Ruby sings about the man who was going to come back. Sometimes, on the last verse, she looks over at me.`,
       `#f.ruby_dead# At the Blue Canary they keep table three empty. The bartender goes on polishing a glass that's been clean for weeks. People call this a victory, and I guess they're right. I carry the bill around in my head.`,
       `#!f.ruby# They gave Tommy Reese a nice stone. Somebody leaves violets by it every Sunday. Miss Abel claims she has no idea who.`,
+      `#f.ruby_safe# Ruby came back from Baltimore with one suitcase and the two drawings. There's a cup of tea on table three at the Blue Canary that nobody drinks. Sometimes, on the last verse, she looks over at me.`,
+      `#f.thorne_broke# Thorne's umbrella is in the evidence locker. Exhibit one.`,
+      `#f.gus_safe# Gus sent me a postcard from Boston with a horse drawn on it. On the back it said: "Sugar's been asking for you."`,
       `I'm no hero. I just counted to twelve one time and didn't stop at eleven.`,
       `The telephone's ringing. It's raining again. Somebody has lost something else that isn't there.`
     ], c: []
@@ -359,11 +371,14 @@ export default {
     t: `A clean harbor`,
     b: [
       `The picture of the rifles in the snow went all over town. A red cross, some grain and two thousand gun barrels. It didn't need a headline.`,
-      `The commissioner announced that he'd directed the operation in person. Brannigan stood at the back and listened, working on a peppermint. Dutch Kessler got the chair. Julian Crane got eight years. Thorne got a continuance, because lawyers always get a continuance.`,
+      `The commissioner announced that he'd directed the operation in person. Dutch Kessler got the chair. Julian Crane got eight years. Thorne got a continuance, because lawyers always get a continuance.`,
       `The senator made a speech. He was "deeply shocked." He promised an investigation and put himself at the head of it. His voice was wonderful.`,
       `But in Porto Sale the spring came in quietly. The generals waited for a ship that didn't come, and one by one they went home. The schoolteacher went on being president. Nobody there knows my name, and that's just how I picture a good deed.`,
       `#f.ruby_saved# Ruby left violets on the pier, and a cup of tea. We stood there until the tea was cold.`,
       `#f.ruby_dead# I went out to the pier alone and left a green scarf there. The wind took it before I'd said goodbye.`,
+      `#f.ruby_safe# Ruby came back from Baltimore and left violets on the pier, and a cup of tea. We stood there until the tea was cold.`,
+      `#t.brannigan>=2# Brannigan sent me a drawing of Katie's. A policeman with a very big badge. Underneath it said: "Not all of them, but some."`,
+      `#f.gus_safe# Gus sent me a postcard from Boston with a horse drawn on it. On the back it said: "Sugar's been asking for you."`,
       `And somewhere in Washington a man still sleeps soundly. I'm patient. Tommy taught me that: if you keep counting, sooner or later you get to the name.`
     ], c: []
   },
@@ -376,6 +391,7 @@ export default {
       `#f.printed# hattie> We said it, {last}. The rest is up to whoever's reading.`,
       `#f.ruby_saved# Ruby opened the paper, read it, and folded it into a boat. She set it in the gutter and we both watched to see how far it would get.`,
       `#f.ruby_dead# The green scarf is still on the chair. I don't move it.`,
+      `#f.ruby_safe# Ruby called from Baltimore. I read her the item. She was quiet, and then she asked if it was raining in New York.`,
       `Part of the truth is like half a bridge. It's handsome, and you can stand on it. You just can't get across.`,
       `The file's in the bottom drawer. I haven't locked it.`
     ], c: []
@@ -389,6 +405,7 @@ export default {
       `Lucius Thorne sent me a Christmas card with a palm tree on it. On the back it said: "There is always room."`,
       `#f.ruby_dead# Some nights I walk across the bridge. The cables still play. Nobody sings.`,
       `#f.ruby_saved# Ruby quit singing that song. She said she knows now that he's not coming back.`,
+      `#f.ruby_safe# Ruby stayed in Baltimore. She sings in church, with her aunt. She writes that a choir drowns out thinking.`,
       `I've got a box. There's a photograph in it, a few sheets of paper, and a name. I tell myself that some day somebody will need them. The rain knocks on the glass and doesn't argue.`,
       `But I remember one thing: it was twelve ships, not eleven. Somebody had to write it down. I wrote it down.`
     ], c: []

@@ -44,6 +44,7 @@ import { symOutlinedClose, symOutlinedDarkMode, symOutlinedLightMode } from '@qu
 import { useSettingsStore } from '@/stores/settings'
 import { useLibraryStore } from '@/stores/library'
 import { useGameStore } from '@/stores/game'
+import { useFormat } from '@/composables/useFormat'
 import { useHeroName } from '@/composables/useStory'
 
 const open = defineModel({ type: Boolean })
@@ -55,8 +56,9 @@ const settings = useSettingsStore()
 const library = useLibraryStore()
 const game = useGameStore()
 const nameOf = useHeroName()
+const { clock } = useFormat()
 
-const describe = (slot) => (slot ? `${nameOf(slot.game.s).last}. ${t(`day.${slot.game.s.time[0]}`)}, ${slot.game.s.time[1]}. ${t(`place.${slot.game.s.loc}`)}` : t('settings.emptySlot'))
+const describe = (slot) => (slot ? `${nameOf(slot.game.s).last}. ${clock(slot.game.s.time)}. ${t(`place.${slot.game.s.loc}`)}` : t('settings.emptySlot'))
 function save (i) {
   library.write(i, { s: game.s, checkpoint: game.checkpoint })
   $q.notify({ message: t('settings.saved'), color: 'secondary', timeout: 1400 })
@@ -70,7 +72,7 @@ function load (i) {
 </script>
 
 <style scoped lang="scss">
-.box { width: min(430px, 100vw); padding: 22px 24px 32px; overflow-y: auto; }
+.box { width: min(430px, 100vw); padding: 22px 24px 32px; overflow-y: auto; overscroll-behavior: contain; }
 header { display: flex; justify-content: space-between; align-items: center; h2 { font-size: 2.5rem; } }
 h3 { margin: 26px 0 10px; }
 .pick { display: flex; border: 1px solid var(--line);

@@ -33,6 +33,7 @@ export default {
     t: `Warehouse 9`,
     b: [
       `The warehouse was by the Gowanus Canal, where the city keeps the things it doesn't want to discuss. They tied me to a chair under a bare bulb. The bulb was swinging. Maybe it wanted to go home too.`,
+      `#f.met_dutch# dutch> I remember you. I got a memory for faces.`,
       `dutch> I gave you fog, I gave you water, I gave you a chance to beat it. And what do you do? Go knocking on the doors of decent people.`,
       `me> Which one was the decent one?`,
       `He hit me with the back of his hand. His ring left something like a signature.`,
@@ -84,6 +85,7 @@ export default {
     b: [
       `The elevator opened right into the apartment. All of New York lay on the other side of the glass, wet and glittering, like something that had already been gift-wrapped.`,
       `Senator Warren Haldane stood at the window in shirtsleeves, with his cuffs rolled. He did it in photographs to look like a workingman. There was no audience here, and that was worse: maybe he really believed it. In the corner, by the umbrella stand, was Lucius Thorne.`,
+      `#f.upper# I was still wearing his driver's cap. Thorne noticed it first and wrote something down.`,
       `haldane> Mr. {last}. Thank you for coming. Bourbon? My father used to say, never bargain with a man you haven't poured for.`,
       `me> Mine used to say, don't drink with people who pay the check in advance.`,
       `He laughed. He had a marvelous laugh. You could sell a widow a second plot with a laugh like that.`,
@@ -146,7 +148,7 @@ export default {
     b: [
       `It didn't go over. Thorne didn't even get up. He nodded to the driver, and the driver reminded me where I keep my liver.`,
       `haldane> I'm not offended, Mr. {last}. I respect the attempt. But let me tell you how this ends. Tomorrow night a ship sails, an airplane takes off, and you become an anecdote.`,
-      `thorne> The offer stands until midnight. After that we change the subject.`,
+      `thorne> The offer stands until one o'clock. After that we change the subject.`,
       `me> To what?`,
       `thorne> To your friends.`,
       `The elevator went down very slowly. I had time to count my friends. Unfortunately, I managed it.`

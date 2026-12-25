@@ -49,7 +49,7 @@ export default {
     caseAt: 'Your case got as far as: {level}'
   },
   change: {
-    clue: 'New clue: {name}', loseClue: 'Clue lost: {name}', item: 'Taken: {name}', money: '{n} dollars', hp: '{n} health', luck: '{n} luck',
+    clue: 'New clue: {name}', loseClue: 'Clue lost: {name}', item: 'Taken: {name}', hp: '{n} health', luck: '{n} luck',
     heat: '{n} heat', point: 'New skill point', act: '{name}', up: '{name} trusts you more', down: '{name} trusts you less'
   },
   dice: {
@@ -134,7 +134,7 @@ export default {
     archive: ['Picture from the files', 'Haldane, Crane, the consul, and a man with an umbrella on a sunny day. It never ran.'],
     witness: [`Gus's statement`, 'Dutch struck the blow and Thorne looked on. With an umbrella, in the hold.'],
     letter: [`The senator's letter`, '"The twelfth will bring you what your generals require. W. H."'],
-    confession: [`Haldane's words`, 'The senator himself said what is in the twelfth ship, and why.'],
+    confession: [`Haldane's words`, 'The senator himself admitted to the empty ships, and said why.'],
     rifles: ['Two thousand rifles', 'Under the grain, under the red cross. "Gift of the American People."'],
     suitcase: [`The consul's suitcase`, 'Cash, serial numbers and a list of names from the Daybreak Fund.']
   },

@@ -17,7 +17,7 @@
     <div v-else class="where">
       <h2>{{ t(`place.${game.s.loc}`) }}</h2>
       <p>{{ t(`placeText.${game.s.loc}`) }}</p>
-      <p class="clock">{{ t(`day.${game.s.time[0]}`) }}, {{ game.s.time[1] }}</p>
+      <p class="clock">{{ clock(game.s.time) }}</p>
     </div>
   </section>
 </template>
@@ -28,12 +28,14 @@ import { useI18n } from 'vue-i18n'
 import { symOutlinedAdd, symOutlinedMyLocation, symOutlinedRemove } from '@quasar/extras/material-symbols-outlined'
 import CityMap from './CityMap.vue'
 import { useGameStore } from '@/stores/game'
+import { useFormat } from '@/composables/useFormat'
 import { useStory } from '@/composables/useStory'
 
 const emit = defineEmits(['pick'])
 const { t } = useI18n()
 const game = useGameStore()
 const { choiceText } = useStory()
+const { clock } = useFormat()
 const map = ref(null)
 const picked = ref(null)
 const leadIds = computed(() => game.leads.map((c) => c.lead))

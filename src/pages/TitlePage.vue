@@ -35,7 +35,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { symOutlinedDarkMode, symOutlinedLightMode, symOutlinedSettings, symOutlinedVolumeOff, symOutlinedVolumeUp } from '@quasar/extras/material-symbols-outlined'
@@ -53,6 +53,8 @@ const library = useLibraryStore()
 const settings = useSettingsStore()
 const open = ref(false)
 const warn = ref(false)
+// Fetch the next screens while the cover is being admired.
+onMounted(() => setTimeout(() => { import('@/pages/HeroPage.vue'); import('@/pages/PlayPage.vue') }, 1200))
 const begin = () => (game.active ? (warn.value = true) : router.push('/hero'))
 </script>
 

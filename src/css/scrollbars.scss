@@ -1,0 +1,26 @@
+/* One scrollbar everywhere: a mooring line with a taxi-yellow grip when you take hold of it. */
+:root { --bar: 12px; }
+html { scrollbar-gutter: stable; background: var(--page, #0e222c); }
+
+*::-webkit-scrollbar { width: var(--bar); height: var(--bar); }
+*::-webkit-scrollbar-track { background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat; }
+*::-webkit-scrollbar-track:horizontal { background-size: 100% 1px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--muted) content-box;
+  border: 3px solid transparent;
+  min-height: 48px;
+  &:hover { background-color: var(--mark); border-width: 2px; }
+  &:active { background-color: var(--taxi); border-width: 1px; }
+}
+*::-webkit-scrollbar-corner, *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+/* Firefox has no pseudo-elements for this, only a width and two colours. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+}
+
+/* Phones draw their own thin overlay bar. A reserved gutter would only waste the edge. */
+@media (hover: none) and (pointer: coarse) {
+  html { scrollbar-gutter: auto; }
+  *::-webkit-scrollbar { width: 0; height: 0; }
+}

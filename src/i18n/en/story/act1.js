@@ -432,6 +432,7 @@ export default {
       `thorne> Forgive the disorder, Mr. {last}. My assistants were looking for a notebook. I told them you wouldn't have it yet, but the young don't listen.`,
       `me> And you are?`,
       `thorne> Lucius Thorne, attorney at law. I represent people who value quiet and are prepared to pay for it.`,
+      `#f.fear# So this was the man who described futures. Vivian hadn't exaggerated.`,
       `He took a thick envelope from his inside pocket and placed it in the exact center of the desk, parallel to the edge.`,
       `thorne> Five thousand dollars. It is seventy-five degrees in Florida. A young man fell in the water. Very sad. Let us not have an epidemic.`
     ],

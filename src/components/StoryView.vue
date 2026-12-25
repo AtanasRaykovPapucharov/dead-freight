@@ -38,7 +38,7 @@
           {{ c.index < 0 ? t('play.dead') : choiceText(game.s.scene, c.index) }}
         </span>
         <span v-if="c.check" class="odds"><b>{{ t(`skill.${c.check.skill}`) }}</b>{{ t('play.chance', { n: game.odds(c).chance }) }}</span>
-        <span v-else-if="c.fx?.money" class="odds"><b>{{ c.fx.money > 0 ? '+' : '−' }}{{ Math.abs(c.fx.money) }} $</b></span>
+        <span v-else-if="c.fx?.money" class="odds"><b>{{ c.fx.money > 0 ? '+' : '−' }}{{ money(c.fx.money) }}</b></span>
       </button>
     </nav>
   </article>
@@ -51,6 +51,7 @@ import {
   symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedStar, symOutlinedVpnKey, symOutlinedCasino
 } from '@quasar/extras/material-symbols-outlined'
 import PortraitBust from './PortraitBust.vue'
+import { useFormat } from '@/composables/useFormat'
 import { useStory } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 import { useSettingsStore } from '@/stores/settings'
@@ -61,6 +62,7 @@ const { t, tm } = useI18n()
 const game = useGameStore()
 const settings = useSettingsStore()
 const { title, hero, blocks, choiceText } = useStory()
+const { money } = useFormat()
 const heading = ref(null)
 
 const echo = computed(() => {
@@ -74,7 +76,7 @@ const changes = computed(() => game.s.changes.map((c) => {
     case 'clue': return { icon: symOutlinedFingerprint, tone: 'mark', text: t('change.clue', { name: t(`clue.${c.id}[0]`) }) }
     case 'loseClue': return { icon: symOutlinedFingerprint, tone: 'bad', text: t('change.loseClue', { name: t(`clue.${c.id}[0]`) }) }
     case 'item': return { icon: symOutlinedVpnKey, tone: 'mark', text: t('change.item', { name: t(`item.${c.id}`) }) }
-    case 'money': return { icon: symOutlinedPayments, tone: c.n > 0 ? 'good' : '', text: t('change.money', { n: signed(c.n) }) }
+    case 'money': return { icon: symOutlinedPayments, tone: c.n > 0 ? 'good' : '', text: `${c.n > 0 ? '+' : '−'}${money(c.n)}` }
     case 'hp': return { icon: symOutlinedFavorite, tone: c.n > 0 ? 'good' : 'bad', text: t('change.hp', { n: signed(c.n) }) }
     case 'luck': return { icon: symOutlinedCasino, tone: c.n > 0 ? 'good' : 'bad', text: t('change.luck', { n: signed(c.n) }) }
     case 'heat': return { icon: symOutlinedLocalFireDepartment, tone: c.n > 0 ? 'bad' : 'good', text: t('change.heat', { n: signed(c.n) }) }

@@ -11,8 +11,7 @@
     <dl class="stats">
       <div v-for="k in ['hp', 'luck', 'heat', 'money']" :key="k">
         <dt>{{ t(`stat.${k}`) }}</dt>
-        <dd>{{ game.s[k] }}<small v-if="k === 'hp'"> / {{ HP_MAX }}</small><small v-if="k === 'money'"> $</small></dd>
-        <span class="muted">{{ t(`stat.${k}Text`) }}</span>
+        <dd><b>{{ k === 'money' ? money(game.s.money) : game.s[k] }}<small v-if="k === 'hp'"> / {{ HP_MAX }}</small></b><span class="muted">{{ t(`stat.${k}Text`) }}</span></dd>
       </div>
     </dl>
 
@@ -52,7 +51,7 @@
     <p v-if="!game.s.log.length" class="muted">{{ t('profile.logEmpty') }}</p>
     <ol class="log">
       <li v-for="(e, i) in log" :key="i">
-        <span class="muted">{{ t(`day.${e.time[0]}`) }}, {{ e.time[1] }}. {{ titleOf(e.scene) }}</span>
+        <span class="muted">{{ clock(e.time) }}. {{ titleOf(e.scene) }}</span>
         {{ e.text }}
       </li>
     </ol>
@@ -65,12 +64,14 @@ import { useI18n } from 'vue-i18n'
 import { symOutlinedAdd } from '@quasar/extras/material-symbols-outlined'
 import PortraitBust from './PortraitBust.vue'
 import { useGameStore } from '@/stores/game'
+import { useFormat } from '@/composables/useFormat'
 import { useStory } from '@/composables/useStory'
 import { HP_MAX, SKILLS, SKILL_MAX, XP_STEP } from '@/story/data'
 
 const { t, tm } = useI18n()
 const game = useGameStore()
 const { hero, choiceText, titleOf } = useStory()
+const { clock, money } = useFormat()
 const log = computed(() => game.s.log.filter((e) => e.index >= 0).map((e) => ({ ...e, text: choiceText(e.scene, e.index) })).reverse())
 </script>
 
@@ -79,7 +80,7 @@ const log = computed(() => game.s.log.filter((e) => e.index >= 0).map((e) => ({ 
 header { display: flex; gap: 18px; align-items: center; .face { width: 96px; height: 96px; flex: none; } h2 { font-size: 2.75rem; margin-bottom: 4px; } }
 h3 { margin: 36px 0 10px; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 28px 0 0; line-height: 1.3;
-  dt { font-weight: 700; } dd { margin: 0; font: 800 2.75rem/1 var(--display); color: var(--mark); small { font-size: 1.5rem; } }
+  dt { font-weight: 700; } dd { margin: 0; } b { display: block; font: 800 2.75rem/1 var(--display); color: var(--mark); small { font-size: 1.5rem; } }
 }
 .points { color: var(--mark); font-weight: 700; margin-bottom: 6px; }
 .skills li, .items li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); line-height: 1.3; }

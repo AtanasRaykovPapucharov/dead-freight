@@ -52,7 +52,7 @@ export default {
     t: `Eleven payments`,
     b: [
       `The ledgers smelled of leather and patience. I opened the one labeled "Relief Freight, Litoria."`,
-      `Eleven voyages. Eleven payments from Washington, three and a half million apiece, for the carriage of a full cargo. Signed, stamped, cashed. Beside each one was a thin pencil tick, and the hand was a woman's, slanted and very sure of itself.`,
+      `Eleven voyages. Eleven payments from Washington, three and a half million apiece, for a full cargo and its carriage. Signed, stamped, cashed. Beside each one was a thin pencil tick, and the hand was a woman's, slanted and very sure of itself.`,
       `Close to thirty-nine million dollars for nine thousand tons of air, eleven times over.`,
       `I copied down the dates and the sums. On the last page an arrow pointed to another account, but a slip of paper had been pasted over the name.`
     ],
@@ -224,6 +224,7 @@ export default {
     b: [
       `The Crane house looked out on the park with twelve windows, and not one of them seemed pleased.`,
       `A butler with a face like a closed account showed me into a library nobody had ever read in. Vivian was standing by the fire in a dress the color of old port. When she saw me she straightened a picture that was already straight.`,
+      `#f.knows_vivian# "The woman who signs," Tommy had said. I looked at her hands. There wasn't any ink on them. There never is.`,
       `vivian> Did you find the notebook?`,
       `me> I'm fine, thanks.`,
       `vivian> I'm paying you to look for things, Mr. {last}. Not to look at me like that.`,
@@ -293,7 +294,7 @@ export default {
     t: `The second drawer`,
     b: [
       `The second drawer was locked, which is a polite way of saying "here." The key hung under the desktop. People hide things the way their mothers taught them.`,
-      `Inside was a notebook in a slanted, confident hand. "Mer. Star," eleven times, and next to every line the sum was cut in four: Crane, Kessler, Sandor, and an account that was just the letter D. The woman who'd hired me was keeping books for the people she'd hired me to look for.`,
+      `Inside was a notebook in a slanted, confident hand. Eleven ships, eleven lines, and next to every line the sum was cut in four: Crane, Kessler, Sandor, and an account that was just the letter D. The woman who'd hired me was keeping books for the people she'd hired me to look for.`,
       `I tore out a page. She was standing in the doorway with two glasses.`,
       `vivian> One of these was for you.`,
       `me> You keep the books.`,
@@ -530,6 +531,7 @@ export default {
     t: `What Gus Pappas saw`,
     b: [
       `We were sitting in one of those swans for two, and he was talking to his hands.`,
+      `#f.gus_owes# gus> You started the music for me. First time since September. So I'll tell you.`,
       `gus> It was Saturday, after midnight. Tommy went down in the hold with a flashlight. Dutch was waiting for him. Tommy didn't yell. All he said was, "I only count them, Mr. Kessler."`,
       `gus> Then Dutch hit him, once. With the hook, the blunt end. And the other one's standing there. The lawyer. With an umbrella, in the hold, you understand, inside! He says, "Mind my shoes."`,
       `Somewhere overhead the wind was rocking the cars on the wheel, and they creaked one after another, like someone turning pages.`,

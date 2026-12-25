@@ -33,7 +33,8 @@ function close () {
   layer = null
 }
 
-onMounted(open)
+// The page comes first, the weather when the browser has a free moment.
+onMounted(() => (window.requestIdleCallback ? requestIdleCallback(open, { timeout: 1500 }) : setTimeout(open, 300)))
 onBeforeUnmount(close)
 watch(() => settings.atmosphere, (on) => (on ? nextTick(open) : close()))
 watch(() => settings.dark, (dark) => layer?.setDark(dark))

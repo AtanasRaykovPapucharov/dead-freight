@@ -163,15 +163,31 @@ export class Atmosphere {
       this.raf = requestAnimationFrame(loop)
       const dt = now - this.last
       if (dt < FRAME) return
+      if (this.last) this.watchSpeed(dt)
       this.last = now
       this.render(Math.min(dt, 80) / 1000)
     }
     this.raf = requestAnimationFrame(loop)
   }
 
+  /** Slow machine: first draw fewer pixels, then stand still. The text always comes first. */
+  watchSpeed (dt) {
+    this.slow = dt > 70 ? (this.slow || 0) + 1 : Math.max(0, (this.slow || 0) - 1)
+    if (this.slow < 25) return
+    this.slow = 0
+    if (this.renderer.getPixelRatio() > 0.75) {
+      this.renderer.setPixelRatio(0.75)
+      this.resize()
+    } else {
+      this.stop()
+      this.still = true
+    }
+  }
+
   stop () {
     cancelAnimationFrame(this.raf)
     this.raf = 0
+    this.last = 0
   }
 
   render (dt) {

@@ -1,19 +1,20 @@
 <template>
   <q-page v-if="game.s" class="play" :data-view="view">
+    <h1 v-if="view !== 'story'" class="sr">{{ t(`nav.${view}`) }}</h1>
     <aside class="side">
       <div class="tabs" role="tablist">
         <button v-for="n in SIDE" :key="n.id" type="button" role="tab" :aria-selected="side === n.id" @click="show(n.id)">
           {{ t(`nav.${n.id}`) }}<i v-if="game.unread[n.id]" class="dot" />
         </button>
       </div>
-      <div class="pane" :class="{ scroll: side !== 'map' }">
+      <div ref="pane" class="pane" :class="{ scroll: side !== 'map' }" :tabindex="side === 'map' || narrow ? null : 0" role="region" :aria-label="t(`nav.${side}`)">
         <MapPanel v-if="side === 'map'" @pick="pick" />
         <NotesPanel v-else-if="side === 'notes'" />
         <HeroPanel v-else />
       </div>
     </aside>
 
-    <main>
+    <div class="read">
       <header class="bar">
         <button type="button" class="vitals" :aria-label="t('nav.hero')" @click="show('hero')">
           <span v-for="v in vitals" :key="v.k" :class="v.tone" :title="t(`stat.${v.k}`)"><q-icon :name="v.icon" size="21px" />{{ v.n }}<span class="sr">{{ t(`stat.${v.k}`) }}</span></span>
@@ -23,11 +24,11 @@
 
       <button v-if="narrow" type="button" class="strip" :aria-label="`${t('play.onMap')}: ${t(`place.${game.s.loc}`)}`" @click="show('map')">
         <CityMap :loc="game.s.loc" :route="game.s.route" :zoom="4" :inset="60" />
-        <span class="cap"><b>{{ t(`place.${game.s.loc}`) }}</b>{{ t(`day.${game.s.time[0]}`) }}, {{ game.s.time[1] }}</span>
+        <span class="cap"><b>{{ t(`place.${game.s.loc}`) }}</b>{{ clock(game.s.time) }}</span>
       </button>
 
       <StoryView class="text" @pick="pick" />
-    </main>
+    </div>
 
     <nav v-if="narrow" class="bottom">
       <button v-for="n in ALL" :key="n.id" type="button" :aria-current="view === n.id ? 'page' : null" @click="show(n.id)">
@@ -41,10 +42,10 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   symOutlinedCasino, symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedMap, symOutlinedMenuBook, symOutlinedPayments, symOutlinedPerson, symOutlinedSettings
 } from '@quasar/extras/material-symbols-outlined'
@@ -55,6 +56,7 @@ import MapPanel from '@/components/MapPanel.vue'
 import NotesPanel from '@/components/NotesPanel.vue'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import StoryView from '@/components/StoryView.vue'
+import { useFormat } from '@/composables/useFormat'
 import { useStory } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 
@@ -65,12 +67,16 @@ const SIDE = ALL.slice(1)
 
 const { t } = useI18n()
 const $q = useQuasar()
+const route = useRoute()
 const router = useRouter()
 const game = useGameStore()
 const { choiceText } = useStory()
+const { clock } = useFormat()
 
 const narrow = computed(() => $q.screen.lt.md)
-const view = ref('story') // the one visible page on a phone
+// The one visible page on a phone. It lives in the address, so the phone's Back button returns to the story.
+const view = computed(() => (narrow.value && SIDE.some((n) => n.id === route.query.view) ? route.query.view : 'story'))
+const pane = ref(null)
 const side = ref('map') // the left panel on a wide screen
 const pending = ref(null)
 const settingsOpen = ref(false)
@@ -83,18 +89,24 @@ const vitals = computed(() => [
 ])
 
 let storyScroll = 0
-async function show (id) {
-  if (narrow.value) {
+function show (id) {
+  if (!narrow.value) {
+    side.value = id
+    if (id in game.unread) game.unread[id] = false
+    nextTick(() => { if (pane.value) pane.value.scrollTop = 0 })
+  } else if (id !== view.value) {
     if (view.value === 'story') storyScroll = window.scrollY
-    view.value = id
-  }
-  if (id !== 'story') side.value = id
-  if (id in game.unread) game.unread[id] = false
-  if (narrow.value) {
-    await nextTick()
-    window.scrollTo(0, id === 'story' ? storyScroll : 0)
+    if (id === 'story') toStory()
+    else router[view.value === 'story' ? 'push' : 'replace']({ query: { view: id } })
   }
 }
+const toStory = () => (window.history.state?.back === '/play' ? router.back() : router.replace({ query: {} }))
+watch(view, async (id) => {
+  if (id !== 'story') side.value = id
+  if (id in game.unread) game.unread[id] = false
+  await nextTick()
+  window.scrollTo(0, id === 'story' ? storyScroll : 0)
+}, { immediate: true })
 
 function pick (choice) {
   if (choice.check) { pending.value = choice; return }
@@ -102,7 +114,8 @@ function pick (choice) {
 }
 function settle (choice, result) {
   pending.value = null
-  view.value = 'story'
+  storyScroll = 0
+  if (view.value !== 'story') toStory()
   if (!narrow.value) side.value = 'map'
   game.choose(choice, result)
 }
@@ -128,20 +141,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   [aria-selected='true'] { color: var(--text); box-shadow: inset 0 -6px 0 var(--taxi); }
 }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--trail); margin-left: 7px; vertical-align: 2px; }
-.pane { min-height: 0; &.scroll { overflow-y: auto; position: relative; z-index: 2; } }
-main { min-width: 0; }
+.pane { min-height: 0; &.scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; position: relative; z-index: 2; } }
+.read { min-width: 0; }
 .bar { position: sticky; top: 0; z-index: 5; min-height: 61px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 20px 6px clamp(20px, 5vw, 72px); background: var(--page); border-bottom: 1px solid var(--line); }
 .vitals { display: flex; gap: 20px; background: none; border: 0; color: var(--text); cursor: pointer; font: 700 1.1875rem/1 var(--ui); padding: 10px 0; min-height: 44px; font-variant-numeric: tabular-nums;
   > span { display: inline-flex; gap: 6px; align-items: center; } .low { color: var(--alarm); }
 }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .text { position: relative; z-index: 2; padding: 48px clamp(20px, 5vw, 72px) 96px; box-sizing: content-box; }
 
 @media (max-width: 1023px) {
   .play { display: block; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .side { display: none; position: static; height: auto; border: 0; }
   .tabs { display: none; }
-  .play:not([data-view='story']) { .side { display: block; } main { display: none; } }
+  .play:not([data-view='story']) { .side { display: block; } .read { display: none; } }
   .play[data-view='map'] .pane { height: calc(100dvh - 64px - env(safe-area-inset-bottom)); }
   .pane.scroll { overflow: visible; }
   .bar { padding: 2px 8px 2px 20px; min-height: 52px; }

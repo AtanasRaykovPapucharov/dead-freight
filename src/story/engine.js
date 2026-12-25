@@ -23,7 +23,7 @@ export function newState ({ trade = 'pi', first = '', last = '', named = true, s
 export const proof = (s) =>
   s.clues.reduce((sum, id) => sum + (CLUES[id] || 0), 0) + s.deductions.length
 
-/** Condition language: tokens joined with &. pi, rep, c.clue, d.deduction, i.item, f.flag, v.N, money>=N, t.ruby>=1 ... */
+/** Condition language: tokens joined with &. pi, rep, c.clue, d.deduction, i.item, f.flag, s.scene (visited), v.N (leads done), money>=N, t.ruby>=1 ... */
 export function test (s, cond) {
   if (!cond) return true
   return cond.split('&').every((raw) => {
@@ -44,6 +44,7 @@ export function test (s, cond) {
       else if (kind === 'd') ok = s.deductions.includes(id)
       else if (kind === 'i') ok = s.items.includes(id)
       else if (kind === 'f') ok = s.flags.includes(id)
+      else if (kind === 's') ok = !!s.visits[id]
       else if (kind === 'v') ok = (s.hub?.done.length ?? 0) === +id
       else throw new Error(`Unknown condition: ${tok}`)
     }

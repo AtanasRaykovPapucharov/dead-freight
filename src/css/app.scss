@@ -1,7 +1,5 @@
-@import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
-@import '@fontsource-variable/sofia-sans-semi-condensed/wght.css';
-@import '@fontsource-variable/vollkorn/wght.css';
-@import '@fontsource-variable/vollkorn/wght-italic.css';
+@import './fonts.scss';
+@import './scrollbars.scss';
 
 /* Night is the harbour after dark. Morning is fog with the ink still wet. */
 :root {
@@ -13,7 +11,8 @@
   --lipstick: #b8324a;
   --prose-size: 1.1875rem;
 }
-body.body--dark {
+html:has(body.body--dark), body.body--dark {
+  color-scheme: dark;
   --page: #0e222c;
   --surface: #17313d;
   --line: #2f4d5a;
@@ -30,7 +29,8 @@ body.body--dark {
   --trail: #e0566c;
   --sky-1: #12303d; --sky-2: #1a4250; --city-1: #1b4553; --city-2: #0f2a36; --sea: #0b1c25; --hull: #0a171e; --hull-lit: #24505f; --lamp: #ebc04a; --figure: #060f14;
 }
-body.body--light {
+html:has(body.body--light), body.body--light {
+  color-scheme: light;
   --page: #d5dedd;
   --surface: #e6edeb;
   --line: #a9babb;
@@ -98,3 +98,5 @@ ul, ol { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

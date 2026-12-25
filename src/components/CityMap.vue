@@ -23,11 +23,12 @@
 
       <g v-for="id in leads" :key="'l' + id" :transform="at(ny.points[id])" class="spot open"><circle r="6" /></g>
       <g v-for="id in places" :key="id" :transform="at(ny.points[id])" class="spot"><circle r="4" /></g>
-      <g v-if="loc" :transform="at(ny.points[loc])" class="hero">
-        <circle class="pulse" r="13" />
-        <path d="M0 0C-3-9-14-14-14-25a14 14 0 1 1 28 0C14-14 3-9 0 0Z" />
-        <path class="hat" d="M-10-23q4-2.500 5-2.500q0-6 5-5q5-1 5 5q1 0 5 2.500q-10 3-20 0z" />
-      </g>
+    </svg>
+
+    <svg v-if="here" class="hero" viewBox="-20 -45 40 60" :style="{ transform: `translate(${here.x - 20}px, ${here.y - 45}px)` }" aria-hidden="true">
+      <circle class="pulse" r="13" />
+      <path d="M0 0C-3-9-14-14-14-25a14 14 0 1 1 28 0C14-14 3-9 0 0Z" />
+      <path class="hat" d="M-10-23q4-2.500 5-2.500q0-6 5-5q5-1 5 5q1 0 5 2.500q-10 3-20 0z" />
     </svg>
 
     <button
@@ -85,6 +86,7 @@ const trail = computed(() => {
   }, '')
 })
 const screen = (id) => ({ x: (ny.points[id][0] - cam.x) * cam.k + size.w / 2, y: (ny.points[id][1] - cam.y) * cam.k + size.h / 2 })
+const here = computed(() => props.loc && screen(props.loc))
 /** Tags sit beside their dot and step down when they would cover a neighbour or the hero. */
 const visibleLeads = computed(() => {
   const taken = []
@@ -208,6 +210,7 @@ defineExpose({ center: () => center(700), zoomBy })
 .city { position: relative; overflow: hidden; width: 100%; height: 100%; background: var(--water); user-select: none; }
 .city.live { touch-action: none; cursor: grab; &:active { cursor: grabbing; } }
 svg { width: 100%; height: 100%; display: block; }
+.hero { position: absolute; left: 0; top: 0; width: 40px; height: 60px; overflow: visible; will-change: transform; pointer-events: none; }
 .land { fill: var(--land); stroke: var(--street); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .thin { stroke-width: .7px; vector-effect: non-scaling-stroke; }
 .road { stroke-width: 2.2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }

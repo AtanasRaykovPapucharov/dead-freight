@@ -4,12 +4,12 @@
       <q-btn flat no-caps class="back" to="/" :icon="symOutlinedArrowBack" :label="t('common.back')" />
       <h1>{{ t('hero.title') }}</h1>
 
-      <section class="trades" role="radiogroup" :aria-label="t('hero.trade')">
+      <div class="trades" role="radiogroup" :aria-label="t('hero.trade')">
         <button v-for="k in ['pi', 'rep']" :key="k" type="button" role="radio" :aria-checked="trade === k" @click="setTrade(k)">
           <span class="face"><PortraitBust who="me" :trade="k" /></span>
           <span class="say"><strong>{{ t(`hero.${k}`) }}</strong>{{ t(`hero.${k}Text`) }}</span>
         </button>
-      </section>
+      </div>
 
       <section class="cols">
         <div>

@@ -1,5 +1,8 @@
 <template>
-  <q-dialog :model-value="!!choice" persistent :aria-label="choice && t(`skill.${o.skill}`)">
+  <q-dialog
+    :model-value="!!choice" no-backdrop-dismiss :no-esc-dismiss="!!result" :aria-label="choice && t(`skill.${o.skill}`)"
+    @update:model-value="(open) => !open && !result && emit('cancel')"
+  >
     <div v-if="choice" class="sheet dice">
       <p class="deed">{{ text }}</p>
 

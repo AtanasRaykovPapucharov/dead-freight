@@ -37,6 +37,11 @@ for (const [id, scene] of Object.entries(scenes)) {
 for (const id of Object.keys(scenes)) if (!reach.has(id) && id !== 'end_river') errors.push(`${id}: unreachable`)
 for (const lang of ['bg', 'en']) for (const id of Object.keys(langs[lang])) if (!scenes[id]) errors.push(`${lang}: orphan text ${id}`)
 
+const flags = new Set(Object.values(scenes).flatMap((s) => s.fx?.flag || []))
+const used = JSON.stringify(Object.values(scenes).map((s) => s.choices)) + JSON.stringify(langs.bg)
+for (const f of flags) if (!used.includes(`f.${f}`)) errors.push(`flag ${f} is set but never remembered`)
+for (const [, id] of used.matchAll(/[#!& ]s\.(\w+)/g)) if (!scenes[id]) errors.push(`condition s.${id}: no such scene`)
+
 const GAMES = +(process.argv[2] || 6000)
 const tally = Object.fromEntries(ENDINGS.map((e) => [e, 0]))
 const seen = new Set()
