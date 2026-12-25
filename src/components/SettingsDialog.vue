@@ -21,6 +21,16 @@
       <label class="switch"><span><strong>{{ t('settings.atmosphere') }}</strong><small class="muted">{{ t('settings.atmosphereText') }}</small></span><q-toggle v-model="settings.atmosphere" color="primary" keep-color :aria-label="t('settings.atmosphere')" /></label>
       <label class="switch"><span><strong>{{ t('settings.sound') }}</strong><small class="muted">{{ t('settings.soundText') }}</small></span><q-toggle v-model="settings.sound" color="primary" keep-color :aria-label="t('settings.sound')" /></label>
 
+      <label class="switch"><span><strong>{{ t('settings.music') }}</strong><small class="muted">{{ t('settings.musicText') }}</small></span><q-toggle v-model="settings.music" color="primary" keep-color :aria-label="t('settings.music')" /></label>
+      <div v-if="settings.sound || settings.music" class="volume"><span>{{ t('settings.volume') }}</span><q-slider v-model="settings.volume" :min="0" :max="100" color="primary" :aria-label="t('settings.volume')" /></div>
+      <label v-if="voice.supported" class="switch"><span><strong>{{ t('settings.voice') }}</strong><small class="muted">{{ t(voice.voice.value ? 'settings.voiceText' : 'voice.none') }}</small></span><q-toggle v-model="settings.voice" color="primary" keep-color :disable="!voice.voice.value" :aria-label="t('settings.voice')" /></label>
+
+      <template v-if="way">
+        <h3>{{ t('settings.install') }}</h3>
+        <p class="muted">{{ t(way === 'button' ? 'settings.installText' : 'settings.installApple') }}</p>
+        <q-btn v-if="way === 'button'" unelevated no-caps class="main-btn wide" :label="t('settings.installButton')" @click="install" />
+      </template>
+
       <h3>{{ t('settings.saves') }}</h3>
       <p class="muted">{{ t('settings.autosave') }}</p>
       <ul>
@@ -41,6 +51,8 @@ import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { symOutlinedClose, symOutlinedDarkMode, symOutlinedLightMode } from '@quasar/extras/material-symbols-outlined'
+import { useInstall } from '@/composables/useInstall'
+import { useVoice } from '@/composables/useVoice'
 import { useSettingsStore } from '@/stores/settings'
 import { useLibraryStore } from '@/stores/library'
 import { useGameStore } from '@/stores/game'
@@ -53,6 +65,8 @@ const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
 const settings = useSettingsStore()
+const voice = useVoice()
+const { way, install } = useInstall()
 const library = useLibraryStore()
 const game = useGameStore()
 const nameOf = useHeroName()
@@ -83,5 +97,8 @@ h3 { margin: 26px 0 10px; }
 .switch { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; line-height: 1.3; cursor: pointer; strong, small { display: block; } strong { font-size: 1.125rem; } small { font-size: 1rem; } }
 li { display: flex; gap: 8px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.3; div { flex: 1; } strong, span { display: block; } }
 ul { margin-top: 12px; }
+ul { margin-bottom: 8px; }
+.volume { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-top: 10px; }
+.wide { width: 100%; margin-top: 12px; }
 .quit { width: 100%; margin-top: 20px; }
 </style>

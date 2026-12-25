@@ -7,15 +7,20 @@
       </strong>
     </p>
 
+    <div v-if="ART[game.s.scene]" class="picture"><SceneArt :id="ART[game.s.scene]" /></div>
     <h1 ref="heading" tabindex="-1">{{ title }}</h1>
+    <q-btn
+      v-if="voice.supported" flat no-caps class="listen" :icon="voice.reading.value ? symOutlinedStop : symOutlinedRecordVoiceOver"
+      :label="t(voice.reading.value ? 'voice.stop' : 'voice.read')" @click="toggleVoice"
+    />
 
     <template v-for="b in blocks" :key="b.key">
-      <blockquote v-if="b.who === 'note'" class="note">{{ b.text }}</blockquote>
-      <div v-else-if="b.who" class="line" :class="{ mine: b.who === 'me' }">
+      <blockquote v-if="b.who === 'note'" class="note" :class="{ spoken: voice.current.value === b.key }">{{ b.text }}</blockquote>
+      <div v-else-if="b.who" class="line" :class="{ mine: b.who === 'me', spoken: voice.current.value === b.key }">
         <div class="face"><PortraitBust :who="b.who" /></div>
         <div><strong>{{ b.who === 'me' ? hero.full : t(`person.${b.who}`) }}</strong><p>{{ b.text }}</p></div>
       </div>
-      <p v-else class="prose">{{ b.text }}</p>
+      <p v-else class="prose" :class="{ spoken: voice.current.value === b.key }">{{ b.text }}</p>
     </template>
 
     <ul v-if="changes.length" class="changes">
@@ -23,8 +28,10 @@
     </ul>
 
     <section v-if="game.s.ended" class="ending">
-      <p>{{ t('play.ending') }} {{ ENDINGS.indexOf(game.s.ended) + 1 }} / {{ ENDINGS.length }}. {{ t('play.caseAt', { level: tm('notes.levels')[game.caseLevel] }) }}.</p>
-      <q-btn unelevated no-caps class="main-btn" :label="t('play.retry')" @click="game.retry()" />
+      <p>{{ endingNo ? `${t('play.ending')} ${endingNo} / ${endings.length}. ` : '' }}{{ t('play.caseAt', { level: tm('notes.levels')[game.caseLevel] }) }}.</p>
+      <q-btn v-if="secondCase" unelevated no-caps class="main-btn" :label="`${t('title.second')}: ${t('endings.case2')}`" @click="game.startSecondCase()" />
+      <q-btn :unelevated="!secondCase" :flat="secondCase" no-caps :class="secondCase ? 'quiet-btn' : 'main-btn'" :label="t('paths.see')" to="/paths" />
+      <q-btn flat no-caps class="quiet-btn" :label="t('play.retry')" @click="game.retry()" />
       <q-btn flat no-caps class="quiet-btn" :label="t('play.again')" to="/hero" />
       <q-btn flat no-caps class="quiet-btn" :label="t('endings.title')" to="/endings" />
     </section>
@@ -45,25 +52,46 @@
 </template>
 
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 'vue'
+import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import {
-  symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedStar, symOutlinedVpnKey, symOutlinedCasino
+  symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedRecordVoiceOver, symOutlinedStar, symOutlinedStop, symOutlinedVpnKey, symOutlinedCasino
 } from '@quasar/extras/material-symbols-outlined'
 import PortraitBust from './PortraitBust.vue'
 import { useFormat } from '@/composables/useFormat'
 import { useStory } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 import { useSettingsStore } from '@/stores/settings'
-import { ENDINGS } from '@/story/scenes'
+import { useVoice } from '@/composables/useVoice'
+import { ART } from '@/story/art'
+import { ENDINGS, OPENS_CASE_2 } from '@/story/scenes'
+
+const SceneArt = defineAsyncComponent(() => import('./SceneArt.vue'))
 
 const emit = defineEmits(['pick'])
-const { t, tm } = useI18n()
+const { t, tm, locale } = useI18n()
+const $q = useQuasar()
+const voice = useVoice()
 const game = useGameStore()
 const settings = useSettingsStore()
 const { title, hero, blocks, choiceText } = useStory()
 const { money } = useFormat()
 const heading = ref(null)
+
+const endings = computed(() => ENDINGS[game.caseNo])
+const endingNo = computed(() => endings.value.indexOf(game.s.ended) + 1)
+const secondCase = computed(() => OPENS_CASE_2.includes(game.s.ended))
+
+const readScene = () => voice.read([{ key: 'title', who: null, text: `${title.value}.` }, ...blocks.value])
+function toggleVoice () {
+  if (voice.reading.value) voice.stop()
+  else if (voice.voice.value) readScene()
+  else $q.notify({ message: t('voice.none'), color: 'secondary', timeout: 6000 })
+}
+const autoRead = () => { if (settings.voice && voice.voice.value) readScene() }
+onMounted(autoRead)
+watch(locale, voice.stop)
 
 const echo = computed(() => {
   const e = game.s.echo
@@ -88,9 +116,11 @@ const changes = computed(() => game.s.changes.map((c) => {
 
 watch(blocks, (list) => game.meet(list.map((b) => b.who)), { immediate: true })
 watch(() => [game.s.scene, game.s.log.length], async () => {
+  voice.stop()
   await nextTick()
   window.scrollTo(0, 0)
   heading.value?.focus({ preventScroll: true })
+  autoRead()
 })
 </script>
 
@@ -99,6 +129,9 @@ watch(() => [game.s.scene, game.s.log.length], async () => {
 .size-0 { --prose-size: 1.0625rem; }
 .size-2 { --prose-size: 1.375rem; }
 h1 { font-size: clamp(2.75rem, 1.6rem + 3.4vw, 4.25rem); margin: 0 0 1.5rem; outline: none; hyphens: auto; }
+h1 + .listen { margin: -.9rem 0 1.1rem -12px; min-height: 44px; padding: 4px 12px; font-size: 1.0625rem; font-weight: 600; color: var(--muted); &:hover { color: var(--mark); } }
+.picture { margin: 0 0 1.5rem; aspect-ratio: 800 / 340; background: var(--surface); overflow: hidden; }
+.spoken { box-shadow: -10px 0 0 var(--page), -14px 0 0 var(--taxi); }
 .echo { color: var(--muted); margin-bottom: 1.25rem; line-height: 1.4; strong { display: block; } }
 .good { color: var(--calm); } .bad { color: var(--alarm); } .mark { color: var(--mark); }
 

@@ -1,31 +1,42 @@
 /** Pure game rules: no Vue, no storage. The Pinia store and scripts/check-story.mjs share this file. */
-import { scenes, START } from './scenes.js'
+import { scenes, STARTS } from './scenes.js'
 import { CLUES, DEDUCTIONS, HP_MAX, TRADES, XP_STEP, SKILL_MAX } from './data.js'
 
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n))
 const add = (list, id) => (list.includes(id) ? false : (list.push(id), true))
 
-export function newState ({ trade = 'pi', first = '', last = '', named = true, skills, keepsake = 'revolver' } = {}) {
+export function newState ({ trade = 'pi', first = '', last = '', named = true, skills, keepsake = 'revolver', caseNo = 1, past = null } = {}) {
   const state = {
+    case: caseNo, past,
     trade, first, last, named, keepsake,
     skills: { ...(skills || TRADES[trade]) },
     hp: HP_MAX, luck: keepsake === 'dollar' ? 5 : 3, money: 40, heat: 0,
     xp: 0, points: 0, flask: keepsake === 'flask' ? 2 : 0,
     clues: [], items: [keepsake], flags: [], deductions: [], met: [],
     trust: { vivian: 0, ruby: 0, brannigan: 0, lena: 0 },
-    scene: START, time: ['mon', '23:10'], loc: null, route: [], act: 1,
+    scene: STARTS[caseNo], time: ['mon', '23:10'], loc: null, route: [], act: 1,
     hub: null, visits: {}, changes: [], echo: null, log: [], ended: null
   }
-  enter(state, START)
+  enter(state, STARTS[caseNo])
   return state
+}
+
+/** The hero as he walks out of the first case, ready to be carried into the second. */
+export function carryOver (s) {
+  const flags = [...s.flags]
+  if (flags.includes('ruby') && !flags.includes('ruby_dead')) flags.push('ruby_alive')
+  if (['edition', 'assembly', 'witness', 'air'].includes(s.ended)) flags.push('fell')
+  const { trade, first, last, named, keepsake, skills } = s
+  return { trade, first, last, named, keepsake, skills: { ...skills }, past: { ending: s.ended, flags } }
 }
 
 export const proof = (s) =>
   s.clues.reduce((sum, id) => sum + (CLUES[id] || 0), 0) + s.deductions.length
 
-/** Condition language: tokens joined with &. pi, rep, c.clue, d.deduction, i.item, f.flag, s.scene (visited), v.N (leads done), money>=N, t.ruby>=1 ... */
+/** Condition language: tokens joined with &, alternatives with |. pi, rep, second (the second case), c.clue, d.deduction, i.item, f.flag, s.scene (visited), v.N (leads done), money>=N, t.ruby>=1, w.flag (from the first case) ... */
 export function test (s, cond) {
   if (!cond) return true
+  if (cond.includes('|')) return cond.split('|').some((part) => test(s, part))
   return cond.split('&').every((raw) => {
     let tok = raw.trim()
     const not = tok.startsWith('!')
@@ -38,12 +49,14 @@ export function test (s, cond) {
       if (typeof val !== 'number') throw new Error(`Unknown value in condition: ${tok}`)
       ok = op === '>=' ? val >= +num : op === '<=' ? val <= +num : op === '<' ? val < +num : val > +num
     } else if (tok === 'pi' || tok === 'rep') ok = s.trade === tok
+    else if (tok === 'second') ok = s.case === 2
     else {
       const [kind, id] = tok.split('.')
       if (kind === 'c') ok = s.clues.includes(id)
       else if (kind === 'd') ok = s.deductions.includes(id)
       else if (kind === 'i') ok = s.items.includes(id)
       else if (kind === 'f') ok = s.flags.includes(id)
+      else if (kind === 'w') ok = !!s.past?.flags.includes(id)
       else if (kind === 's') ok = !!s.visits[id]
       else if (kind === 'v') ok = (s.hub?.done.length ?? 0) === +id
       else throw new Error(`Unknown condition: ${tok}`)
@@ -115,7 +128,8 @@ function enter (s, id) {
 function resolveTarget (s, to) {
   if (to !== 'hub') return to
   const hub = scenes[s.hub.id].hub
-  return s.hub.done.length >= hub.slots.length ? hub.next : s.hub.id
+  if (s.hub.done.length < hub.slots.length) return s.hub.id
+  return typeof hub.next === 'object' ? hub.next[s.trade] : hub.next
 }
 
 /** Choices that exist right now, with their original index (texts are matched by it). */

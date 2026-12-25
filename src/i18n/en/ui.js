@@ -3,6 +3,7 @@ export default {
   title: {
     lead: `A ship full of nothing is riding too high in the water. The man who noticed is already in the river.`,
     continue: 'Continue', start: 'New game', endings: 'Endings', found: '{n} of {total} found',
+    second: 'Second case',
     overwrite: `You have a game in progress. Starting a new one replaces the automatic save. Your own saves stay.`,
     overwriteYes: 'Start over'
   },
@@ -39,7 +40,7 @@ export default {
     heatText: 'How closely you are being watched. From 3 up, Charm and Street get harder.'
   },
   nav: { story: 'Story', map: 'Map', notes: 'Notebook', hero: 'Hero', menu: 'Menu' },
-  day: { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday' },
+  day: { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' },
   act: { 1: 'Act one', 2: 'Act two', 3: 'Act three', 4: 'Act four' },
   play: {
     echo: 'You chose', passed: '{skill}: success', failed: '{skill}: failure', rolled: '{total} against {dc}',
@@ -75,16 +76,30 @@ export default {
   },
   settings: {
     language: 'Language', theme: 'Look', dark: 'Night', light: 'Morning', text: 'Text size', textSizes: ['Small', 'Medium', 'Large'],
-    atmosphere: 'Rain, snow and fog', atmosphereText: 'Subtle three-dimensional motion behind the text.', sound: 'Sound', soundText: 'Rain, wind and dice.',
+    atmosphere: 'Rain, snow and fog', atmosphereText: 'Subtle three-dimensional motion behind the text.', sound: 'Sound', soundText: `Rain, footsteps, ships' horns and dice.`,
+    music: 'Music', musicText: 'A small jazz trio. It plays differently in every place.', volume: 'Volume', audio: 'Sound and music',
+    voice: 'Read to me', voiceText: `Every new scene is read out in your device's voice.`,
+    install: 'Install the game', installText: 'It gets its own icon and works without the internet.', installButton: 'Install', installApple: `Open Safari's Share menu and choose "Add to Home Screen."`,
+    update: 'There is a new version of the game.', reload: 'Reload',
     saves: 'Saves', autosave: 'The game saves itself after every choice. You can also keep separate moments here.', slot: 'Save {n}', emptySlot: 'Empty',
     save: 'Save', load: 'Load', saved: 'Saved', loaded: 'Loaded', quit: 'Back to the cover'
   },
+  voice: { read: 'Read it to me', stop: 'Stop reading', none: 'This device has no English voice. You can add one in its language and speech settings.' },
+  paths: {
+    title: 'The paths', see: 'See the paths', none: 'Play at least one scene and your path will show up here.',
+    intro: 'Every dot is a scene. Tap one to see which.', seen: `You've seen {n} of {total} scenes in this case.`, now: 'This time', before: 'Another time', never: 'Not yet',
+    turns: 'Your turnings', turnsText: 'The places where it could have gone another way.', chose: 'You chose', other: 'The rest', untried: 'never tried', tried: 'tried before', hidden: 'One more choice was hidden from you. | {n} more choices were hidden from you.',
+    unknown: `You haven't gotten here yet`, chapterOf: '{act}'
+  },
   endings: {
-    title: 'Endings', intro: 'Nine ways for one week in December to end.', hidden: `You haven't gotten here yet`,
+    title: 'Endings', intro: 'Ten ways for one week in December to end.', case1: 'Dead Freight', case2: `Another Man's Hand`, onlyRep: 'For the reporter only', hidden: `You haven't gotten here yet`,
     edition: 'First edition', assembly: 'Sixty languages', witness: 'The witness', harbor: 'A clean harbor', small: 'Small fry',
-    lisbon: 'The Lisbon flight', florida: 'The man in Florida', war: `Somebody else's war`, river: `The river doesn't ask`
+    lisbon: 'The Lisbon flight', florida: 'The man in Florida', war: `Somebody else's war`, river: `The river doesn't ask`, air: 'Live',
+    hand: 'His own hand', price: 'The price of a signature', silence: 'Of my own free will', forgery: `Another man's hand`
   },
   endingHint: {
+    air: 'The red light is on and nobody dares come in.', hand: 'A man signs his name for the first time in thirty years.', price: 'The truth wins and sends the bill.',
+    silence: 'You sign with your right hand.', forgery: 'It all comes out to the penny.',
     edition: 'The truth runs seven columns wide.', assembly: 'One voice from the booth reaches the whole world.', witness: 'The woman who counts decides to dictate.',
     harbor: `One ship doesn't sail.`, small: 'Half the truth, on page five.', lisbon: 'Two tickets and a suitcase.', florida: `You sign with another man's pen.`,
     war: 'Number twelve gets there on time.', river: 'Fitz reads the tag twice.'
@@ -92,25 +107,31 @@ export default {
   person: {
     me: 'Me', vivian: 'Vivian Crane', ruby: 'Ruby Lake', brannigan: 'Lieutenant Brannigan', lena: 'Lena Markova', hattie: 'Hattie Sloane', gus: 'Gus Pappas',
     dutch: 'Dutch Kessler', thorne: 'Lucius Thorne', crane: 'Julian Crane', sandor: 'Consul Sandor', haldane: 'Senator Haldane', abel: 'Miss Abel',
-    fitz: 'Fitz', driver: 'The driver', voice: 'A voice', note: 'Document'
+    fitz: 'Fitz', driver: 'The driver', voice: 'A voice', note: 'Document', walt: 'Walt Pruitt', ozzie: 'Ozzie', grey: 'Amos Gray', mina: 'Mina Fein', fein: 'August Fein', hayes: 'Mrs. Hayes', judge: 'Judge Morse'
   },
   personText: {
     vivian: 'Your client. Fox collar, dry eyes, figures a little too exact.', ruby: 'Sings at the Blue Canary. Raised her brother alone.',
     brannigan: 'Homicide. Three years to his pension, and peppermints.', lena: 'UN interpreter, born in Plovdiv. Seven languages and one principle.',
     hattie: 'City editor of the Courier. Her cigarette is never lit.', gus: `Night watchman in Red Hook. Saw what he didn't want to.`,
     dutch: 'Lord of the docks. White scarf, heavy hand.', thorne: 'Attorney. Describes the future in a quiet voice.', crane: 'A banker with a name and no backbone.',
-    sandor: 'Consul of Litoria. Medals from three regimes.', haldane: 'Chairman of the relief committee. Has his eye on the White House.'
+    sandor: 'Consul of Litoria. Medals from three regimes.', haldane: 'Chairman of the relief committee. Has his eye on the White House.',
+    abel: 'Twenty-six years at the bank. Brings violets on Sundays.', walt: `The Courier's star. Taught you to ask who's paying.`, ozzie: `Has run the paper's mailroom since the Crash.`,
+    grey: `Publisher by inheritance. He kept his grandfather's debt.`, mina: 'Red beret, rubber boots, straight questions.', fein: 'An engraver with the cleanest hands in New York.',
+    hayes: 'Knows an ink by its smell.', judge: 'Threw her own brother out of her courtroom.'
   },
   place: {
     office: '44th Street', courier: 'Park Row', morgue: 'Bellevue morgue', club: 'The Blue Canary', wallst: 'Wall Street', un: 'United Nations',
     mansion: 'Fifth Avenue', penn: 'Penn Station', police: 'Centre Street', harlem: 'Harlem', coney: 'Coney Island', tower: 'Park Avenue',
-    bridge: 'Brooklyn Bridge', idlewild: 'Idlewild', pier: 'Red Hook', warehouse: 'Gowanus'
+    bridge: 'Brooklyn Bridge', idlewild: 'Idlewild', pier: 'Red Hook', warehouse: 'Gowanus',
+    bar: 'The Last Column', radio: 'Studio Three', grave: 'Green-Wood', pens: 'Fourth Avenue', prison: 'Greenwich Village', ellis: 'Ellis Island', loft: 'Canal Street', grand: 'Grand Central', court: 'Foley Square'
   },
   placeText: {
     office: 'The office, two steps from Times Square', courier: 'City room of the New York Courier', morgue: 'First Avenue and 26th', club: '52nd Street, below the sidewalk',
     wallst: 'Continental Maritime Trust', un: 'First Avenue, above the East River', mansion: 'The Crane house, facing the park', penn: 'Locker 317, lower level',
     police: 'Police headquarters', harlem: `135th Street, over the shoemaker's`, coney: 'The Pappas carousel', tower: 'The Montclair, top floor',
-    bridge: 'The footwalk, first arch', idlewild: 'The airport on Jamaica Bay', pier: 'Where the Meridian Star is berthed', warehouse: 'Warehouse 9, by the canal'
+    bridge: 'The footwalk, first arch', idlewild: 'The airport on Jamaica Bay', pier: 'Where the Meridian Star is berthed', warehouse: 'Warehouse 9, by the canal',
+    bar: `The newspapermen's bar on Fulton Street`, radio: 'The station on Broadway, eleventh floor', grave: 'The cemetery above the harbor', pens: 'The pen shop between the bookstores', prison: `The women's prison`,
+    ellis: 'The Great Hall on the island', loft: `A. Fein's loft`, grand: 'Under the clock with four faces', court: 'The courthouse'
   },
   borough: { manhattan: 'Manhattan', brooklyn: 'Brooklyn', queens: 'Queens', bronx: 'The Bronx', staten: 'Staten Island', jersey: 'New Jersey', hudson: 'Hudson River', east: 'East River', bay: 'Upper Bay' },
   clue: {
@@ -136,7 +157,25 @@ export default {
     letter: [`The senator's letter`, '"The twelfth will bring you what your generals require. W. H."'],
     confession: [`Haldane's words`, 'The senator himself admitted to the empty ships, and said why.'],
     rifles: ['Two thousand rifles', 'Under the grain, under the red cross. "Gift of the American People."'],
-    suitcase: [`The consul's suitcase`, 'Cash, serial numbers and a list of names from the Daybreak Fund.']
+    suitcase: [`The consul's suitcase`, 'Cash, serial numbers and a list of names from the Daybreak Fund.'],
+    maillog: ['The receiving log', 'On November 24 Tommy Reese wrote to you personally. The letter was signed for by "W. P."'],
+    tommy_letter: [`Tommy's letter`, `"I have been counting something that isn't there." He waited three Thursdays for you at the Blue Canary.`],
+    mortgage: [`The paper's mortgage`, `Since Monday the Courier's presses have been in the hands of a fund.`],
+    deadhand: [`The dead man's letter`, 'Tommy Reese confesses that he lied. It is dated four months after his death.'],
+    pencil: ['Pencil, not ink', 'Tommy wrote only in indelible pencil. The letters were written with a pen.'],
+    cardboard: ['A violet watermark', 'The card on the grave is the same handmade stock as the forged letter. One word has been rubbed out on it: "Forgive."'],
+    mina: ['The girl with the violets', 'Mina Fein brings Tommy flowers because her father "writes him" at night.'],
+    ink: ['Ink with a violet in it', 'The recipe belongs to one man only: the engraver August Fein.'],
+    specimen: ['Thirty-one letters', `Tommy's real handwriting: pencil, barred sevens and a great many apologies.`],
+    numbers: ['The total', 'Tommy never added. Whoever wrote the letter was solving a problem.'],
+    grammar: ['Foreign syntax', 'The sentence was thought in another language. Vienna or Prague, before the war.'],
+    mark: ['A violet for a dot', 'In the last line of every letter the craftsman hid a flower with five petals.'],
+    horn: ['Two shorts and a long', `Behind Thorne's voice was the government launch to Ellis Island.`],
+    drafts: ['Eleven tries', 'Drafts of your signature. On the back: "Please notice."'],
+    fein: [`August Fein's words`, 'He wrote all five letters. Thorne is holding his daughter.'],
+    visitors: [`The visitors' book`, 'Thorne was on the island four times, always the day before a new letter turned up.'],
+    enlarged: ['Eight times life size', 'Blown up, you can see the writing was drawn: the line never thins.'],
+    lefthand: ['A left-handed signature', `Thorne will carry into court a confession that isn't in your hand.`]
   },
   deduction: {
     false_sister: ['The false sister', 'Tommy had one sister, and she sings. So Vivian lied in her very first sentence.'],
@@ -144,6 +183,11 @@ export default {
     murder: ['He died dry', 'Blood in the hold, dry lungs. Tommy was killed aboard. The harbor was just a drawer.'],
     long_arm: ['The long arm', `The bank's lawyer gets carbons of police orders. He has the law on subscription.`],
     white_house: ['Road to the White House', `Empty ships fill Haldane's campaign chest. The picture has them all at one table.`],
-    twelfth_ship: ['The loud spring', 'The twelfth ship is carrying arms for a coup under a red cross.']
+    twelfth_ship: ['The loud spring', 'The twelfth ship is carrying arms for a coup under a red cross.'],
+    bought_ink: ['Whose ink it is', `The Daybreak Fund doesn't only buy posters. It bought the presses that could expose it.`],
+    two_hands: ['Two hands', `Tommy's pencil and the forger's pen. The handwriting is the same. The habits aren't.`],
+    one_bottle: ['One inkwell', 'The ink in the letters was cooked in the loft where he practiced your signature too.'],
+    the_island: ['The man on the island', `The boat behind the voice and the name in the book lead to one place. That's where they keep the one who writes.`],
+    violets: ['The violets', 'The flower on the grave and the flower in the dot are by one hand. He is sorry, and he is asking to be caught.']
   }
 }

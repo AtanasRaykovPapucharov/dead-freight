@@ -118,7 +118,8 @@ export default {
     c: [
       `The morgue at Bellevue. See Tommy before they bury him along with the official version.`,
       `The Red Hook docks. The Meridian Star is still tied up there.`,
-      `The Blue Canary. Somebody there was waiting for Tommy every Thursday.`
+      `The Blue Canary. Somebody there was waiting for Tommy every Thursday.`,
+      `The mailroom, three floors under my desk. Tommy was a letter writer. He may have written to us.`
     ]
   },
 

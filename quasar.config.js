@@ -26,5 +26,15 @@ export default defineConfig(() => ({
     plugins: ['Dialog', 'Notify']
   },
 
-  animations: []
+  animations: [],
+
+  pwa: {
+    workboxMode: 'GenerateSW',
+    injectPWAMetaTags: false,
+    extendPWAGenerateSWOptions (cfg) {
+      cfg.maximumFileSizeToCacheInBytes = 4 * 1024 * 1024 // everything, so the whole game plays offline
+      cfg.skipWaiting = true
+      cfg.clientsClaim = true
+    }
+  }
 }))

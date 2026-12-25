@@ -9,16 +9,18 @@
         <div class="acts">
           <q-btn v-if="game.active" unelevated no-caps class="main-btn" :label="t('title.continue')" to="/play" />
           <q-btn :unelevated="!game.active" :flat="game.active" no-caps :class="game.active ? 'quiet-btn' : 'main-btn'" :label="t('title.start')" @click="begin" />
+          <q-btn v-if="library.hero" flat no-caps class="quiet-btn" :label="`${t('title.second')}: ${t('endings.case2')}`" @click="secondCase" />
         </div>
       </div>
     </div>
 
     <footer>
-      <q-btn flat no-caps class="small" to="/endings">{{ t('title.endings') }} {{ library.endings.length }}/{{ ENDINGS.length }}</q-btn>
+      <q-btn flat no-caps class="small" to="/endings">{{ t('title.endings') }} {{ library.endings.length }}/{{ TOTAL }}</q-btn>
       <div>
         <q-btn flat no-caps class="small" :label="settings.locale === 'bg' ? 'English' : 'Български'" @click="settings.changeLocale(settings.locale === 'bg' ? 'en' : 'bg')" />
         <q-btn flat class="small" :icon="settings.dark ? symOutlinedLightMode : symOutlinedDarkMode" :aria-label="t(settings.dark ? 'settings.light' : 'settings.dark')" @click="settings.setDark(!settings.dark)" />
-        <q-btn flat class="small" :icon="settings.sound ? symOutlinedVolumeUp : symOutlinedVolumeOff" :aria-label="t('settings.sound')" :aria-pressed="settings.sound" @click="settings.sound = !settings.sound" />
+        <q-btn flat class="small" :icon="loud ? symOutlinedVolumeUp : symOutlinedVolumeOff" :aria-label="t('settings.audio')" :aria-pressed="loud" @click="settings.sound = settings.music = !loud" />
+        <q-btn v-if="way" flat class="small" :icon="symOutlinedDownload" :aria-label="t('settings.install')" @click="way === 'button' ? install() : (open = true)" />
         <q-btn flat class="small" :icon="symOutlinedSettings" :aria-label="t('common.settings')" @click="open = true" />
       </div>
     </footer>
@@ -27,7 +29,7 @@
     <q-dialog v-model="warn">
       <div class="sheet warn">
         <p>{{ t('title.overwrite') }}</p>
-        <q-btn unelevated no-caps class="main-btn" :label="t('title.overwriteYes')" to="/hero" />
+        <q-btn unelevated no-caps class="main-btn" :label="t('title.overwriteYes')" @click="confirm" />
         <q-btn v-close-popup flat no-caps class="quiet-btn" :label="t('common.cancel')" />
       </div>
     </q-dialog>
@@ -35,12 +37,13 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { symOutlinedDarkMode, symOutlinedLightMode, symOutlinedSettings, symOutlinedVolumeOff, symOutlinedVolumeUp } from '@quasar/extras/material-symbols-outlined'
+import { symOutlinedDarkMode, symOutlinedDownload, symOutlinedLightMode, symOutlinedSettings, symOutlinedVolumeOff, symOutlinedVolumeUp } from '@quasar/extras/material-symbols-outlined'
 import CoverArt from '@/components/CoverArt.vue'
 import SettingsDialog from '@/components/SettingsDialog.vue'
+import { useInstall } from '@/composables/useInstall'
 import { useGameStore } from '@/stores/game'
 import { useLibraryStore } from '@/stores/library'
 import { useSettingsStore } from '@/stores/settings'
@@ -53,9 +56,21 @@ const library = useLibraryStore()
 const settings = useSettingsStore()
 const open = ref(false)
 const warn = ref(false)
+const TOTAL = ENDINGS[1].length + ENDINGS[2].length
+const loud = computed(() => settings.sound || settings.music)
+const { way, install } = useInstall()
 // Fetch the next screens while the cover is being admired.
 onMounted(() => setTimeout(() => { import('@/pages/HeroPage.vue'); import('@/pages/PlayPage.vue') }, 1200))
-const begin = () => (game.active ? (warn.value = true) : router.push('/hero'))
+const confirm = () => { warn.value = false; go() }
+// Both buttons replace the running game, so both ask first.
+let go = () => {}
+function ask (action) {
+  go = action
+  if (game.active) warn.value = true
+  else action()
+}
+const begin = () => ask(() => router.push('/hero'))
+const secondCase = () => ask(() => { game.startSecondCase(); router.push('/play') })
 </script>
 
 <style scoped lang="scss">
@@ -66,7 +81,7 @@ const begin = () => (game.active ? (warn.value = true) : router.push('/hero'))
 h1 { font-size: clamp(5.5rem, min(14.5vw, 25vh), 13rem); font-weight: 900; line-height: .78; text-transform: uppercase; max-width: 5ch; margin-left: -.03em; }
 .line { margin-top: 1.4rem; font-weight: 700; font-size: 1.25rem; line-height: 1.25; max-width: 22rem; }
 .lead { margin-top: .7rem; font: 500 1.125rem/1.45 var(--prose); max-width: 25rem; }
-.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.5rem; .quiet-btn { background: var(--page) !important; } }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.5rem; max-width: 26rem; .quiet-btn { background: var(--page) !important; } }
 footer { position: relative; z-index: 2; display: flex; justify-content: space-between; padding: 8px clamp(8px, 4vw, 68px) 12px; background: #060f14; color: #dfe7e4; }
 .small { min-height: 44px; min-width: 44px; font-size: 1.0625rem; font-weight: 600; padding: 4px 12px; &:hover { color: var(--taxi); } }
 .warn { width: min(420px, 92vw); padding: 24px; display: grid; gap: 12px; font-size: 1.125rem; line-height: 1.45; }

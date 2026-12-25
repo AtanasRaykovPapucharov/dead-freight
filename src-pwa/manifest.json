@@ -1,0 +1,17 @@
+{
+  "id": "dead-freight",
+  "name": "Мъртъв товар / Dead Freight",
+  "short_name": "Мъртъв товар",
+  "description": "Криминална книга-игра. Ню Йорк, декември 1953.",
+  "lang": "bg",
+  "orientation": "any",
+  "display": "standalone",
+  "background_color": "#0e222c",
+  "theme_color": "#0e222c",
+  "categories": ["games", "books", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

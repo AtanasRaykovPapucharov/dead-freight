@@ -18,7 +18,8 @@ export default {
       `Police headquarters on Centre Street. Lieutenant Brannigan closed the case in a day.`,
       `Ruby's apartment in Harlem.`,
       `Coney Island. Where the summer goes in winter.`,
-      [`#pi# The New York Courier. Its files remember more than the city does.`, `#rep# The Courier's files, and my editor. I'm bringing her half a story.`]
+      [`#pi# The New York Courier. Its files remember more than the city does.`, `#rep# The Courier's files, and my editor. I'm bringing her half a story.`],
+      `The Last Column. Walt Pruitt's been picking up my mail. I'd like to hear why.`
     ]
   },
 

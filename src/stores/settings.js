@@ -9,7 +9,10 @@ export const useSettingsStore = defineStore('settings', {
     dark: true,
     textSize: 1,
     atmosphere: true,
-    sound: false
+    sound: false,
+    music: false,
+    volume: 60,
+    voice: false // read every new scene aloud
   }),
   actions: {
     async changeLocale (locale) {

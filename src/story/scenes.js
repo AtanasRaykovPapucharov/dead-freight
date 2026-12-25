@@ -16,12 +16,15 @@
  *   check   [skill, difficulty, options]; then `ok` and `fail` replace `to`
  *   lead    true for hub destinations, also drawn as pins on the map
  */
+import journalist from './journalist.js'
+import case2, { ENDINGS2, START2 } from './case2.js'
+
 const home = { pi: 'office', rep: 'courier' }
 const go = (to, extra = {}) => ({ to, ...extra })
 const roll = (skill, dc, ok, fail, extra = {}) => ({ check: { skill, dc }, ok, fail, ...extra })
 const back = [go('hub')]
 
-export const START = 'a1_start'
+export const STARTS = { 1: 'a1_start', 2: START2 }
 
 export const scenes = {
   /* ---------- Act one. Monday night ---------- */
@@ -47,7 +50,8 @@ export const scenes = {
     choices: [
       go('m1_morgue', { lead: 'morgue' }),
       go('p1_pier', { lead: 'pier' }),
-      go('c1_club', { lead: 'club' })
+      go('c1_club', { lead: 'club' }),
+      go('j1_mail', { lead: 'courier', if: 'rep' })
     ] },
 
   m1_morgue: { loc: 'morgue', mood: 'smoke', choices: [
@@ -122,7 +126,7 @@ export const scenes = {
 
   /* ---------- Act two. Tuesday and Wednesday ---------- */
   hub2: { act: 2, loc: home, mood: 'fog', at: ['tue', '09:00'],
-    hub: { slots: [['tue', '10:30'], ['tue', '17:00'], ['wed', '10:15'], ['wed', '16:40']], next: 'a3_car' },
+    hub: { slots: [['tue', '10:30'], ['tue', '17:00'], ['wed', '10:15'], ['wed', '16:40']], next: { pi: 'a3_car', rep: 'j_publisher' } },
     choices: [
       go('w2_bank', { lead: 'wallst' }),
       go('u2_un', { lead: 'un' }),
@@ -131,7 +135,8 @@ export const scenes = {
       go('b2_police', { lead: 'police' }),
       go('r2_harlem', { lead: 'harlem', if: 'f.ruby' }),
       go('g2_coney', { lead: 'coney', if: 'f.gus' }),
-      go('k2_courier', { lead: 'courier' })
+      go('k2_courier', { lead: 'courier' }),
+      go('j2_bar', { lead: 'bar', if: 'rep & f.walt' })
     ] },
 
   w2_bank: { loc: 'wallst', mood: 'fog', choices: [
@@ -309,7 +314,8 @@ export const scenes = {
       go('f_pier', { lead: 'pier' }),
       go('f_air', { lead: 'idlewild' }),
       go('f_press', { lead: 'courier' }),
-      go('f_un', { lead: 'un', if: 'f.lena_ready' })
+      go('f_un', { lead: 'un', if: 'f.lena_ready' }),
+      go('j3_radio', { lead: 'radio', if: 'rep & f.air | rep & f.decoy' })
     ] },
 
   f_pier: { loc: 'pier', mood: 'snow', choices: [
@@ -370,12 +376,13 @@ export const scenes = {
   f_un_cut: { loc: 'un', mood: 'snow', fx: { heat: 1 }, choices: [go('a4_dawn')] },
 
   a4_dawn: { loc: home, mood: 'snow', at: ['fri', '06:15'], choices: [{ route: [
+    ['f.onair & proof>=6', 'end_air'],
     ['f.world & proof>=6', 'end_assembly'],
     ['f.testifies & proof>=7', 'end_witness'],
     ['f.printed & proof>=9', 'end_edition'],
     ['f.stopped & f.hattie & proof>=9', 'end_edition'],
     ['f.stopped', 'end_harbor'],
-    ['f.world', 'end_small'],
+    ['f.world | f.onair', 'end_small'],
     ['f.printed & proof>=3', 'end_small'],
     ['f.testifies', 'end_small'],
     ['proof>=8', 'end_small'],
@@ -390,7 +397,16 @@ export const scenes = {
   end_war: { loc: home, mood: 'snow', at: ['fri', '07:00'], ending: 'war', choices: [] },
   end_florida: { loc: 'tower', mood: 'smoke', ending: 'florida', choices: [] },
   end_lisbon: { loc: 'idlewild', mood: 'snow', ending: 'lisbon', choices: [] },
-  end_river: { mood: 'fog', ending: 'river', choices: [] }
+  end_river: { mood: 'fog', ending: 'river', choices: [] },
+
+  ...journalist,
+  ...case2
 }
 
-export const ENDINGS = ['edition', 'assembly', 'witness', 'harbor', 'small', 'lisbon', 'florida', 'war', 'river']
+/** Endings of each case. `air` belongs to the reporter alone, `river` can end either case. */
+export const ENDINGS = {
+  1: ['edition', 'assembly', 'witness', 'air', 'harbor', 'small', 'lisbon', 'florida', 'war', 'river'],
+  2: ENDINGS2
+}
+/** Endings that leave a hero in New York with something to come back to. */
+export const OPENS_CASE_2 = ['edition', 'assembly', 'witness', 'air', 'harbor', 'small', 'war']

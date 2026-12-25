@@ -11,7 +11,7 @@
     <template v-else>
       <h3>{{ t('notes.clues') }}</h3>
       <p class="muted">{{ t('notes.connectHint') }}</p>
-      <p class="links">{{ game.openLinks ? t('notes.remaining', game.openLinks) : done ? t('notes.allFound') : '' }}</p>
+      <p class="links">{{ game.openLinks ? t('notes.remaining', game.openLinks) : game.allLinks ? t('notes.allFound') : '' }}</p>
       <ul>
         <li v-for="id in clues" :key="id">
           <button type="button" class="clue" :class="{ on: pair.includes(id) }" :aria-pressed="pair.includes(id)" @click="toggle(id)">
@@ -50,7 +50,6 @@ const game = useGameStore()
 const pair = ref([])
 const message = ref('')
 const clues = computed(() => [...game.s.clues].reverse())
-const done = computed(() => game.s.deductions.length === Object.keys(DEDUCTIONS).length)
 
 function toggle (id) {
   message.value = ''

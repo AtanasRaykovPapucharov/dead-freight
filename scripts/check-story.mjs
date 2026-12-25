@@ -1,20 +1,20 @@
 /** Validates the story graph and both translations, then plays thousands of random games. */
-import { scenes, ENDINGS, START } from '../src/story/scenes.js'
+import { scenes, ENDINGS, OPENS_CASE_2, STARTS } from '../src/story/scenes.js'
 import { CLUES, DEDUCTIONS } from '../src/story/data.js'
-import { newState, available, choose, rollDice, test, parseBlock, deduce, proof, raise } from '../src/story/engine.js'
+import { newState, available, choose, rollDice, test, parseBlock, deduce, proof, raise, carryOver } from '../src/story/engine.js'
 
 const langs = {}
 for (const lang of ['bg', 'en']) {
-  langs[lang] = Object.assign({}, ...(await Promise.all([1, 2, 3, 4].map(async (n) => (await import(`../src/i18n/${lang}/story/act${n}.js`)).default))))
+  langs[lang] = Object.assign({}, ...(await Promise.all(['act1', 'act2', 'act3', 'act4', 'journalist', 'case2'].map(async (n) => (await import(`../src/i18n/${lang}/story/${n}.js`)).default))))
 }
 const errors = []
-const reach = new Set([START])
+const reach = new Set(Object.values(STARTS))
 const probe = newState()
 probe.hub = { id: 'hub1', done: [] }
 
 for (const [id, scene] of Object.entries(scenes)) {
   const targets = scene.choices.flatMap((c) => c.route ? c.route.map((r) => r[1]) : [c.to, c.ok, c.fail]).filter(Boolean)
-  if (scene.hub) targets.push(scene.hub.next)
+  if (scene.hub) targets.push(...(typeof scene.hub.next === 'object' ? Object.values(scene.hub.next) : [scene.hub.next]))
   for (const t of targets) { if (t !== 'hub' && !scenes[t]) errors.push(`${id}: unknown target ${t}`); reach.add(t) }
   if (!scene.ending && !scene.choices.length) errors.push(`${id}: dead end`)
   for (const cl of [...(scene.fx?.clue || [])]) if (!(cl in CLUES)) errors.push(`${id}: unknown clue ${cl}`)
@@ -43,31 +43,46 @@ for (const f of flags) if (!used.includes(`f.${f}`)) errors.push(`flag ${f} is s
 for (const [, id] of used.matchAll(/[#!& ]s\.(\w+)/g)) if (!scenes[id]) errors.push(`condition s.${id}: no such scene`)
 
 const GAMES = +(process.argv[2] || 6000)
-const tally = Object.fromEntries(ENDINGS.map((e) => [e, 0]))
 const seen = new Set()
-let steps = 0
-const proofs = []
-for (let g = 0; g < GAMES; g++) {
-  const s = newState({ trade: g % 2 ? 'pi' : 'rep', first: 'A', last: 'B', keepsake: ['revolver', 'camera', 'flask', 'dollar'][g % 4] })
-  for (const k of ['nose', 'nerve', 'street']) s.skills[k]++
+const keep = ['revolver', 'camera', 'flask', 'dollar']
+const report = {}
+
+function play (s) {
   let n = 0
   while (!s.ended) {
-    if (++n > 80) { errors.push('endless game'); break }
+    if (++n > 90) { errors.push('endless game'); break }
     seen.add(s.scene)
     const opts = available(s)
     if (!opts.length) { errors.push(`stuck in ${s.scene}`); break }
     let pick = opts[Math.floor(Math.random() * opts.length)]
-    if (pick.to === 'end_florida' && opts.length > 1 && Math.random() < 0.7) pick = opts[1]
+    if (['end_florida', 'kend_silence'].includes(pick.to) && opts.length > 1 && Math.random() < 0.7) pick = opts.find((o) => o !== pick)
     choose(s, pick, pick.check ? rollDice(s, pick) : null)
-    if (g % 3) for (const [, [a, b]] of Object.entries(DEDUCTIONS)) if (s.clues.includes(a) && s.clues.includes(b)) deduce(s, a, b)
+    for (const [a, b] of Object.values(DEDUCTIONS)) if (s.clues.includes(a) && s.clues.includes(b)) deduce(s, a, b)
     while (s.points && raise(s, ['nose', 'nerve', 'charm', 'street', 'fists'][Math.floor(Math.random() * 5)]));
   }
-  steps += n; seen.add(s.scene); tally[s.ended]++; proofs.push(proof(s))
+  seen.add(s.scene)
+  return n
 }
+function note (key, s, n) {
+  const r = (report[key] ??= { games: 0, scenes: 0, proof: 0, ends: {} })
+  r.games++; r.scenes += n; r.proof += proof(s); r.ends[s.ended] = (r.ends[s.ended] || 0) + 1
+}
+for (let g = 0; g < GAMES; g++) {
+  const trade = g % 2 ? 'pi' : 'rep'
+  const s = newState({ trade, first: 'A', last: 'B', keepsake: keep[Math.floor(g / 2) % 4] })
+  for (const k of ['nose', 'nerve', 'street']) s.skills[k]++
+  note(`case 1, ${trade}`, s, play(s))
+  if (!OPENS_CASE_2.includes(s.ended)) continue
+  const s2 = newState({ ...carryOver(s), caseNo: 2 })
+  note('case 2', s2, play(s2))
+}
+for (const e of [...ENDINGS[1], ...ENDINGS[2]]) if (!Object.values(report).some((r) => r.ends[e])) errors.push(`ending ${e} never reached`)
 for (const id of Object.keys(scenes)) if (!seen.has(id)) errors.push(`${id}: never visited in ${GAMES} games`)
 const words = (l) => Object.values(langs[l]).flatMap((s) => [s.t, ...s.b, ...s.c.flat()]).join(' ').split(/\s+/).length
 console.log(`${Object.keys(scenes).length} scenes, words: bg ${words('bg')}, en ${words('en')}`)
-console.log(`${GAMES} random games, average ${(steps / GAMES).toFixed(1)} scenes, average case strength ${(proofs.reduce((a, b) => a + b, 0) / GAMES).toFixed(1)}`)
-console.table(Object.fromEntries(Object.entries(tally).map(([k, v]) => [k, `${(v / GAMES * 100).toFixed(1)}%`])))
-if (errors.length) { console.error([...new Set(errors)].join('\n')); process.exit(1) }
-console.log('Story is sound.')
+for (const [key, r] of Object.entries(report)) {
+  console.log(`\n${key}: ${r.games} random games, average ${(r.scenes / r.games).toFixed(1)} scenes, case strength ${(r.proof / r.games).toFixed(1)}`)
+  console.log(Object.entries(r.ends).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${k} ${(v / r.games * 100).toFixed(1)}%`).join('\n'))
+}
+if (errors.length) { console.error('\n' + [...new Set(errors)].join('\n')); process.exit(1) }
+console.log('\nStory is sound.')

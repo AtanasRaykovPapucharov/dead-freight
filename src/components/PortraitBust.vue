@@ -20,6 +20,7 @@
     <template v-for="x in p.extra || []" :key="x">
       <g v-if="x === 'glasses'" fill="none" :stroke="p.metal || '#e9efe9'" stroke-width="1.5"><circle cx="33.5" cy="38" r="5" /><circle cx="47.5" cy="38" r="5" /><path d="M38.500 38h4" /></g>
       <path v-else-if="x === 'moustache'" d="M33 48q7-4 14 0q-1 2-7 1q-6 1-7-1z" fill="var(--hair)" />
+      <path v-else-if="x === 'beard'" d="M27 44q3 8 13 6q10 2 13-6q1 14-5 20q-8 8-16 0q-6-6-5-20z" fill="var(--hair)" />
       <path v-else-if="x === 'scarf'" d="M26 60q14 10 28 0l3 7q-8 5-14 5l3 8H34l1-9q-8 0-12-5z" fill="#e9efe9" />
       <path v-else-if="x === 'fur'" d="M17 66q4-8 10-6q4-4 8 0l5 8 5-8q4-4 8 0q6-2 10 6q2 6-4 7l-14 7H31l-10-7q-6-1-4-7z" fill="#a8552f" />
       <path v-else-if="x === 'collar'" d="M31 60l9 9 9-9 4 4-9 16h-8l-9-16z" fill="#e9efe9" />
@@ -48,6 +49,7 @@ const INK = '#0c1c24'
 const HATS = {
   fedora: ['M14 30C22 23 26 24 28 23C28 9 33 9 40 12C47 9 52 9 52 23C55 24 60 24 66 30C56 35 24 35 14 30Z', 'M28 20q12 4 24 0v5q-12 4-24 0z'],
   cap: ['M24 28C22 14 36 11 46 13C56 14 58 22 57 27L66 31C58 33 34 32 24 30Z', null],
+  beret: ['M20 26C18 12 34 6 48 9C62 11 64 24 56 27C46 24 32 25 20 26Z', null],
   knit: ['M25 30C24 10 56 10 55 30Z', 'M24 26h32v6H24z'],
   driver: ['M22 24C22 12 58 12 58 24L55 29H25Z', 'M25 27h30l5 5q-20 3-36 0z']
 }
@@ -78,6 +80,13 @@ const CAST = {
   sandor: { ground: '#7a5a86', skin: '#ddb08c', hair: '#201815', coat: '#1f1a2a', hairTop: 'slick', extra: ['moustache', 'collar', 'medals'] },
   haldane: { ground: '#dfe6e3', skin: '#efcbb0', hair: '#aeb7b8', coat: '#23465a', hairTop: 'parted', wide: true, extra: ['collar', 'tie'] },
   abel: { ground: '#c7a7a2', skin: '#efd2bd', hair: '#8b8078', coat: '#4a4f63', behind: 'bun', hairTop: 'slick', extra: ['glasses', 'collar'], metal: INK },
+  walt: { ground: '#c98f3d', skin: '#ecc7a8', hair: '#d6dad6', coat: '#5a2f38', hairTop: 'parted', extra: ['collar', 'bow'] },
+  ozzie: { ground: '#6f8f86', skin: '#8a5a3c', hair: '#c9cfcb', coat: '#3a4a45', hairTop: 'short', extra: ['glasses', 'moustache'], metal: '#e9efe9' },
+  grey: { ground: '#8b8f95', skin: '#ecd3c2', hair: '#6a6f73', coat: '#2a3036', hairTop: 'slick', extra: ['collar', 'tie'], tie: '#5a6166' },
+  mina: { ground: '#86a7c4', skin: '#f3d3ba', hair: '#4a2c1c', coat: '#3b5f8c', behind: 'long', hairTop: 'waves', hat: 'beret', hatColor: '#c23a52', extra: [] },
+  fein: { ground: '#7d5aa6', skin: '#ead0bb', hair: '#e8ecea', coat: '#33343f', hairTop: 'slick', extra: ['beard', 'glasses'], metal: INK },
+  hayes: { ground: '#b7c08a', skin: '#edd0bb', hair: '#e3e6e4', coat: '#4c3d55', behind: 'bun', hairTop: 'slick', lips: true, extra: ['collar', 'earring'] },
+  judge: { ground: '#40566a', skin: '#e9cbb4', hair: '#b9bfbf', coat: '#0c1c24', hairTop: 'short', extra: ['glasses', 'collar'], metal: '#e9efe9' },
   fitz: { ground: '#b9cfcf', skin: '#e6bd9f', hair: '#a4552c', coat: '#eef2ef', hairTop: 'short', extra: [] },
   driver: { ground: '#37505a', skin: '#d3a37f', hair: '#222', coat: '#15242b', hat: 'driver', hatColor: '#0f1b21', band: '#2a3d45', wide: true, extra: ['collar'] },
   voice: { ground: '#5b6d72', skin: '#5b6d72', hair: INK, coat: INK, hat: 'fedora', band: INK, extra: [] }

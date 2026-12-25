@@ -9,6 +9,7 @@ export default {
       `#f.dutch_turned# Somebody had pushed a note under my door, unsigned: "Gates open. I'm sick."`,
       `#f.hattie# Hattie sent a boy over with a sandwich and one line: "Seven columns. Midnight. Don't make me fill it with the crossword."`,
       `#f.lena_ready# Lena left a message of a single word. She'd said it in eight languages, to be sure I'd get it: "Ready."`,
+      `#f.air# Walt Pruitt had left a cigar on my desk, and a note: "Nine thirty. The door's open. Don't be late like me."`,
       `#f.ruby_saved# Ruby was asleep on the couch under my trench coat with her fists beneath her chin, like a child guarding something.`,
       `#f.ruby_dead# A green silk scarf was hanging on the chair. I couldn't move it and I couldn't look at it.`,
       `#f.lisbon# There was a ticket to Lisbon in my pocket. It was light as a feather. I felt for it every ten minutes.`,
@@ -18,7 +19,8 @@ export default {
       `Red Hook. The twelfth ship must not sail.`,
       [`#s.a3_viv# Idlewild Airport. The consul, the suitcase and Vivian.`, `#!s.a3_viv# Idlewild Airport. The consul's running tonight, and I doubt his hands are empty.`],
       `The Courier. The truth has to get on paper before somebody buys it.`,
-      `The United Nations. Lena's in the booth, and there are sixty delegations in the hall.`
+      `The United Nations. Lena's in the booth, and there are sixty delegations in the hall.`,
+      `Studio Three, nine thirty. The whole country tunes in to Walt Pruitt.`
     ]
   },
 
@@ -335,6 +337,7 @@ export default {
       `#f.ruby_dead# At the Blue Canary they keep table three empty. The bartender goes on polishing a glass that's been clean for weeks. People call this a victory, and I guess they're right. I carry the bill around in my head.`,
       `#!f.ruby# They gave Tommy Reese a nice stone. Somebody leaves violets by it every Sunday. Miss Abel claims she has no idea who.`,
       `#f.ruby_safe# Ruby came back from Baltimore with one suitcase and the two drawings. There's a cup of tea on table three at the Blue Canary that nobody drinks. Sometimes, on the last verse, she looks over at me.`,
+      `#f.walt_broke# Walt Pruitt resigned the same morning. He left a cigar and a pen on my desk. I gave the cigar to Ozzie.`,
       `#f.thorne_broke# Thorne's umbrella is in the evidence locker. Exhibit one.`,
       `#f.gus_safe# Gus sent me a postcard from Boston with a horse drawn on it. On the back it said: "Sugar's been asking for you."`,
       `I'm no hero. I just counted to twelve one time and didn't stop at eleven.`,
@@ -442,7 +445,8 @@ export default {
       `At the Bellevue morgue Fitz will put down his sandwich. He'll read the tag twice.`,
       `fitz> {first} {last}. And I was just getting to know the face.`,
       `Then, since there's nobody else to do it, he'll draw up the sheet and tuck me in the way it ought to be done.`,
-      `The twelfth ship will sail on time.`
+      `#!second# The twelfth ship will sail on time.`,
+      `#second# Monday at ten, at Foley Square, they'll admit five letters. There won't be anybody left to say they aren't his.`
     ], c: []
   }
 }

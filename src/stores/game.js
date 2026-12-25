@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
-import { scenes } from '@/story/scenes'
+import { OPENS_CASE_2, scenes } from '@/story/scenes'
 import * as engine from '@/story/engine'
-import { DEDUCTIONS, PEOPLE } from '@/story/data'
+import { DEDUCTIONS, PEOPLE, deductionsFor } from '@/story/data'
 import { useLibraryStore } from './library'
 
 const clone = (o) => JSON.parse(JSON.stringify(o))
@@ -16,6 +16,7 @@ export const useGameStore = defineStore('game', {
 
   getters: {
     active: (st) => !!st.s && !st.s.ended,
+    caseNo: (st) => st.s?.case || 1,
     scene: (st) => (st.s ? scenes[st.s.scene] : null),
     choices: (st) => (st.s ? engine.available(st.s) : []),
     leads () { return this.choices.filter((c) => c.lead) },
@@ -25,6 +26,7 @@ export const useGameStore = defineStore('game', {
     /** Links the hero could make right now with the clues he holds. */
     openLinks: (st) => Object.entries(DEDUCTIONS)
       .filter(([id, pair]) => !st.s.deductions.includes(id) && pair.every((c) => st.s.clues.includes(c))).length,
+    allLinks: (st) => deductionsFor(st.s).every((id) => st.s.deductions.includes(id)),
     people: (st) => PEOPLE.filter((id) => st.s?.met.includes(id))
   },
 
@@ -33,6 +35,10 @@ export const useGameStore = defineStore('game', {
       this.s = engine.newState(hero)
       this.checkpoint = clone(this.s)
       this.unread = { notes: false, hero: false }
+    },
+    startSecondCase () {
+      const hero = useLibraryStore().hero
+      if (hero) this.start({ ...clone(hero), caseNo: 2 })
     },
     odds (choice) { return engine.odds(this.s, choice) },
     roll (choice) { return engine.rollDice(this.s, choice) },
@@ -45,7 +51,10 @@ export const useGameStore = defineStore('game', {
       if (kinds.includes('clue')) this.unread.notes = true
       if (kinds.includes('point')) this.unread.hero = true
       if (this.s.act !== act) this.checkpoint = clone(this.s)
-      if (this.s.ended) useLibraryStore().foundEnding(this.s.ended)
+      const library = useLibraryStore()
+      library.remember(this.s)
+      if (this.s.ended) library.foundEnding(this.s.ended)
+      if (OPENS_CASE_2.includes(this.s.ended)) library.hero = engine.carryOver(this.s)
     },
     meet (ids) {
       for (const id of ids) if (PEOPLE.includes(id) && !this.s.met.includes(id)) this.s.met.push(id)
