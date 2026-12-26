@@ -1,14 +1,14 @@
 import { defineStore } from 'pinia'
 import { OPENS_CASE_2, scenes } from '@/story/scenes'
 import * as engine from '@/story/engine'
-import { DEDUCTIONS, PEOPLE, deductionsFor } from '@/story/data'
+import { DEDUCTIONS, PARTNERS, PEOPLE, deductionsFor, partnerTrade } from '@/story/data'
 import { published } from '@/story/paper'
 import { useLibraryStore } from './library'
 
 const clone = (o) => JSON.parse(JSON.stringify(o))
 
 export const useGameStore = defineStore('game', {
-  persist: true,
+  persist: { wake: (saved) => { engine.upgrade(saved.s); engine.upgrade(saved.checkpoint) } },
   state: () => ({
     s: null, // the engine state, see story/engine.js
     checkpoint: null, // a copy from the start of the current act
@@ -28,6 +28,8 @@ export const useGameStore = defineStore('game', {
     openLinks: (st) => Object.entries(DEDUCTIONS)
       .filter(([id, pair]) => !st.s.deductions.includes(id) && pair.every((c) => st.s.clues.includes(c))).length,
     allLinks: (st) => deductionsFor(st.s).every((id) => st.s.deductions.includes(id)),
+    /** The other hero, once the two have shaken hands. */
+    partner: (st) => (st.s?.flags.includes('partner') ? { trade: partnerTrade(st.s), skills: PARTNERS[partnerTrade(st.s)] } : null),
     people: (st) => PEOPLE.filter((id) => st.s?.met.includes(id))
   },
 
@@ -42,8 +44,11 @@ export const useGameStore = defineStore('game', {
       const hero = useLibraryStore().hero
       if (hero) this.start({ ...clone(hero), caseNo: 2 })
     },
-    odds (choice) { return engine.odds(this.s, choice) },
-    roll (choice) { return engine.rollDice(this.s, choice) },
+    odds (choice, assist) { return engine.odds(this.s, choice, assist) },
+    roll (choice, assist) { return engine.rollDice(this.s, choice, assist) },
+    canAssist (choice) { return !!this.partner && engine.canAssist(this.s, choice) },
+    sendOdds (choice) { return engine.sendOdds(this.s, choice.send) },
+    spendAssist () { this.s.assist-- },
     spendLuck () { this.s.luck-- },
 
     choose (choice, result) {
@@ -75,9 +80,9 @@ export const useGameStore = defineStore('game', {
     },
     raise (skill) { return engine.raise(this.s, skill) },
     drink () { return engine.drink(this.s) },
-    retry () { this.s = clone(this.checkpoint) },
+    retry () { this.s = engine.upgrade(clone(this.checkpoint)) },
     load (game) {
-      this.s = clone(game.s)
+      this.s = engine.upgrade(clone(game.s))
       this.checkpoint = clone(game.checkpoint)
     }
   }

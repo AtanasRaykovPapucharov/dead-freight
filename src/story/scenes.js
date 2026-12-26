@@ -8,16 +8,20 @@
  *   at      [day, 'HH:MM'] sets the story clock
  *   fx      effects applied on arrival
  *   hub     { slots, next }: an open chapter; each slot is one lead the hero has time for
+ *   grants  [[condition, effects]]: what the partner brings back when he reports
+ *   solo    next scene for old saves that have no partner
  *   ending  id of the ending
  *
  * Choice
  *   to      next scene ('hub' returns to the open chapter)
  *   if      condition, see engine.js > test()
  *   check   [skill, difficulty, options]; then `ok` and `fail` replace `to`
+ *   send    { lead, skill, dc, ease }: the partner takes a lead alone, see partner.js
  *   lead    true for hub destinations, also drawn as pins on the map
  */
 import journalist from './journalist.js'
 import case2, { ENDINGS2, START2 } from './case2.js'
+import partner from './partner.js'
 
 const home = { pi: 'office', rep: 'courier' }
 const go = (to, extra = {}) => ({ to, ...extra })
@@ -40,18 +44,19 @@ export const scenes = {
     go('a1_fair', { if: 'pi', fx: { money: 25 } }),
     go('a1_fair', { if: 'rep' })
   ] },
-  a1_money: { loc: home, mood: 'rain', choices: [go('hub1')] },
-  a1_truth: { loc: home, mood: 'rain', fx: { trust: { vivian: 1 }, flag: ['fear'] }, choices: [go('hub1')] },
-  a1_cold: { loc: home, mood: 'rain', fx: { trust: { vivian: -1 } }, choices: [go('hub1')] },
-  a1_fair: { loc: home, mood: 'rain', fx: { trust: { vivian: 1 } }, choices: [go('hub1')] },
+  a1_money: { loc: home, mood: 'rain', choices: [go('d1_meet')] },
+  a1_truth: { loc: home, mood: 'rain', fx: { trust: { vivian: 1 }, flag: ['fear'] }, choices: [go('d1_meet')] },
+  a1_cold: { loc: home, mood: 'rain', fx: { trust: { vivian: -1 } }, choices: [go('d1_meet')] },
+  a1_fair: { loc: home, mood: 'rain', fx: { trust: { vivian: 1 } }, choices: [go('d1_meet')] },
 
   hub1: { act: 1, loc: home, mood: 'rain',
-    hub: { slots: [['mon', '23:50'], ['tue', '01:30']], next: 'a1_home' },
+    hub: { slots: [['mon', '23:50'], ['tue', '01:30']], next: 'd1_report' },
     choices: [
       go('m1_morgue', { lead: 'morgue' }),
       go('p1_pier', { lead: 'pier' }),
       go('c1_club', { lead: 'club' }),
-      go('j1_mail', { lead: 'courier', if: 'rep' })
+      go('j1_mail', { lead: 'courier', if: 'rep' }),
+      go('d1_send', { if: 'f.partner & !f.sent_hub1' })
     ] },
 
   m1_morgue: { loc: 'morgue', mood: 'smoke', choices: [
@@ -119,14 +124,14 @@ export const scenes = {
     roll('nerve', 8, 'a1_thrown', 'a1_thorne_wins'),
     roll('nose', 8, 'a1_thorne_read', 'a1_thorne_wins')
   ] },
-  a1_bribe: { loc: home, mood: 'rain', fx: { flag: ['bought'], clue: ['band'], heat: -1 }, choices: [go('hub2')] },
+  a1_bribe: { loc: home, mood: 'rain', fx: { flag: ['bought'], clue: ['band'], heat: -1 }, choices: [go('d1_envelope', { if: 'f.partner' }), go('hub2', { if: '!f.partner' })] },
   a1_thrown: { loc: home, mood: 'rain', fx: { clue: ['card'], heat: 1, luck: 1 }, choices: [go('hub2')] },
   a1_thorne_read: { loc: home, mood: 'rain', fx: { clue: ['card'] }, choices: [go('hub2')] },
   a1_thorne_wins: { loc: home, mood: 'rain', fx: { heat: 1 }, choices: [go('hub2')] },
 
   /* ---------- Act two. Tuesday and Wednesday ---------- */
   hub2: { act: 2, loc: home, mood: 'fog', at: ['tue', '09:00'],
-    hub: { slots: [['tue', '10:30'], ['tue', '17:00'], ['wed', '10:15'], ['wed', '16:40']], next: { pi: 'a3_car', rep: 'j_publisher' } },
+    hub: { slots: [['tue', '10:30'], ['tue', '17:00'], ['wed', '10:15'], ['wed', '16:40']], next: 'd2_report' },
     choices: [
       go('w2_bank', { lead: 'wallst' }),
       go('u2_un', { lead: 'un' }),
@@ -136,7 +141,8 @@ export const scenes = {
       go('r2_harlem', { lead: 'harlem', if: 'f.ruby' }),
       go('g2_coney', { lead: 'coney', if: 'f.gus' }),
       go('k2_courier', { lead: 'courier' }),
-      go('j2_bar', { lead: 'bar', if: 'rep & f.walt' })
+      go('j2_bar', { lead: 'bar', if: 'rep & f.walt' }),
+      go('d2_send', { if: 'f.partner & !f.sent_hub2' })
     ] },
 
   w2_bank: { loc: 'wallst', mood: 'fog', choices: [
@@ -264,7 +270,8 @@ export const scenes = {
   a3_driver: { loc: home, mood: 'rain', fx: { flag: ['upper'], luck: 1 }, choices: [go('a3_senator')] },
   a3_warehouse: { loc: 'warehouse', mood: 'smoke', fx: { hp: -1 }, choices: [
     roll('street', 9, 'a3_escape', 'a3_beaten'),
-    roll('nerve', 9, 'a3_doubt', 'a3_beaten')
+    roll('nerve', 9, 'a3_doubt', 'a3_beaten'),
+    go('d3_rescue', { if: 'f.partner & t.partner>=2' })
   ] },
   a3_escape: { loc: 'warehouse', mood: 'fog', fx: { luck: 1 }, choices: [go('a3_senator')] },
   a3_doubt: { loc: 'warehouse', mood: 'smoke', fx: { flag: ['dutch_doubt'] }, choices: [go('a3_senator')] },
@@ -290,7 +297,8 @@ export const scenes = {
     go('a3_cops', { if: 'f.ally' }),
     go('a3_turn', { if: 'f.dutch_doubt' }),
     roll('nerve', 10, 'a3_saved', 'a3_dead'),
-    roll('fists', 10, 'a3_saved', 'a3_dead', { gun: true })
+    roll('fists', 10, 'a3_saved', 'a3_dead', { gun: true }),
+    go('d3_bridge', { if: 'f.partner & t.partner>=4' })
   ] },
   a3_trade: { loc: 'bridge', mood: 'fog', fx: { flag: ['ruby_saved'], trust: { ruby: 2 } }, choices: [go('hub3')] },
   a3_trade_lost: { loc: 'bridge', mood: 'fog', fx: { flag: ['ruby_saved'], trust: { ruby: 2 } }, choices: [go('hub3')] },
@@ -315,7 +323,8 @@ export const scenes = {
       go('f_air', { lead: 'idlewild' }),
       go('f_press', { lead: 'courier' }),
       go('f_un', { lead: 'un', if: 'f.lena_ready' }),
-      go('j3_radio', { lead: 'radio', if: 'rep & f.air | rep & f.decoy' })
+      go('j3_radio', { lead: 'radio', if: 'rep & f.air | rep & f.decoy' }),
+      go('d3_plan', { if: 'f.partner & !f.sent_hub3' })
     ] },
 
   f_pier: { loc: 'pier', mood: 'snow', at: ['thu', '22:30'], choices: [
@@ -375,7 +384,11 @@ export const scenes = {
   f_un_you: { loc: 'un', mood: 'snow', fx: { flag: ['world'], clue: ['confession'] }, choices: [go('a4_dawn')] },
   f_un_cut: { loc: 'un', mood: 'snow', fx: { heat: 1 }, choices: [go('a4_dawn')] },
 
-  a4_dawn: { loc: home, mood: 'snow', at: ['fri', '06:15'], choices: [{ route: [
+  a4_dawn: { loc: home, mood: 'snow', at: ['fri', '06:15'], grants: [
+    ['f.ok_hub3_pier', { clue: ['rifles'], flag: ['stopped'], trust: { partner: 1 } }],
+    ['f.ok_hub3_idlewild', { clue: ['suitcase'], trust: { partner: 1 } }],
+    ['f.ok_hub3_courier', { flag: ['printed'], trust: { partner: 1 } }]
+  ], choices: [{ route: [
     ['f.onair & proof>=6', 'end_air'],
     ['f.world & proof>=6', 'end_assembly'],
     ['f.testifies & proof>=7', 'end_witness'],
@@ -383,7 +396,7 @@ export const scenes = {
     ['f.stopped & f.hattie & proof>=9', 'end_edition'],
     ['f.stopped', 'end_harbor'],
     ['f.world | f.onair', 'end_small'],
-    ['f.printed & proof>=3', 'end_small'],
+    ['f.printed', 'end_small'],
     ['f.testifies', 'end_small'],
     ['proof>=8', 'end_small'],
     ['', 'end_war']
@@ -400,6 +413,7 @@ export const scenes = {
   end_river: { mood: 'fog', ending: 'river', choices: [] },
 
   ...journalist,
+  ...partner,
   ...case2
 }
 

@@ -115,6 +115,11 @@ export default {
     b: [`A broken water main flooded cellars in Queens last night. No one was hurt. Residents are carrying furniture and Christmas presents out into the snow.`, `Also on this page: Senator Warren Haldane lit the tree in front of an orphanage in the company of fourteen children. "They are our daybreak," he said.`, `Shipping news, inside pages.`],
     n: `I looked for my story. It was between the water main and the tree, where the blank line is.`
   },
+  pulled: {
+    h: `A clarification`, d: `Publisher withdraws this morning's front page`,
+    b: [`In its morning edition the Courier printed assertions about relief ships to Litoria for which the documents are incomplete. Until the matter is settled, the article is withdrawn.`, `The bank that handles the payments has assured this newspaper of its deep respect for a free press and for due dates.`, `In the space thus freed: a water main has burst in Queens.`],
+    n: `By noon they'd sold two hundred thousand. They can't withdraw those.`
+  },
   irregular: {
     h: `Irregularities in relief freight`,
     b: [`Certain irregularities have been found in the paperwork for relief shipments to Litoria. Two clerks have been dismissed. The banker Julian Crane has resigned for reasons of health.`, `Senator Haldane thanked the vigilant press.`],
@@ -123,7 +128,7 @@ export default {
   obituary: {
     h: `Thomas Reese, tally clerk, 1924 to 1953`,
     b: [`He worked in Red Hook, and he counted crates. He drank tea, which is remembered on the docks. He wrote letters home for men who couldn't, and he apologized when he was short a word.`, `Newspapers generally describe what a man owned. Thomas Reese owned one notebook and the habit of writing down what he saw. It turned out to be worth about as much as a senator.`, `#s.l2_open | s.l2_lost# In his locker they found a clean shirt and a teddy bear for a child he didn't know.`, `Flowers may be brought to Green-Wood. He liked violets.`],
-    n: `The shortest thing I ever wrote. The longest I ever sat over one.`
+    n: [`#rep | !f.partner# The shortest thing I ever wrote. The longest I ever sat over one.`, `{pfirst} was up all night writing it. All I did was tell him about the tea.`]
   },
   resigns: {
     h: `Haldane resigns`, d: `Attorney Thorne arrested while buying a ticket`,

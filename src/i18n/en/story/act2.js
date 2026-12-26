@@ -6,6 +6,7 @@ export default {
       `#v.0# There was a senator on the radio. Warren Haldane, chairman of the Overseas Relief Committee, was explaining in a velvet voice that America had already sent Litoria eleven shiploads of grain and medicine, every one paid for through Continental Maritime Trust. They said he'd be the next president. The people saying it were the ones who usually decide.`,
       `#v.0# Tommy Reese had tallied the cargo on those ships. And he'd counted something that wasn't there. Sailors have a name for space that's paid for and travels empty: dead freight.`,
       `#v.0# The Meridian Star was sailing Thursday night. That gave me two days. Four calls, if I didn't sleep and nobody stopped me.`,
+      `#v.0 & f.partner & !f.bought# {pfirst} had pushed a note under the door: "Tell me where. I've slept enough, two whole hours."`,
       `#v.1# Tuesday afternoon. The city was pretending to work and I was pretending nobody was behind me. Three calls left.`,
       `#v.2# Wednesday morning. The papers had Christmas sales and hope for Litoria. Both were in small print at the bottom. I had time for two more stops.`,
       `#v.3# Wednesday afternoon. Time had shrunk to a single address. The fog was lifting, and it's always coldest underneath.`
@@ -19,7 +20,8 @@ export default {
       `Ruby's apartment in Harlem.`,
       `Coney Island. Where the summer goes in winter.`,
       [`#pi# The New York Courier. Its files remember more than the city does.`, `#rep# The Courier's files, and my editor. I'm bringing her half a story.`],
-      `The Last Column. Walt Pruitt's been picking up my mail. I'd like to hear why.`
+      `The Last Column. Walt Pruitt's been picking up my mail. I'd like to hear why.`,
+      `Split the visits with {pfirst}. The fifth can be his.`
     ]
   },
 
@@ -386,7 +388,8 @@ export default {
       `#!s.m1_brannigan# brannigan> {last}, isn't it? I hear you've been asking around. If you want to turn yourself in, the line's downstairs.`,
       `me> I want to talk about Tommy Reese.`,
       `brannigan> Who's Tommy Reese?`,
-      `He said it without looking at me. There was a sheet of paper with a seal on it under his elbow, and he covered it with his hand, the way a kid hides a bad report card.`
+      `He said it without looking at me. There was a sheet of paper with a seal on it under his elbow, and he covered it with his hand, the way a kid hides a bad report card.`,
+      `#rep & f.partner# There was an old photograph in the open drawer: him and {pfirst} {plast}, forty pounds younger, leaning on a patrol car. He saw me looking and shut it with his knee.`
     ],
     c: [
       `"His lungs were dry, Mike. You know it and I know it. All that's left is for the coroner to find out."`,
@@ -450,6 +453,8 @@ export default {
     b: [
       `Over the shoemaker's a narrow staircase went up, smelling of fried onions and wax. Behind a wall somebody was practicing scales on a trumpet, patiently, the way you sort rice.`,
       `Ruby opened the door with a scarf on her hair and no makeup at all. She was prettier that way, and more dangerous: it left the other person nothing to hide behind.`,
+      `#!s.c1_club# It was the first time we'd met. All I knew about her was what {pfirst} had told me over a slice of apple pie. He'd left out the eyes.`,
+      `#!s.c1_club# ruby> You're the other one. Your friend said you'd come. He also said to get the coffee into you before you start talking.`,
       `ruby> Tommy liked that chair. It creaks. Sit, if it doesn't bother you.`,
       `The chair creaked. On the wall were two kid's drawings of ships, one of them smiling.`,
       `ruby> I raised him. I'm all the family he had. Tell me you came with something and not for something.`,
@@ -467,8 +472,10 @@ export default {
       `She took a tea tin down from the shelf and emptied it on the table: buttons, a Coney Island ticket from 1938, and a flat brass key.`,
       `ruby> He brought it last Tuesday. "If I'm late, Ruby, give it to somebody who pays for his own glass." I thought it was for his locker at work.`,
       `Number 317, stamped PENN STA. Pennsylvania Station.`,
-      `me> I don't pay for all of them.`,
-      `ruby> I know. But you had the grace to be ashamed.`
+      `#s.c1_club# me> I don't pay for all of them.`,
+      `#s.c1_club# ruby> I know. But you had the grace to be ashamed.`,
+      `#!s.c1_club# me> I haven't broken anything yet.`,
+      `#!s.c1_club# ruby> It's early, {last}.`
     ],
     c: [`The key is warm from her hand. Put it away.`]
   },
@@ -516,7 +523,7 @@ export default {
       `There were footprints in the dust. One set belonged to an old man. The other was newer.`
     ],
     c: [
-      `Say it quietly: "Gus, it's me. Your coffee's still keeping me awake."`,
+      [`#s.p1_gus# Say it quietly: "Gus, it's me. Your coffee's still keeping me awake."`, `Say it quietly: "Gus, {pfirst} sent me. Your coffee's still keeping him awake."`],
       `Follow the second set of prints without breathing.`
     ]
   },
@@ -575,6 +582,7 @@ export default {
       `Hattie Sloane ran the city desk from behind a partition made of glass and profanity. She had gray hair cut short as a headline and a cigarette nobody had ever seen lit.`,
       `#pi# hattie> {last}. The last time you brought me a story we got sued twice. One of them was right.`,
       `#rep# hattie> {last}! Two days you've been gone. I hope you've either cracked something or died. I don't pay for anything in between.`,
+      `#pi & f.partner# hattie> And tell {plast} I pay him to write, not to walk around behind you.`,
       `me> Haldane. The relief ships. They're sailing empty.`,
       `The pencil stopped in her hand. In a newsroom that's a minute of silence.`,
       `hattie> Close the door. And talk as if every word is going to cost me a thousand dollars. Because it is.`

@@ -1,5 +1,5 @@
 <template>
-  <!-- The whole story in one picture: a ship riding high, its red waterline in the air, and one man who sees it. -->
+  <!-- The whole story in one picture: a ship riding high, its red waterline in the air, and two men who see it. -->
   <svg class="cover" :viewBox="$q.screen.lt.sm ? '262 -330 560 1130' : '0 0 1200 800'" :preserveAspectRatio="$q.screen.lt.sm ? 'xMidYMax slice' : 'xMaxYMax slice'" aria-hidden="true">
     <rect y="-600" width="1200" height="1400" fill="var(--sky-1)" />
     <path d="M0 330 L1200 250 V800 H0Z" fill="var(--sky-2)" />
@@ -48,6 +48,17 @@
       <path d="M474 548l24 14l24-14l8 22l-32 6l-30-6z" />
     </g>
     <path stroke="var(--lamp)" stroke-width="3" fill="none" opacity=".9" d="M524 512q12 3 20 9M542 566q5 50 4 92l7 42" />
+    <!-- his partner, leaning on the lamp post -->
+    <path fill="var(--figure)" opacity=".45" d="M652 750 L790 800 H700 L632 752Z" />
+    <g fill="var(--figure)">
+      <path d="M622 578q18-13 38-12q23 0 36 13q8 34 6 74l-9 3l-1 18l-10 78h-20l-3-62l-9-22l-10 30l-14 54l-19-1l9-72l2-34q-4-36 4-67z" />
+      <path d="M622 580q-9 24-6 44l24 14l5-13l-13-11l6-24z" />
+      <path d="M646 560q-4-20 0-28h28q6 12 1 28q-14 9-29 0z" />
+      <path d="M628 531q12-8 20-10q1-22 13-22q5 3 10 0q12 1 13 23q11 4 17 11q-34 7-73-2z" />
+      <path d="M602 742h32v8h-36zM662 744h32v8h-32z" />
+    </g>
+    <path d="M628 606l22-8l6 22l-22 8z" fill="var(--hull-lit)" />
+    <path stroke="var(--lamp)" stroke-width="3" fill="none" opacity=".9" d="M650 519q-10 3-19 9M628 580q-7 20-6 40" />
     <rect x="352" y="704" width="36" height="40" fill="var(--figure)" /><rect x="342" y="696" width="56" height="12" fill="var(--figure)" />
   </svg>
 </template>

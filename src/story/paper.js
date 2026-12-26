@@ -7,7 +7,7 @@
  *   size   lead (one per issue), story or brief
  *   if     condition from engine.js: what has to have happened for the paper to print it
  *   end    printed only after one of these endings, whatever its date
- *   by     hero | walt | desk (no byline)
+ *   by     hero (the reporter of the two, player or partner) | walt | desk (no byline)
  *   art    drawing from SceneArt.vue, printed as a halftone
  */
 import { test } from './engine.js'
@@ -39,7 +39,8 @@ export const ARTICLES = [
   A('witness', 1, '1953-12-18', 1, 'lead', { by: 'hero', art: 'airport', end: ['witness'] }),
   A('air', 1, '1953-12-18', 1, 'lead', { end: ['air'] }),
   A('harbor', 1, '1953-12-18', 1, 'lead', { art: 'pier', end: ['harbor'] }),
-  A('flood', 1, '1953-12-18', 1, 'lead', { end: ['small', 'war'] }),
+  A('flood', 1, '1953-12-18', 1, 'lead', { if: '!f.printed', end: ['small', 'war'] }),
+  A('pulled', 1, '1953-12-18', 1, 'lead', { late: true, if: 'f.printed', end: ['small'] }),
   A('irregular', 1, '1953-12-18', 5, 'brief', { end: ['small'] }),
   A('obituary', 1, '1953-12-19', 6, 'story', { by: 'hero', end: ['edition', 'assembly', 'witness', 'air', 'harbor'] }),
   A('resigns', 1, '1953-12-19', 1, 'lead', { end: ['edition'] }),

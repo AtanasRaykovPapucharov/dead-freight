@@ -31,6 +31,11 @@
         <div v-if="o.heat"><dt>{{ t('dice.heat') }}</dt><dd>−{{ o.heat }}</dd></div>
       </dl>
 
+      <button v-if="!result && offer" type="button" class="mate" :aria-pressed="assist" @click="assist = !assist">
+        <span class="face-of"><PortraitBust who="partner" /></span>
+        <span>{{ t(assist ? 'dice.assistOn' : 'dice.assist', { name: hero.pfirst, skill: t(`skill.${o.skill}`), n: offer, m: game.s.skills[o.skill] }) }}<em v-if="assist">{{ t('dice.assistOff') }}</em></span>
+      </button>
+
       <div class="acts">
         <template v-if="!result">
           <q-btn unelevated no-caps class="main-btn" autofocus :label="t('dice.roll')" @click="roll" />
@@ -52,7 +57,9 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useGameStore } from '@/stores/game'
+import PortraitBust from './PortraitBust.vue'
 import { useSound } from '@/composables/useSound'
+import { useStory } from '@/composables/useStory'
 
 const props = defineProps({ choice: { type: Object, default: null }, text: { type: String, default: '' } })
 const emit = defineEmits(['done', 'cancel'])
@@ -63,7 +70,10 @@ const sound = useSound()
 const result = ref(null)
 const rolling = ref(false)
 const turns = ref(0)
-const o = computed(() => props.choice && game.odds(props.choice))
+const assist = ref(false) // roll with the partner's skill
+const { hero } = useStory()
+const o = computed(() => props.choice && game.odds(props.choice, assist.value))
+const offer = computed(() => props.choice && game.canAssist(props.choice) && game.partner.skills[props.choice.check.skill])
 const needText = computed(() => (o.value.need <= 3 ? t('dice.always') : o.value.need >= 12 ? t('dice.only') : t('dice.need', { n: o.value.need })))
 
 const PIPS = { 1: ['e'], 2: ['a', 'i'], 3: ['a', 'e', 'i'], 4: ['a', 'c', 'g', 'i'], 5: ['a', 'c', 'e', 'g', 'i'], 6: ['a', 'c', 'd', 'f', 'g', 'i'] }
@@ -75,7 +85,8 @@ function pose (i) {
 }
 
 function roll () {
-  result.value = game.roll(props.choice)
+  if (assist.value && !result.value) game.spendAssist()
+  result.value = game.roll(props.choice, assist.value)
   turns.value++
   rolling.value = true
   sound.dice()
@@ -86,7 +97,7 @@ function again () {
   game.spendLuck()
   roll()
 }
-watch(() => props.choice, () => { result.value = null; rolling.value = false; turns.value = 0 })
+watch(() => props.choice, () => { assist.value = false; result.value = null; rolling.value = false; turns.value = 0 })
 </script>
 
 <style scoped lang="scss">
@@ -104,5 +115,8 @@ watch(() => props.choice, () => { result.value = null; rolling.value = false; tu
 }
 .verdict { text-align: center; min-height: 72px; h2 { font-size: 2.25rem; margin-bottom: 6px; } .good { color: var(--calm); } .bad { color: var(--alarm); } }
 dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 14px 0 20px; color: var(--muted); div { display: flex; gap: 6px; } dd { margin: 0; font-weight: 700; color: var(--text); } }
+.mate { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; width: 100%; margin-bottom: 14px; padding: 0 12px 0 0; min-height: 48px; text-align: left; background: var(--page); color: var(--text); border: 0; cursor: pointer; font: 600 1.0625rem/1.2 var(--ui);
+  .face-of { width: 48px; height: 48px; } em { display: block; font-style: normal; font-weight: 500; text-decoration: underline; } &:hover { box-shadow: 0 0 0 2px var(--trail); } &[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--taxi); }
+}
 .acts { display: flex; flex-direction: column; gap: 10px; }
 </style>

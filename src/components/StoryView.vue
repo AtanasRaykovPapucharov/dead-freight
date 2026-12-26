@@ -18,7 +18,7 @@
       <blockquote v-if="b.who === 'note'" class="note" :class="{ spoken: voice.current.value === b.key }">{{ b.text }}</blockquote>
       <div v-else-if="b.who" class="line" :class="{ mine: b.who === 'me', spoken: voice.current.value === b.key }">
         <div class="face"><PortraitBust :who="b.who" /></div>
-        <div><strong>{{ b.who === 'me' ? hero.full : t(`person.${b.who}`) }}</strong><p>{{ b.text }}</p></div>
+        <div><strong>{{ personName(b.who) }}</strong><p>{{ b.text }}</p></div>
       </div>
       <p v-else class="prose" :class="{ spoken: voice.current.value === b.key }">{{ b.text }}</p>
     </template>
@@ -46,6 +46,7 @@
           {{ c.index < 0 ? t('play.dead') : choiceText(game.s.scene, c.index) }}
         </span>
         <span v-if="c.check" class="odds"><b>{{ t(`skill.${c.check.skill}`) }}</b>{{ t('play.chance', { n: game.odds(c).chance }) }}</span>
+        <span v-else-if="c.send" class="odds"><b>{{ t(`skill.${c.send.skill}`) }}</b>{{ t('play.chance', { n: game.sendOdds(c).chance }) }}</span>
         <span v-else-if="c.fx?.money" class="odds"><b>{{ c.fx.money > 0 ? '+' : '−' }}{{ money(c.fx.money) }}</b></span>
       </button>
     </nav>
@@ -57,11 +58,11 @@ import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import {
-  symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedNewspaper, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedRecordVoiceOver, symOutlinedStar, symOutlinedStop, symOutlinedVpnKey, symOutlinedCasino
+  symOutlinedDirectionsWalk, symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedNewspaper, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedRecordVoiceOver, symOutlinedStar, symOutlinedStop, symOutlinedVpnKey, symOutlinedCasino
 } from '@quasar/extras/material-symbols-outlined'
 import PortraitBust from './PortraitBust.vue'
 import { useFormat } from '@/composables/useFormat'
-import { useStory } from '@/composables/useStory'
+import { usePersonName, useStory } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 import { useSettingsStore } from '@/stores/settings'
 import { useVoice } from '@/composables/useVoice'
@@ -77,6 +78,7 @@ const voice = useVoice()
 const game = useGameStore()
 const settings = useSettingsStore()
 const { title, hero, blocks, choiceText } = useStory()
+const personName = usePersonName()
 const { money } = useFormat()
 const heading = ref(null)
 
@@ -110,7 +112,8 @@ const changes = computed(() => game.s.changes.map((c) => {
     case 'luck': return { icon: symOutlinedCasino, tone: c.n > 0 ? 'good' : 'bad', text: t('change.luck', { n: signed(c.n) }) }
     case 'heat': return { icon: symOutlinedLocalFireDepartment, tone: c.n > 0 ? 'bad' : 'good', text: t('change.heat', { n: signed(c.n) }) }
     case 'point': return { icon: symOutlinedStar, tone: 'mark', text: t('change.point') }
-    case 'trust': return { icon: c.n > 0 ? symOutlinedPerson : symOutlinedPersonOff, tone: c.n > 0 ? 'good' : 'bad', text: t(c.n > 0 ? 'change.up' : 'change.down', { name: t(`person.${c.id}`) }) }
+    case 'trust': return { icon: c.n > 0 ? symOutlinedPerson : symOutlinedPersonOff, tone: c.n > 0 ? 'good' : 'bad', text: t(c.n > 0 ? 'change.up' : 'change.down', { name: personName(c.id) }) }
+    case 'sent': return { icon: symOutlinedDirectionsWalk, tone: 'mark', text: t('change.sent', { name: hero.value.pfirst, place: t(`place.${c.id}`) }) }
     case 'paper': return { icon: symOutlinedNewspaper, tone: 'mark', text: t('paper.fresh') }
     default: return null
   }

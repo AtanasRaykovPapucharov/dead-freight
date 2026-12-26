@@ -1,6 +1,6 @@
 /** Pure game rules: no Vue, no storage. The Pinia store and scripts/check-story.mjs share this file. */
 import { scenes, STARTS } from './scenes.js'
-import { CLUES, DEDUCTIONS, HP_MAX, TRADES, XP_STEP, SKILL_MAX } from './data.js'
+import { CLUES, DEDUCTIONS, HP_MAX, PARTNERS, TRADES, XP_STEP, SKILL_MAX, partnerTrade } from './data.js'
 
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n))
 const add = (list, id) => (list.includes(id) ? false : (list.push(id), true))
@@ -13,12 +13,23 @@ export function newState ({ trade = 'pi', first = '', last = '', named = true, s
     hp: HP_MAX, luck: keepsake === 'dollar' ? 5 : 3, money: 40, heat: 0,
     xp: 0, points: 0, flask: keepsake === 'flask' ? 2 : 0,
     clues: [], items: [keepsake], flags: [], deductions: [], met: [],
-    trust: { vivian: 0, ruby: 0, brannigan: 0, lena: 0 },
+    trust: { partner: caseNo === 1 ? 0 : past?.flags.includes('pair') ? 2 : 1, vivian: 0, ruby: 0, brannigan: 0, lena: 0 },
+    assist: 0, away: null,
     scene: STARTS[caseNo], time: ['mon', '23:10'], loc: null, route: [], act: 1,
     hub: null, visits: {}, changes: [], echo: null, log: [], ended: null
   }
   enter(state, STARTS[caseNo])
   return state
+}
+
+/** Games saved before there was a partner: they keep running, and simply run without him. */
+export function upgrade (s) {
+  if (!s) return s
+  s.trust.partner ??= 0
+  s.assist ??= 0
+  s.away ??= null
+  if (s.hub) s.hub.sent ??= null
+  return s
 }
 
 /** The hero as he walks out of the first case, ready to be carried into the second. */
@@ -29,6 +40,7 @@ export function carryOver (s) {
   if (been('f_un_cut')) flags.push('lena_cut')
   if (been('m1_brannigan', 'b2_police', 'a3_cops', 'f_raid')) flags.push('met_brannigan')
   if (['edition', 'assembly', 'witness', 'air'].includes(s.ended)) flags.push('fell')
+  if (s.trust.partner >= 3) flags.push('pair')
   const { trade, first, last, named, keepsake, skills } = s
   return { trade, first, last, named, keepsake, skills: { ...skills }, past: { ending: s.ended, flags } }
 }
@@ -36,7 +48,7 @@ export function carryOver (s) {
 export const proof = (s) =>
   s.clues.reduce((sum, id) => sum + (CLUES[id] || 0), 0) + s.deductions.length
 
-/** Condition language: tokens joined with &, alternatives with |. pi, rep, c.clue, d.deduction, i.item, f.flag, s.scene (visited), v.N (leads done), money>=N, t.ruby>=1, w.flag (from the first case) ... */
+/** Condition language: tokens joined with &, alternatives with |. pi, rep, c.clue, d.deduction, i.item, f.flag, s.scene (visited), v.N (leads done), h.lead (taken in this chapter by the hero or his partner), money>=N, t.ruby>=1, w.flag (from the first case) ... */
 export function test (s, cond) {
   if (!cond) return true
   if (cond.includes('|')) return cond.split('|').some((part) => test(s, part))
@@ -60,6 +72,7 @@ export function test (s, cond) {
       else if (kind === 'f') ok = s.flags.includes(id)
       else if (kind === 'w') ok = !!s.past?.flags.includes(id)
       else if (kind === 's') ok = !!s.visits[id]
+      else if (kind === 'h') ok = !!s.hub && (s.hub.done.includes(id) || s.hub.sent === id)
       else if (kind === 'v') ok = (s.hub?.done.length ?? 0) === +id
       else throw new Error(`Unknown condition: ${tok}`)
     }
@@ -88,6 +101,7 @@ function apply (s, fx) {
   num('hp', 0, HP_MAX)
   num('luck', 0, 9)
   num('heat', 0, 10)
+  if (fx.assist) s.assist = fx.assist
   for (const id of fx.clue || []) if (add(s.clues, id)) s.changes.push({ type: 'clue', id })
   for (const id of fx.loseClue || []) {
     s.clues = s.clues.filter((c) => c !== id)
@@ -115,14 +129,19 @@ function enter (s, id) {
     s.act = scene.act
     s.changes.push({ type: 'act', n: scene.act })
     gainXp(s, 2)
+    if (s.flags.includes('partner')) s.assist = 1
   }
   if (scene.hub) {
     if (s.hub?.id !== id) {
-      s.hub = { id, done: [] }
+      s.hub = { id, done: [], sent: null }
       if (scene.at) s.time = scene.at
-    } else s.time = scene.hub.slots[s.hub.done.length] // back at the desk: the clock has moved on
+    } else if (s.hub.done.length) s.time = scene.hub.slots[s.hub.done.length] // back at the desk: the clock has moved on
   } else if (scene.at) s.time = scene.at
   apply(s, scene.fx)
+  if (scene.grants) {
+    s.away = null
+    for (const [cond, fx] of scene.grants) if (test(s, cond)) apply(s, fx)
+  }
   s.visits[id] = (s.visits[id] || 0) + 1
   if (scene.ending) s.ended = scene.ending
 }
@@ -131,7 +150,10 @@ function resolveTarget (s, to) {
   if (to !== 'hub') return to
   const hub = scenes[s.hub.id].hub
   if (s.hub.done.length < hub.slots.length) return s.hub.id
-  return typeof hub.next === 'object' ? hub.next[s.trade] : hub.next
+  const pick = (t) => (typeof t === 'object' ? t[s.trade] : t)
+  const next = pick(hub.next)
+  // `solo` is the way round a scene that needs the partner
+  return scenes[next].solo && !s.flags.includes('partner') ? pick(scenes[next].solo) : next
 }
 
 /** Choices that exist right now, with their original index (texts are matched by it). */
@@ -141,34 +163,62 @@ export function available (s) {
   if (s.hp <= 0) return [{ index: -1, to: 'end_river' }]
   return scene.choices
     .map((c, index) => ({ ...c, index }))
-    .filter((c) => test(s, c.if) && !(c.lead && s.hub?.done.includes(c.lead)))
+    .filter((c) => test(s, c.if) && !(c.lead && (s.hub?.done.includes(c.lead) || s.hub?.sent === c.lead)))
 }
 
+/** What the partner is worth in this trade. */
+export const partnerSkill = (s, skill) => PARTNERS[partnerTrade(s)][skill]
+/** Once an act the hero can do it the way his partner would. */
+export const canAssist = (s, choice) => s.assist > 0 && partnerSkill(s, choice.check.skill) > s.skills[choice.check.skill]
+
 /** The number to beat, after the hero's skill, gun and the heat on him. */
-export function odds (s, choice) {
+export function odds (s, choice, assist = false) {
   const { skill, dc } = choice.check
   const gun = choice.gun && s.items.includes('revolver') ? 2 : 0
   const heat = ['charm', 'street'].includes(skill) ? (s.heat >= 6 ? 2 : s.heat >= 3 ? 1 : 0) : 0
-  const bonus = s.skills[skill] + gun - heat
+  const base = assist ? partnerSkill(s, skill) : s.skills[skill]
+  const bonus = base + gun - heat
   const need = dc - bonus
-  let hits = 0
-  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (passes(a, b, need)) hits++
-  return { skill, dc, base: s.skills[skill], gun, heat, bonus, need, chance: Math.round((hits / 36) * 100) }
+  return { skill, dc, base, assist, gun, heat, bonus, need, chance: chanceOf(need) }
 }
 
 /** Double six always works, snake eyes never do. */
 const passes = (a, b, need) => a + b === 12 || (a + b !== 2 && a + b >= need)
+function chanceOf (need) {
+  let hits = 0
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (passes(a, b, need)) hits++
+  return Math.round((hits / 36) * 100)
+}
 
-export function rollDice (s, choice, rnd = Math.random) {
+export function rollDice (s, choice, assist = false, rnd = Math.random) {
   const die = () => 1 + Math.floor(rnd() * 6)
-  const o = odds(s, choice)
+  const o = odds(s, choice, assist)
   const a = die()
   const b = die()
   return { ...o, a, b, total: a + b + o.bonus, ok: passes(a, b, o.need) }
 }
 
+/** The partner takes a lead alone. He rolls now, and tells when the chapter closes. */
+function send (s, { lead, skill, dc, ease }, rnd) {
+  const die = () => 1 + Math.floor(rnd() * 6)
+  const { need } = sendOdds(s, { skill, dc, ease })
+  const hub = s.hub.id
+  s.hub.sent = lead
+  s.away = lead
+  add(s.flags, `sent_${hub}`)
+  add(s.flags, `${passes(die(), die(), need) ? 'ok' : 'no'}_${hub}_${lead}`)
+  s.changes.push({ type: 'sent', id: lead })
+}
+
+/** How the partner is likely to do on a lead of his own. He tries harder for a man he trusts. */
+export function sendOdds (s, { skill, dc, ease }) {
+  const trust = s.trust.partner >= 2 ? 1 : s.trust.partner < 0 ? -1 : 0
+  const need = dc - partnerSkill(s, skill) - trust - (ease && test(s, ease) ? 4 : 0)
+  return { skill, need, chance: chanceOf(need) }
+}
+
 /** Take a choice. `result` is the dice outcome when the choice has a check. */
-export function choose (s, choice, result = null) {
+export function choose (s, choice, result = null, rnd = Math.random) {
   s.changes = []
   const from = s.scene
   s.echo = { scene: from, index: choice.index, roll: result && { skill: result.skill, ok: result.ok, total: result.total, dc: result.dc } }
@@ -180,6 +230,7 @@ export function choose (s, choice, result = null) {
     s.hub.done.push(choice.lead)
   }
   apply(s, choice.fx)
+  if (choice.send) send(s, choice.send, rnd)
   if (result) gainXp(s, 1)
   let to = choice.to
   if (choice.check) to = result.ok ? choice.ok : choice.fail

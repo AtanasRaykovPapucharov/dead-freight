@@ -3,7 +3,7 @@
     <div class="scene">
       <CoverArt class="art" />
       <div class="words">
-        <h1>{{ t('app.title') }}</h1>
+        <BrandLogo class="logo" />
         <p class="line">{{ t('app.line') }}</p>
         <p v-if="!game.active || $q.screen.gt.xs" class="lead">{{ t('title.lead') }}</p>
         <div class="acts">
@@ -44,6 +44,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { symOutlinedDarkMode, symOutlinedDownload, symOutlinedLightMode, symOutlinedNewspaper, symOutlinedSettings, symOutlinedVolumeOff, symOutlinedVolumeUp } from '@quasar/extras/material-symbols-outlined'
+import BrandLogo from '@/components/BrandLogo.vue'
 import CoverArt from '@/components/CoverArt.vue'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import { useInstall } from '@/composables/useInstall'
@@ -81,7 +82,7 @@ const secondCase = () => ask(() => { game.startSecondCase(); router.push('/play'
 .scene { position: relative; flex: 1; min-height: 0; }
 .art { position: absolute; inset: 0; }
 .words { position: relative; z-index: 2; padding: clamp(24px, 5vh, 64px) clamp(20px, 5vw, 80px); max-width: 860px; }
-h1 { font-size: clamp(5.5rem, min(14.5vw, 25vh), 13rem); font-weight: 900; line-height: .78; text-transform: uppercase; max-width: 5ch; margin-left: -.03em; }
+.logo { font-size: clamp(5.5rem, min(13vw, 22.5vh), 12rem); }
 .line { margin-top: 1.4rem; font-weight: 700; font-size: 1.25rem; line-height: 1.25; max-width: 22rem; }
 .lead { margin-top: .7rem; font: 500 1.125rem/1.45 var(--prose); max-width: 25rem; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.5rem; max-width: 26rem; .quiet-btn { background: var(--page) !important; } }
@@ -92,7 +93,7 @@ footer { position: relative; z-index: 2; display: flex; justify-content: space-b
   footer { padding-inline: 8px; > div { white-space: nowrap; } }
   .small { padding-inline: 8px; }
   .words { padding-top: 22px; }
-  h1 { font-size: min(33vw, 21vh); }
+  .logo { font-size: min(31.5vw, 20.5vh); }
   .line { margin-top: 1rem; font-size: 1.125rem; max-width: 15rem; }
   .lead { font-size: 1.0625rem; max-width: 17rem; line-height: 1.35; }
 }

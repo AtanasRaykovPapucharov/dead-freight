@@ -12,16 +12,20 @@ export default {
       `#s.j_pub_no# My pass to the building had run out that morning. Hattie had me down with the doorman as the plumber.`,
       `#f.air# Walt Pruitt had left a cigar on my desk, and a note: "Nine thirty. The door's open. Don't be late like me."`,
       `#f.ruby_saved# Ruby was asleep on the couch under my trench coat with her fists beneath her chin, like a child guarding something.`,
+      `#f.pair_bridge# "So which of you is the better-looking half?" she'd asked, before she fell asleep. We were still discussing it.`,
       `#f.ruby_dead# A green silk scarf was hanging on the chair. I couldn't move it and I couldn't look at it.`,
       `#f.lisbon# There was a ticket to Lisbon in my pocket. It was light as a feather. I felt for it every ten minutes.`,
-      `A man can only be in one place. From here on, whatever I picked was going to be for good.`
+      `A man can only be in one place. From here on, whatever I picked was going to be for good.`,
+      `#f.partner & !f.sent_hub3# partner> Two men can be in two. I worked it out in my head.`,
+      `#f.sent_hub3# {pfirst} had already gone. His gloves were hanging on the back of the chair. He always forgets them when he's in a hurry.`
     ],
     c: [
       `Red Hook. The twelfth ship must not sail.`,
       [`#s.a3_viv# Idlewild Airport. The consul, the suitcase and Vivian.`, `#!s.a3_viv# Idlewild Airport. The consul's running tonight, and I doubt his hands are empty.`],
       `The Courier. The truth has to get on paper before somebody buys it.`,
       `The United Nations. Lena's in the booth, and there are sixty delegations in the hall.`,
-      `Studio Three, nine thirty. The whole country tunes in to Walt Pruitt.`
+      `Studio Three, nine thirty. The whole country tunes in to Walt Pruitt.`,
+      `There are two of us. Spread the map out in front of {pfirst}.`
     ]
   },
 
@@ -323,6 +327,14 @@ export default {
       `#f.ruby_saved# Ruby came out, sat down beside me and put her head on my shoulder. She was humming something without words.`,
       `#f.ruby_dead# In my pocket was her check from the coatroom at the Blue Canary. Number eight. The coat was still there, waiting for her.`,
       `#f.stopped# There were sirens over toward Red Hook. There had been all night.`,
+      `#f.ok_hub3_pier# {pfirst} came back wet to the knees and smelling of the sea.`,
+      `#f.ok_hub3_pier# partner> The ship's on the bottom, in twelve feet of water. I swear all I did was ask what the valves were for.`,
+      `#f.no_hub3_pier# partner> She sailed, {last}. I watched her until her lights were the size of stars. They didn't even hit me. They just didn't let me in.`,
+      `#f.ok_hub3_idlewild# partner> The consul has bad locks and good manners. The suitcase is in the cab. Pay the man, I'm out of change.`,
+      `#f.no_hub3_idlewild# partner> The plane took off. The consul waved to me from the window. With that hand, the one with the suitcase.`,
+      `#f.ok_hub3_courier# partner> I stood next to Hattie Sloane until the presses rolled. Thorne came with an injunction and two friends. One of them is still reading the front page, close up.`,
+      `#f.no_hub3_courier# partner> Thorne brought an injunction. Hattie Sloane read it twice and sat down. The front page is a flood in Queens.`,
+      `#f.partner & !f.sent_hub3# {pfirst} came with two coffees and sat down on my other side without asking. That's an answer too.`,
       `On the corner the newsboy untied his bundle. He read the headline. Then he read it again.`
     ],
     c: [`Flip him a coin and open the paper.`]
@@ -342,6 +354,8 @@ export default {
       `#f.walt_broke# Walt Pruitt resigned the same morning. He left a cigar and a pen on my desk. I gave the cigar to Ozzie.`,
       `#f.thorne_broke# Thorne's umbrella is in the evidence locker. Exhibit one.`,
       `#f.gus_safe# Gus sent me a postcard from Boston with a horse drawn on it. On the back it said: "Sugar's been asking for you."`,
+      `#pi & f.partner# Under the headline was the name of {pfirst} {plast}. He wanted it to be two names. I told him that in my line of work a name on the front page counts as a wound.`,
+      `#rep & f.partner# {pfirst} {plast} got his police badge back, with a letter from the new commissioner. He returned the badge. He kept the letter, to have something to laugh at.`,
       `I'm no hero. I just counted to twelve one time and didn't stop at eleven.`,
       `The telephone's ringing. It's raining again. Somebody has lost something else that isn't there.`
     ], c: []
@@ -355,6 +369,7 @@ export default {
       `They didn't send Lena back. They gave her asylum and a gloomy apartment with a view of bricks. She hung her hairpin on the wall, like a medal.`,
       `lena> Do you know how one says "dead freight" in my language, {last}? One doesn't. There is no such expression. Now I will have to invent it.`,
       `#f.ruby_dead# I told her about Ruby. She looked for a word for a long time, and in the end she didn't say anything. It was the most exact translation I ever heard.`,
+      `#f.partner & !f.sent_hub3# {pfirst} waited downstairs that night, by the coat check. He didn't hear a word of it, he said, but he saw the faces coming out. That was enough for him.`,
       `We sit in the interpreters' cafeteria. Outside, sixty flags are fighting the wind. This morning I think they're winning.`
     ], c: []
   },
@@ -369,7 +384,8 @@ export default {
       `me> What did you tell her?`,
       `vivian> Not to marry a name.`,
       `#f.kissed# Then she put her palm to the glass. It was cold on my side. I put mine there too. No remainder, she'd say. I think there is one.`,
-      `#!f.kissed# It's raining outside. She always asks if it's raining. I tell her the truth. It's gotten to be a habit with us.`
+      `#!f.kissed# It's raining outside. She always asks if it's raining. I tell her the truth. It's gotten to be a habit with us.`,
+      `#f.partner# {pfirst} waits for me outside, in the car. He never comes in. He says some accounts are for two.`
     ], c: []
   },
   end_harbor: {
@@ -384,13 +400,16 @@ export default {
       `#f.ruby_safe# Ruby came back from Baltimore and left violets on the pier, and a cup of tea. We stood there until the tea was cold.`,
       `#t.brannigan>=2# Brannigan sent me a drawing of Katie's. A policeman with a very big badge. Underneath it said: "Not all of them, but some."`,
       `#f.gus_safe# Gus sent me a postcard from Boston with a horse drawn on it. On the back it said: "Sugar's been asking for you."`,
+      `#f.ok_hub3_pier# {pfirst} claims he knows nothing about any valves. His shoes are still drying on my radiator.`,
+      `#f.partner & !f.ok_hub3_pier# {pfirst} hung the photograph over his desk, upside down. That way, he says, the ship looks like she's floating.`,
       `And somewhere in Washington a man still sleeps soundly. I'm patient. Tommy taught me that: if you keep counting, sooner or later you get to the name.`
     ], c: []
   },
   end_small: {
     t: `Small fry`,
     b: [
-      `It ran on page five, among the ads for Christmas trees. "Irregularities in Relief Freight." They'd picked the word "irregularities" well. It sounds like something you could fix with an iron.`,
+      `#!f.printed# It ran on page five, among the ads for Christmas trees. "Irregularities in Relief Freight." They'd picked the word "irregularities" well. It sounds like something you could fix with an iron.`,
+      `#f.printed# The seven columns lasted until noon. Then the bank asked for documents, and ours weren't enough, and the afternoon edition came out with a different headline. What was left was an item on page five, "Irregularities in aid shipping." They'd picked the word "irregularities" well: it sounds like something you can take out with an iron.`,
       `The banker Julian Crane resigned and went to Switzerland for his health. Two clerks went to jail for stealing a rubber stamp. Dutch Kessler wasn't seen on the docks anymore, and on the docks another man was seen, also with a scarf.`,
       `Senator Haldane thanked the vigilant press. He'll be running. His posters are already up. They've given him a new horizon.`,
       `#f.printed# hattie> We said it, {last}. The rest is up to whoever's reading.`,
@@ -398,6 +417,8 @@ export default {
       `#f.ruby_dead# The green scarf is still on the chair. I don't move it.`,
       `#f.ruby_safe# Ruby called from Baltimore. I read her the item. She was quiet, and then she asked if it was raining in New York.`,
       `#f.testifies# Vivian Crane dictated for four days. Then the transcript got lost somewhere on its way to the district attorney. They didn't lose her: five years, for false bookkeeping. Hers, the only true books in the whole business.`,
+      `#pi & f.partner# {pfirst} had written four pages. Eleven lines were left. He cut them out and carries them in his wallet, where other men keep their children.`,
+      `#rep & f.partner# {pfirst} read the item out loud in the diner. Dot asked if that was all of it. He left her a double tip and didn't answer.`,
       `Part of the truth is like half a bridge. It's handsome, and you can stand on it. You just can't get across.`,
       `The file's in the bottom drawer. I haven't locked it.`
     ], c: []
@@ -412,6 +433,7 @@ export default {
       `#f.ruby_dead# Some nights I walk across the bridge. The cables still play. Nobody sings.`,
       `#f.ruby_saved# Ruby quit singing that song. She said she knows now that he's not coming back.`,
       `#f.ruby_safe# Ruby stayed in Baltimore. She sings in church, with her aunt. She writes that a choir drowns out thinking.`,
+      `#f.partner# {pfirst} comes by some evenings. Once he brought a map of Litoria. We looked at it until the coffee went cold, and neither of us pointed at the harbor.`,
       `I've got a box. There's a photograph in it, a few sheets of paper, and a name. I tell myself that some day somebody will need them. The rain knocks on the glass and doesn't argue.`,
       `But I remember one thing: it was twelve ships, not eleven. Somebody had to write it down. I wrote it down.`
     ], c: []
@@ -425,6 +447,7 @@ export default {
       `I live in a white house now, with a palm tree. It's seventy-five degrees. I've got a car that doesn't smoke and a neighbor who doesn't ask. Mornings I read the paper from back to front, and I stop before page one.`,
       `In January there was something about a coup in some country. Litoria. There was a picture of a hospital. I turned to the sports page, but I didn't read that either.`,
       `#f.ruby# Once they played a song on the radio. A green dress, smoke, a man who was going to come back. I turned it off. The song kept going.`,
+      `#f.partner# At Christmas a card came from New York with nothing written on it. Two cups of coffee drawn in pencil, one of them upside down.`,
       `I swim every day. The water's warm and clear and you can see right to the bottom. There's nobody down there. I check every morning.`
     ], c: []
   },
@@ -434,6 +457,7 @@ export default {
       `I went up the steps. She was waiting in the second row, by the window, and when I sat down she didn't say anything. She just let the muff drop to the floor.`,
       `The consul fell asleep over the ocean and didn't wake up in time for Lisbon, or for anything else. I didn't ask her what she'd put in his coffee. It was the first thing we agreed not to talk about.`,
       `The rain really is warmer there. We have rooms over a fish market. She insisted. At night I hear her counting in her sleep. She gets to eleven and wakes up.`,
+      `#f.partner# Before I left I gave Dot an envelope for {pfirst}. It had everything I knew in it, except the last part. He hasn't written. Neither have I.`,
       `vivian> Are you happy, {last}?`,
       `me> Are you?`,
       `She takes a long time working it out. The pistol with the pearl grip is still under her pillow. There's nothing under mine, but we both know that.`,
@@ -448,6 +472,7 @@ export default {
       `At the Bellevue morgue Fitz will put down his sandwich. He'll read the tag twice.`,
       `fitz> {first} {last}. And I was just getting to know the face.`,
       `Then, since there's nobody else to do it, he'll draw up the sheet and tuck me in the way it ought to be done.`,
+      `#f.partner# On Eighth Avenue {pfirst} will order two coffees and watch the door until the second one goes cold.`,
       `The twelfth ship will sail on time.`
     ], c: []
   }

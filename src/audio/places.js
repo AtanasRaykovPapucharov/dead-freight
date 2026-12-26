@@ -27,6 +27,7 @@ export const PLACES = {
   bridge: { air: [300, 1.1, 0.075], things: [['horn', 16, 34]], band: cold },
   pier: { air: [260, 0.8, 0.07], things: [['horn', 14, 30], ['water', 3, 7], ['gull', 14, 34]], band: uneasy },
   idlewild: { air: [150, 0.7, 0.09], things: [['engine', 12, 26]], band: uneasy },
+  diner: { air: [440, 0.6, 0.035], things: [['glass', 7, 18], ['clock', 1, 1]], band: { ...night, tempo: 72, key: 3 } },
   bar: { air: [420, 0.6, 0.035], things: [['glass', 5, 14]], band: { ...club, tempo: 78, key: -2, horn: 0.2 } },
   radio: { air: [900, 0.3, 0.018], things: [['static', 6, 14]], band: walk },
   grave: { air: [1500, 0.4, 0.045], things: [['gull', 14, 30], ['horn', 30, 60]], band: cold },

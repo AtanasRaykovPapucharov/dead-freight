@@ -113,13 +113,15 @@ export default {
     b: [
       `#v.0# I had a dead man, a ship and a book of matches. Sober, you couldn't make a story out of that. But at that hour in New York the sober people are asleep.`,
       `#v.0# I could make two stops before morning. The rest would go cold. I spread the map under the lamp.`,
+      `#v.0 & f.partner & !f.sent_hub1# Down in the cab {pfirst} was already arguing with the driver about which city was worse.`,
       `#v.1# The rain kept at it. The cab smelled of wet wool and other people's decisions. I had time for one more stop before the city woke up and started acting innocent.`
     ],
     c: [
       `The morgue at Bellevue. See Tommy before they bury him along with the official version.`,
       `The Red Hook docks. The Meridian Star is still tied up there.`,
       `The Blue Canary. Somebody there was waiting for Tommy every Thursday.`,
-      `The mailroom, three floors under my desk. Tommy was a letter writer. He may have written to us.`
+      `The mailroom, three floors under my desk. Tommy was a letter writer. He may have written to us.`,
+      `Split the night. {pfirst} can take one of the leads.`
     ]
   },
 
@@ -454,7 +456,7 @@ export default {
       `When he'd gone I opened the window to air the place out. I saw myself in the dark glass. There was a man there with five thousand dollars and my face. I didn't say anything to him, and he didn't say anything to me.`,
       `But I never bought a ticket to Florida. Maybe I wanted to know what exactly I'd been paid not to ask.`
     ],
-    c: [`Lie down with my shoes on. Morning is three hours off.`]
+    c: [`Lie down with my shoes on. Morning is three hours off.`, `Lie down with my shoes on. Morning is three hours off.`]
   },
   a1_thrown: {
     t: `A draft`,

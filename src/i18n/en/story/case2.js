@@ -52,6 +52,7 @@ export default {
     b: [
       `#v.0# A forger is like any other craftsman. He's got materials, he's got habits, he's got somebody waiting for him at home. All I had to do was find one of the three.`,
       `#v.0# I had this evening and tomorrow morning. Two doors before the trail dried.`,
+      `#v.0 & f.partner & !f.sent_khub1# {pfirst} {plast} showed up without being asked, with a wet hat and two coffees. Miss Abel had called him first. "Down the middle," he said. "Same as December."`,
       `#v.1# Saturday morning. The rain had thinned out to that fine drizzle that doesn't wet you, it persuades you. I had time for one more stop.`
     ],
     c: [
@@ -59,7 +60,8 @@ export default {
       `A pen shop on Fourth Avenue. Ink has a father.`,
       [`#!w.ruby_dead & w.ruby# Harlem. Ruby keeps his real letters.`, `#!w.ruby_dead# Harlem. Tommy has a sister who sings, and I never did find her in December.`, `Harlem. Ruby's room is still locked up, and the landlady's got a key.`],
       `The women's prison in Greenwich Village. Vivian reads numbers the way other people read faces.`,
-      [`#w.met_lena# The United Nations. Lena Markova can hear an accent in a comma.`, `The United Nations. They say there's an interpreter there who can hear an accent in a comma.`]
+      [`#w.met_lena# The United Nations. Lena Markova can hear an accent in a comma.`, `The United Nations. They say there's an interpreter there who can hear an accent in a comma.`],
+      `Split the leads. {pfirst} already has his hat in his hand.`
     ]
   },
   k_grave: {
@@ -269,7 +271,8 @@ export default {
       `The loft on Canal Street. Engravers never throw anything away.`,
       `The launch from the Battery to Ellis Island. The island with the birds.`,
       `Police headquarters. Brannigan can get a look at the island's visitors' book.`,
-      [`#pi# The Courier. The city editor, Hattie Sloane, has the best enlarger in town.`, `#rep# The photo lab downstairs. Hattie has a key and an opinion.`]
+      [`#pi# The Courier. The city editor, Hattie Sloane, has the best enlarger in town.`, `#rep# The photo lab downstairs. Hattie has a key and an opinion.`],
+      [`#!s.k_own_burn# Show {pfirst} the letter I didn't write.`, `Tell {pfirst} about the letter I burned.`]
     ]
   },
   k_loft: {
@@ -455,7 +458,8 @@ export default {
       `Glance at the newsstand. The man behind the newspaper is straightening his raincoat.`,
       `Sit down. Sign it. With my left hand.`,
       `"You know what I noticed, Thorne? Nobody's ever seen you write anything."`,
-      `It's true that nothing can hurt Tommy anymore. And she's ten years old. Take the pen.`
+      `It's true that nothing can hurt Tommy anymore. And she's ten years old. Take the pen.`,
+      `I don't see {pfirst} where we agreed. So he's somewhere better. Stall.`
     ]
   },
   k_clock_cops: {
@@ -516,6 +520,7 @@ export default {
     b: [
       `The courthouse has columns so you'll think something's holding it up. At a minute to ten the room was full. The rain had sent a delegation: a hundred wet umbrellas by the door, and one dry one.`,
       `Judge Morse was a woman of sixty with glasses on a chain and a reputation for having thrown out her own brother for talking in court.`,
+      `#f.partner# {pfirst} was in the second row with his hat on his knee. His hands weren't shaking. That's how it looked from here, anyway.`,
       `thorne> Your Honor, four letters. From the deceased. A full confession that the ships were his invention. And a fifth, from Mr. {last}, who paid him.`,
       `judge> Miss Abel, you are under oath. Is this the handwriting of Thomas Reese?`,
       `She looked at me. Then she looked at the letter. She was holding her handbag in both hands.`,
@@ -625,6 +630,7 @@ export default {
       `It's Sunday now. At Green-Wood there are three people with violets and one with tea. Mina is wiping the letters. Her father has made a new inscription for the stone, in pencil, and the stonecutter cut it just that way, with a little slant.`,
       `#!w.ruby_dead & w.ruby | !w.ruby_dead & s.k_harlem# ruby> "Sorry for the trouble. Tommy Reese." That's him. Now that's him.`,
       `#w.ruby_dead# There's a second stone by his now. There are violets for that one too. It says "Lake" on the poster, and "Reese" here. Down below, the ships are waiting their turn, and they're riding low.`,
+      `#f.partner# {pfirst} waits by the gate and counts the ships in the harbor. He says you can tell the full ones, because nobody's looking at them.`,
       `I still hurry in the middle of words. Fein says I'll get over it. He says it and watches me write, with those clean hands on his knees, and he doesn't reach out to fix a thing.`
     ], c: []
   },
@@ -638,6 +644,7 @@ export default {
       `#f.stood# August Fein told the truth under oath, and the oath wanted it back with interest. Immigration doesn't know what to do with a forger who's confessed. They gave him ninety days. Hattie's writing editorials. Miss Abel is writing to Congress, one letter a day, in pencil.`,
       `#!f.stood# On Tuesday I took the launch out to the island to look for the man who'd been writing with other people's hands. His bench was empty. "Transferred," said the guard. Where to? "Transferred." Sparrows were flying around under the vaults. On the wall by the bench was a violet the size of a fingernail, drawn in pencil, and under it, in his own crooked hand: "Thank you for noticing."`,
       `#!f.mina_safe# Brannigan took a girl in a red beret off the Chicago train. She'd been traveling by herself with a suitcase of pencils, drawing the conductor. She's living with Miss Abel until somebody finds her father.`,
+      `#f.partner# {pfirst} bought himself a pen on Fourth Avenue. He signs napkins for me, so there's a witness to what it looks like when it's real.`,
       `I sign my bills slowly these days. I watch the r come out. It's mine. It's strange to know what it's worth.`
     ], c: []
   },
@@ -650,6 +657,7 @@ export default {
       `Tommy Reese went into the record as a liar. I went in after him.`,
       `#!w.ruby_dead & w.ruby | !w.ruby_dead & s.k_harlem# Ruby didn't open the door. Through it I heard the chair creak. Then the music. Then nothing.`,
       `#w.ruby_dead# I went out to Green-Wood to explain it to him. The stone was wet. I stood there until I understood there was nobody to explain it to.`,
+      `#f.partner# {pfirst} read the transcript on Eighth Avenue, from the first line to the last. Then he paid for both coffees and left before I did.`,
       `At Christmas I got a card. It was drawn by hand: a little ship riding very low, and on the deck a man with a cup of tea. Underneath was a violet.`,
       `There wasn't any message. Fein doesn't write in other people's names anymore, and in his own he didn't know what to say to me.`,
       `One child has a father. I tell myself that in the evenings. The total isn't my job.`
@@ -663,6 +671,8 @@ export default {
       `#!w.fell# By evening I owed Senator Haldane damages that I'll have paid off around 1991. He announced he'd donate them to the children of Litoria. They applauded him.`,
       `#pi# They took my license away in an envelope. They wanted me to sign that I'd turned it in.`,
       `#rep# The Courier ran an apology. I wrote it. They asked me to, because I know my style.`,
+      `#pi & f.partner# {pfirst} refused to put his name under the Courier's apology. He covers sports for a paper in Jersey now. He writes it like obituaries.`,
+      `#rep & f.partner# {pfirst} swore in court that he'd known me for five years. They entered it as an opinion.`,
       `#f.mina_safe# Mina Fein still comes to Green-Wood every Friday. She brings two bunches now. I haven't asked her who the second one's for.`,
       `#!f.mina_safe# I never did find the little girl with the beret. In stations, sometimes, I turn around after something red.`,
       `Miss Abel left the bank. She said she couldn't read anyone's handwriting anymore without wondering who was in there.`,

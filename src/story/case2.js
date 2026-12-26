@@ -11,17 +11,18 @@ export const START2 = 'k_start'
 export const ENDINGS2 = ['hand', 'price', 'silence', 'forgery']
 
 export default {
-  k_start: { case: 2, act: 1, loc: home, mood: 'rain', at: ['fri', '17:40'], choices: [roll('nose', 8, 'k_letter_ok', 'k_letter_no'), go('k_abel')] },
+  k_start: { case: 2, act: 1, loc: home, mood: 'rain', at: ['fri', '17:40'], fx: { flag: ['partner'], assist: 1 }, choices: [roll('nose', 8, 'k_letter_ok', 'k_letter_no'), go('k_abel')] },
   k_letter_ok: { loc: home, mood: 'rain', fx: { clue: ['pencil'] }, choices: [go('k_abel')] },
   k_letter_no: { loc: home, mood: 'rain', choices: [go('k_abel')] },
   k_abel: { loc: home, mood: 'rain', fx: { clue: ['deadhand'] }, choices: [go('khub1')] },
 
-  khub1: { loc: home, mood: 'rain', hub: { slots: [['fri', '18:30'], ['sat', '10:00']], next: 'k_own' }, choices: [
+  khub1: { loc: home, mood: 'rain', hub: { slots: [['fri', '18:30'], ['sat', '10:00']], next: 'kd1_report' }, choices: [
     go('k_grave', { lead: 'grave' }),
     go('k_pens', { lead: 'pens' }),
     go('k_harlem', { lead: 'harlem' }),
     go('k_vivian', { lead: 'prison', if: 'w.testifies' }),
-    go('k_lena', { lead: 'un', if: '!w.testifies' })
+    go('k_lena', { lead: 'un', if: '!w.testifies' }),
+    go('kd1_send', { if: 'f.partner & !f.sent_khub1' })
   ] },
   k_grave: { loc: 'grave', mood: 'rain', choices: [roll('nose', 8, 'k_grave_card', 'k_grave_man'), roll('nerve', 8, 'k_grave_girl', 'k_grave_man')] },
   k_grave_card: { loc: 'grave', mood: 'rain', fx: { clue: ['cardboard'] }, choices: back },
@@ -45,11 +46,12 @@ export default {
   k_own_burn: { loc: home, mood: 'rain', fx: { luck: -1 }, choices: [go('khub2')] },
   k_own_no: { loc: home, mood: 'rain', fx: { heat: 1 }, choices: [go('khub2')] },
 
-  khub2: { loc: home, mood: 'fog', hub: { slots: [['sun', '09:00'], ['sun', '13:30'], ['sun', '17:00']], next: 'k_call' }, choices: [
+  khub2: { loc: home, mood: 'fog', hub: { slots: [['sun', '09:00'], ['sun', '13:30'], ['sun', '17:00']], next: 'kd2_report' }, choices: [
     go('k_loft', { lead: 'loft' }),
     go('k_ellis', { lead: 'ellis', if: 'c.ink | c.horn | c.visitors | f.mina | f.ellis' }),
     go('k_brannigan', { lead: 'police' }),
-    go('k_hattie', { lead: 'courier' })
+    go('k_hattie', { lead: 'courier' }),
+    go('kd2_send', { if: 'f.partner & !f.sent_khub2' })
   ] },
   k_loft: { loc: 'loft', mood: 'smoke', choices: [roll('nose', 8, 'k_loft_ok', 'k_loft_trap'), roll('street', 8, 'k_loft_ok', 'k_loft_trap')] },
   k_loft_ok: { loc: 'loft', mood: 'smoke', fx: { clue: ['drafts'], flag: ['ellis'] }, choices: back },
@@ -75,7 +77,8 @@ export default {
     go('k_clock_cops', { if: 'f.escort' }),
     roll('street', 9, 'k_clock_trick', 'k_clock_bad'),
     roll('nerve', 9, 'k_clock_ok', 'k_clock_bad'),
-    go('kend_silence')
+    go('kend_silence'),
+    go('k_clock_pair', { if: 'f.partner & t.partner>=3' })
   ] },
   k_clock_cops: { loc: 'grand', mood: 'smoke', fx: { flag: ['mina_safe'] }, choices: [go('k_court')] },
   k_clock_trick: { loc: 'grand', mood: 'smoke', fx: { flag: ['mina_safe'], clue: ['lefthand'] }, choices: [go('k_court')] },

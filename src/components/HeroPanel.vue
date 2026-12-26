@@ -26,6 +26,20 @@
     </ul>
     <p class="xp muted">{{ t('profile.xp') }}: {{ game.s.xp }} / {{ XP_STEP }}</p>
 
+    <template v-if="game.partner">
+      <h3>{{ t('profile.partner') }}</h3>
+      <div class="mate">
+        <div class="face"><PortraitBust who="partner" /></div>
+        <div>
+          <strong>{{ hero.pfull }}</strong>
+          <span class="muted">{{ t(`hero.${game.partner.trade}`) }}. {{ t(game.partner.trade === 'pi' ? 'profile.partnerPi' : 'profile.partnerRep') }}</span>
+          <em>{{ trustOf('partner') }}. {{ game.s.away ? t('profile.away', { place: t(`place.${game.s.away}`) }) : t('profile.here') }}</em>
+        </div>
+      </div>
+      <dl class="his"><div v-for="k in SKILLS" :key="k"><dt>{{ t(`skill.${k}`) }}</dt><dd>{{ game.partner.skills[k] }}</dd></div></dl>
+      <p class="muted">{{ t(game.s.assist ? 'profile.assist' : 'profile.assistUsed') }}</p>
+    </template>
+
     <h3>{{ t('profile.pocket') }}</h3>
     <ul class="items">
       <li v-for="id in game.s.items" :key="id">
@@ -42,7 +56,7 @@
         <div>
           <strong>{{ t(`person.${id}`) }}</strong>
           <span class="muted">{{ t(`personText.${id}`) }}</span>
-          <em v-if="id in game.s.trust">{{ tm('profile.trust')[Math.max(-2, Math.min(2, game.s.trust[id])) + 2] }}</em>
+          <em v-if="id in game.s.trust">{{ trustOf(id) }}</em>
         </div>
       </li>
     </ul>
@@ -72,6 +86,7 @@ const { t, tm } = useI18n()
 const game = useGameStore()
 const { hero, choiceText, titleOf } = useStory()
 const { clock, money } = useFormat()
+const trustOf = (id) => tm('profile.trust')[Math.max(-2, Math.min(2, game.s.trust[id])) + 2]
 const log = computed(() => game.s.log.filter((e) => e.index >= 0).map((e) => ({ ...e, text: choiceText(e.scene, e.index) })).reverse())
 </script>
 
@@ -88,7 +103,11 @@ strong { display: block; font-size: 1.125rem; }
 .value { font: 800 2.25rem/1 var(--display); min-width: 1.2ch; text-align: right; }
 .plus { background: var(--taxi); color: var(--taxi-ink); width: 44px; height: 44px; }
 .xp { margin-top: 8px; }
-.people li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); line-height: 1.3; .face { width: 56px; height: 56px; } em { display: block; color: var(--mark); font-style: normal; font-weight: 600; } }
+.his { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; margin: 12px 0 10px; dt { color: var(--muted); } dd { margin: 0; font: 800 1.875rem/1 var(--display); } }
+.mate { padding-top: 11px; }
+.mate, .people li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; line-height: 1.3; }
+.people li { padding: 11px 0; border-top: 1px solid var(--line); }
+.mate, .people { .face { width: 56px; height: 56px; } em { display: block; color: var(--mark); font-style: normal; font-weight: 600; } }
 .log li { padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.35; span { display: block; } }
 @media (max-width: 1023px) { .hero { padding: 24px 20px 32px; } }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <!-- Two-ink portraits: one flat ground, one shadow, light from the right. -->
-  <svg class="bust" viewBox="0 0 80 80" :style="{ '--ground': p.ground, '--skin': p.skin, '--hair': p.hair, '--coat': p.coat }" role="img" :aria-label="t(`person.${who}`)">
+  <svg class="bust" viewBox="0 0 80 80" :style="{ '--ground': p.ground, '--skin': p.skin, '--hair': p.hair, '--coat': p.coat }" role="img" :aria-label="nameOf(who)">
     <rect width="80" height="80" fill="var(--ground)" />
     <path v-if="p.behind" :d="BEHIND[p.behind]" fill="var(--hair)" />
     <path d="M7 80C9 67 24 64 33 60h14c9 4 24 7 26 20z" fill="var(--coat)" />
@@ -38,11 +38,11 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { usePersonName } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 
 const props = defineProps({ who: { type: String, required: true }, trade: { type: String, default: '' } })
-const { t } = useI18n()
+const nameOf = usePersonName()
 const game = useGameStore()
 
 const INK = '#0c1c24'
@@ -91,7 +91,12 @@ const CAST = {
   driver: { ground: '#37505a', skin: '#d3a37f', hair: '#222', coat: '#15242b', hat: 'driver', hatColor: '#0f1b21', band: '#2a3d45', wide: true, extra: ['collar'] },
   voice: { ground: '#5b6d72', skin: '#5b6d72', hair: INK, coat: INK, hat: 'fedora', band: INK, extra: [] }
 }
-const p = computed(() => CAST[props.who === 'me' ? (props.trade || game.s?.trade || 'pi') : props.who] || CAST.voice)
+const mine = computed(() => props.trade || game.s?.trade || 'pi')
+const p = computed(() => {
+  if (props.who === 'me') return CAST[mine.value]
+  if (props.who === 'partner') return { ...CAST[mine.value === 'pi' ? 'rep' : 'pi'], ground: '#93b7ae' }
+  return CAST[props.who] || CAST.voice
+})
 </script>
 
 <style scoped>

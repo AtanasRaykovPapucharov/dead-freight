@@ -1,11 +1,11 @@
 /** Validates the story graph and both translations, then plays thousands of random games. */
 import { scenes, ENDINGS, OPENS_CASE_2, STARTS } from '../src/story/scenes.js'
 import { CLUES, DEDUCTIONS } from '../src/story/data.js'
-import { newState, available, choose, rollDice, test, parseBlock, deduce, proof, raise, carryOver } from '../src/story/engine.js'
+import { newState, available, choose, rollDice, test, parseBlock, deduce, proof, raise, carryOver, canAssist } from '../src/story/engine.js'
 
 const langs = {}
 for (const lang of ['bg', 'en']) {
-  langs[lang] = Object.assign({}, ...(await Promise.all(['act1', 'act2', 'act3', 'act4', 'journalist', 'case2'].map(async (n) => (await import(`../src/i18n/${lang}/story/${n}.js`)).default))))
+  langs[lang] = Object.assign({}, ...(await Promise.all(['act1', 'act2', 'act3', 'act4', 'journalist', 'case2', 'partner'].map(async (n) => (await import(`../src/i18n/${lang}/story/${n}.js`)).default))))
 }
 const errors = []
 const reach = new Set(Object.values(STARTS))
@@ -17,7 +17,8 @@ for (const [id, scene] of Object.entries(scenes)) {
   if (scene.hub) targets.push(...(typeof scene.hub.next === 'object' ? Object.values(scene.hub.next) : [scene.hub.next]))
   for (const t of targets) { if (t !== 'hub' && !scenes[t]) errors.push(`${id}: unknown target ${t}`); reach.add(t) }
   if (!scene.ending && !scene.choices.length) errors.push(`${id}: dead end`)
-  for (const cl of [...(scene.fx?.clue || [])]) if (!(cl in CLUES)) errors.push(`${id}: unknown clue ${cl}`)
+  for (const cl of [...(scene.fx?.clue || []), ...(scene.grants || []).flatMap(([, fx]) => fx.clue || [])]) if (!(cl in CLUES)) errors.push(`${id}: unknown clue ${cl}`)
+  for (const [cond] of scene.grants || []) try { test(probe, cond) } catch (e) { errors.push(`${id}: ${e.message}`) }
   for (const c of scene.choices) try { test(probe, c.if) } catch (e) { errors.push(`${id}: ${e.message}`) }
   const [bg, en] = [langs.bg[id], langs.en[id]]
   if (!bg || !en) { errors.push(`${id}: missing text (${!bg ? 'bg' : ''}${!en ? ' en' : ''})`); continue }
@@ -31,13 +32,13 @@ for (const [id, scene] of Object.entries(scenes)) {
   })
   for (const t of [bg, en]) for (const s of [t.t, ...t.b, ...t.c.flat()]) {
     if (/[@|]/.test(parseBlock(s).text)) errors.push(`${id}: reserved character in "${s.slice(0, 40)}"`)
-    if (/\{(?!first\}|last\})/.test(s)) errors.push(`${id}: unknown placeholder`)
+    if (/\{(?!p?first\}|p?last\})/.test(s)) errors.push(`${id}: unknown placeholder`)
   }
 }
 for (const id of Object.keys(scenes)) if (!reach.has(id) && id !== 'end_river') errors.push(`${id}: unreachable`)
 for (const lang of ['bg', 'en']) for (const id of Object.keys(langs[lang])) if (!scenes[id]) errors.push(`${lang}: orphan text ${id}`)
 
-const flags = new Set(Object.values(scenes).flatMap((s) => s.fx?.flag || []))
+const flags = new Set(Object.values(scenes).flatMap((s) => [...(s.fx?.flag || []), ...s.choices.flatMap((c) => c.fx?.flag || []), ...(s.grants || []).flatMap(([, fx]) => fx.flag || [])]))
 const used = JSON.stringify(Object.values(scenes).map((s) => s.choices)) + JSON.stringify(langs.bg)
 for (const f of flags) if (!used.includes(`f.${f}`)) errors.push(`flag ${f} is set but never remembered`)
 for (const [, id] of used.matchAll(/[#!& ]s\.(\w+)/g)) if (!scenes[id]) errors.push(`condition s.${id}: no such scene`)
@@ -62,7 +63,7 @@ for (const a of ARTICLES) {
   if (!!bg.d !== !!en.d || bg.b.map(condOf).join() !== en.b.map(condOf).join() || [bg.n].flat().map(condOf).join() !== [en.n].flat().map(condOf).join()) errors.push(`article ${a.id}: languages differ`)
   for (const t of [bg, en]) for (const raw of [t.h, t.d || '', ...t.b, ...[t.n].flat()]) {
     try { test(probe, condOf(raw)) } catch (e) { errors.push(`article ${a.id}: ${e.message}`) }
-    if (/[@|]/.test(parseBlock(raw).text) || /\{(?!first\}|last\})/.test(raw)) errors.push(`article ${a.id}: reserved character`)
+    if (/[@|]/.test(parseBlock(raw).text) || /\{(?!p?first\}|p?last\})/.test(raw)) errors.push(`article ${a.id}: reserved character`)
   }
   for (const e of a.end || []) if (![...ENDINGS[1], ...ENDINGS[2]].includes(e)) errors.push(`article ${a.id}: unknown ending ${e}`)
   for (const [, id] of (a.if || '').matchAll(/s\.(\w+)/g)) if (!scenes[id]) errors.push(`article ${a.id}: no scene ${id}`)
@@ -98,7 +99,7 @@ function play (s) {
     if (!opts.length) { errors.push(`stuck in ${s.scene}`); break }
     let pick = opts[Math.floor(Math.random() * opts.length)]
     if (['end_florida', 'kend_silence'].includes(pick.to) && opts.length > 1 && Math.random() < 0.7) pick = opts.find((o) => o !== pick)
-    choose(s, pick, pick.check ? rollDice(s, pick) : null)
+    choose(s, pick, pick.check ? rollDice(s, pick, canAssist(s, pick) && !!s.assist--) : null)
     for (const [a, b] of Object.values(DEDUCTIONS)) if (s.clues.includes(a) && s.clues.includes(b)) deduce(s, a, b)
     while (s.points && raise(s, ['nose', 'nerve', 'charm', 'street', 'fists'][Math.floor(Math.random() * 5)]));
   }

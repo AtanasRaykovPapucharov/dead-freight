@@ -11,6 +11,8 @@
         </button>
       </div>
 
+      <p class="also"><span class="face"><PortraitBust who="partner" :trade="trade" /></span>{{ t('hero.partner', { name: mate }) }}</p>
+
       <section class="cols">
         <div>
           <h2>{{ t('hero.name') }}</h2>
@@ -53,6 +55,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { symOutlinedAdd, symOutlinedArrowBack, symOutlinedRemove } from '@quasar/extras/material-symbols-outlined'
 import PortraitBust from '@/components/PortraitBust.vue'
+import { useHeroName } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 import { FREE_POINTS, KEEPSAKES, SKILLS, TRADES } from '@/story/data'
 
@@ -77,6 +80,8 @@ function setTrade (k) {
   for (const s of SKILLS) extra[s] = 0
   suggest()
 }
+const heroName = useHeroName()
+const mate = computed(() => heroName({ trade: trade.value, named: true, first: first.value, last: last.value }).pfull)
 const blocker = computed(() => (!last.value ? t('hero.needName') : left.value ? t('hero.needPoints', left.value) : ''))
 function begin () {
   const skills = Object.fromEntries(SKILLS.map((k) => [k, base.value[k] + extra[k]]))
@@ -97,6 +102,7 @@ strong { display: block; font-size: 1.1875rem; line-height: 1.2; }
   .face { height: 148px; } .say { padding: 14px 18px; } strong { font: 800 1.875rem/1 var(--display); margin-bottom: 8px; }
   [aria-checked='true'] { box-shadow: 0 0 0 5px var(--taxi); }
 }
+.also { display: flex; align-items: center; gap: 14px; margin-top: 18px; font: 500 1.1875rem/1.4 var(--prose); .face { flex: none; width: 48px; height: 48px; } }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
 .names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .things button { display: block; width: 100%; text-align: left; padding: 12px 16px; background: none; border: 0; border-top: 1px solid var(--line); color: var(--text); cursor: pointer; font: 400 1.0625rem/1.35 var(--ui);

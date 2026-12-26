@@ -58,7 +58,7 @@ const longDate = computed(() => day(issue.value.date, { weekday: 'long', day: 'n
 const number = computed(() => new Intl.NumberFormat(locale.value === 'bg' ? 'bg-BG' : 'en-US').format(issueNo(issue.value.date)))
 
 const hero = computed(() => nameOf(game.s || { trade: 'pi', named: false }))
-const fill = (raw) => rt(raw, { first: hero.value.first, last: hero.value.last })
+const fill = (raw) => rt(raw, hero.value)
 const text = (a) => tm(`article.${a.id}`)
 /** Conditions are read against the game that is open, and only if it is the same case. */
 const holds = (a, cond) => !cond || (!!game.s && caseOf(game.s) === a.case && test(game.s, cond))
@@ -68,7 +68,12 @@ const note = (a) => {
   return n?.text ? fill(n.text) : ''
 }
 const byline = (a) => (a.by === 'walt' ? t('paper.by', { name: t('paper.walt') })
-  : a.by === 'hero' && (!game.s || game.s.trade === 'rep') ? t('paper.by', { name: hero.value.full }) : t('paper.desk'))
+  : a.by === 'hero' ? t('paper.by', { name: writer.value }) : t('paper.desk'))
+/** The reporter of the two signs, whichever of them the player is. */
+const writer = computed(() => {
+  if (game.s?.trade === 'rep') return hero.value.full
+  return !game.s || game.s.flags.includes('partner') ? hero.value.pfull : t('paper.staff')
+})
 </script>
 
 <style scoped lang="scss">

@@ -7,6 +7,13 @@ export const TRADES = {
 }
 export const FREE_POINTS = 3
 
+/** The hero who was not picked works the case as a partner. Keyed by his own trade. */
+export const PARTNERS = {
+  pi: { fists: 4, nose: 2, charm: 1, street: 4, nerve: 3 },
+  rep: { fists: 1, nose: 4, charm: 4, street: 1, nerve: 4 }
+}
+export const partnerTrade = (s) => (s.trade === 'pi' ? 'rep' : 'pi')
+
 /** What the hero carries. Exactly one is chosen at the start. */
 export const KEEPSAKES = ['revolver', 'camera', 'flask', 'dollar']
 

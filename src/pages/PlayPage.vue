@@ -24,7 +24,7 @@
       </header>
 
       <button v-if="narrow" type="button" class="strip" :aria-label="`${t('play.onMap')}: ${t(`place.${game.s.loc}`)}`" @click="show('map')">
-        <CityMap :loc="game.s.loc" :route="game.s.route" :zoom="4" :inset="60" />
+        <CityMap :loc="game.s.loc" :route="game.s.route" :mate="game.s.away" :zoom="4" :inset="60" />
         <span class="cap"><b>{{ t(`place.${game.s.loc}`) }}</b>{{ clock(game.s.time) }}</span>
       </button>
 

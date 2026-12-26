@@ -26,6 +26,7 @@ html:has(body.body--dark), body.body--dark {
   --land-far: #15303b;
   --street: #2c5261;
   --park: #22503f;
+  --keel: #d5445e;
   --trail: #e0566c;
   --sky-1: #12303d; --sky-2: #1a4250; --city-1: #1b4553; --city-2: #0f2a36; --sea: #0b1c25; --hull: #0a171e; --hull-lit: #24505f; --lamp: #ebc04a; --figure: #060f14;
 }
@@ -44,6 +45,7 @@ html:has(body.body--light), body.body--light {
   --land-far: #cbd7d6;
   --street: #bccbcb;
   --park: #b9d0bf;
+  --keel: #b8324a;
   --trail: #b8324a;
   --sky-1: #d5dedd; --sky-2: #c3d0d1; --city-1: #afc1c3; --city-2: #8fa7ab; --sea: #7d989d; --hull: #1f3e4a; --hull-lit: #47707e; --lamp: #f0cb5c; --figure: #0f222a;
 }

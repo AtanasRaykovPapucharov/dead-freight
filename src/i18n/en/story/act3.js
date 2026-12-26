@@ -8,7 +8,8 @@ export default {
       `me> And if I'm busy?`,
       `driver> The gentleman said to tell you that you're very dear to him. He also said exactly how much.`,
       `#heat>=4# There was a second man in the front seat, and the silk scarf around his neck was monogrammed: D. K. Dutch sent his regards. I seemed to have annoyed too many people in too few days.`,
-      `#heat<4# The front seat was empty. On the back seat were a folded blanket and the morning paper. It was an invitation from people who still thought I might be reasonable.`
+      `#heat<4# The front seat was empty. On the back seat were a folded blanket and the morning paper. It was an invitation from people who still thought I might be reasonable.`,
+      `#f.partner & t.partner>=2# Across the street, in the drugstore doorway, {pfirst} was lighting a cigarette, and he didn't smoke. So he had the license number.`
     ],
     c: [
       `Get in. They're not asking. They're just being nice about it.`,
@@ -44,7 +45,8 @@ export default {
     ],
     c: [
       `Talk, to slow him down, while the hook chews on the rope.`,
-      `"When this blows, Dutch, who do they hang it on? The senator? The lawyer? Or the man with the hooks?"`
+      `"When this blows, Dutch, who do they hang it on? The senator? The lawyer? Or the man with the hooks?"`,
+      `Shut up and listen. An engine I know just went quiet outside.`
     ]
   },
   a3_escape: {
@@ -94,7 +96,8 @@ export default {
       `haldane> Do you know what I see from here? Eight million people sleeping soundly. Do you suppose it's the truth that puts them to sleep? It's somebody staying awake and doing what has to be done. Empty ships? Yes. Because elections cost money, and the alternative to me is a man who'll have you in a war by spring.`,
       `me> And the children in Porto Sale?`,
       `haldane> I think about them every night. Then I think about yours. Peace, Mr. {last}, is the most expensive cargo in the world. Somebody always pays the freight.`,
-      `#f.bought# haldane> Besides, you've already accepted an advance. Mr. Thorne has the serial numbers. He keeps everything.`,
+      `#f.bought & !f.returned# haldane> Besides, you've already accepted an advance. Mr. Thorne has the serial numbers. He keeps everything.`,
+      `#f.returned# haldane> I hear you gave your advance to a hospital. Touching. Mr. Thorne is still looking for the column to enter it in.`,
       `haldane> I'm offering you fifty thousand, your name on a door, and a telephone I'll answer personally. In exchange for one notebook and one bad memory.`
     ],
     c: [
@@ -122,7 +125,8 @@ export default {
   a3_bluff: {
     t: `A face with no cards`,
     b: [
-      `I had nothing. No man, no arrangement, no one o'clock. I had a face people had been hitting for three days, and it had quit showing anything.`,
+      `#!f.rescued# I had nothing. No man, no arrangement, no one o'clock. I had a face people had been hitting for three days, and it had quit showing anything.`,
+      `#f.rescued# There was no copy. There was only {pfirst}, watching a clock somewhere down below, with no idea what exactly he was waiting for. And there was my face, which people had been hitting for three days, and it didn't show anything anymore.`,
       `thorne> He's lying.`,
       `haldane> Are you sure?`,
       `Thorne opened his mouth and closed it again. Lawyers are only sure on retainer.`,
@@ -171,7 +175,8 @@ export default {
       `#f.ruby_safe# vivian> {last}? It's me. He knows I talked. Thorne knows everything, he only waits for you to get comfortable.`,
       `#!f.ruby# vivian> {last}? It's me. Thorne has decided I'm an extra line in the account.`,
       `#f.ruby_safe# vivian> The Brooklyn Bridge, the footwalk. Two o'clock. Come alone. Please. I haven't used that word in years, and I'm not sure I'm pronouncing it right.`,
-      `#!f.ruby# vivian> The Brooklyn Bridge, the footwalk. Two o'clock. Come alone. Please. I haven't used that word in years, and I'm not sure I'm pronouncing it right.`
+      `#!f.ruby# vivian> The Brooklyn Bridge, the footwalk. Two o'clock. Come alone. Please. I haven't used that word in years, and I'm not sure I'm pronouncing it right.`,
+      `#f.partner & t.partner>=4 & f.ruby & !f.ruby_safe# I dialed a number before the receiver had cooled. "From the Brooklyn side," I said. "On my way," said {pfirst}, and he didn't ask what for.`
     ],
     c: [
       `Check my pockets. I've got fifty minutes and one life, and it isn't mine.`,
@@ -184,6 +189,7 @@ export default {
     b: [
       `At night the Brooklyn Bridge is a cathedral for people who don't believe. The cables climbed into the fog and stopped there. Down below, the East River was going over its names.`,
       `They were standing under the first arch. Dutch in the white scarf, two men with hooks, and Ruby between them, no coat, chin up. When she saw me she shook her head, very slightly. It wasn't fear. It was a reproach.`,
+      `#!s.c1_club & !s.r2_harlem# I only knew her from something {pfirst} had told me. He'd described her exactly: a person who doesn't beg.`,
       `dutch> The notebook, {last}. Then she walks to you. Just like a wedding.`,
       `ruby> Don't give it to him. Tommy died for it.`,
       `dutch> That's just it, sweetheart. Let's not make it a habit.`,
@@ -196,7 +202,8 @@ export default {
       `Take off my hat. That's the signal for Brannigan.`,
       `"Dutch. Did you ever ask him if it was in writing?"`,
       `Toss a phone book wrapped in paper over the rail. Let him choose where to look.`,
-      `Twelve steps, three men, one chance. Go.`
+      `Twelve steps, three men, one chance. Go.`,
+      `Look past his shoulder, toward Brooklyn. Somebody else is on his way here.`
     ]
   },
   a3_trade: {

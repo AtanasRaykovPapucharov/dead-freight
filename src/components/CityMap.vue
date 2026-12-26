@@ -23,6 +23,7 @@
 
       <g v-for="id in leads" :key="'l' + id" :transform="at(ny.points[id])" class="spot open"><circle r="6" /></g>
       <g v-for="id in places" :key="id" :transform="at(ny.points[id])" class="spot"><circle r="4" /></g>
+      <g v-if="mate" :transform="at(ny.points[mate])" class="mate"><circle r="11" /><path d="M-8 1.500q3-2 4-2q0-5 4-4q4-1 4 4q1 0 4 2q-8 2.500-16 0z" /></g>
     </svg>
 
     <svg v-if="here" class="hero" viewBox="-20 -45 40 60" :style="{ transform: `translate(${here.x - 20}px, ${here.y - 45}px)` }" aria-hidden="true">
@@ -48,6 +49,7 @@ const props = defineProps({
   route: { type: Array, default: () => [] },
   leads: { type: Array, default: () => [] },
   selected: { type: String, default: null },
+  mate: { type: String, default: null }, // where the partner is
   interactive: Boolean,
   zoom: { type: Number, default: 3 }, // screen pixels per map unit
   inset: { type: Number, default: 0 } // pixels at the bottom that are covered by a caption
@@ -137,7 +139,7 @@ function center (ms) {
 /** Frame the hero together with every open lead. */
 function fit (ms) {
   if (!props.leads.length) return center(ms)
-  const pts = [props.loc, ...props.leads].filter(Boolean).map((id) => ny.points[id])
+  const pts = [props.loc, props.mate, ...props.leads].filter(Boolean).map((id) => ny.points[id])
   const xs = pts.map((p) => p[0])
   const ys = pts.map((p) => p[1])
   const w = Math.max(...xs) - Math.min(...xs)
@@ -220,6 +222,7 @@ svg { width: 100%; height: 100%; display: block; }
 .label.river text { font: italic 500 15px var(--prose); stroke: var(--water); }
 .spot circle { fill: var(--trail); stroke: var(--page); stroke-width: 1.5; }
 .spot.open circle { fill: var(--taxi); stroke: var(--taxi-ink); }
+.mate { circle { fill: #93b7ae; stroke: var(--taxi-ink); stroke-width: 1.5; } path { fill: var(--taxi-ink); } }
 .hero path { fill: var(--taxi); stroke: var(--taxi-ink); stroke-width: 1.5; }
 .hero .hat { fill: var(--taxi-ink); stroke: none; }
 .pulse { fill: var(--taxi); opacity: .35; transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-out infinite; }

@@ -9,6 +9,7 @@ export default {
   },
   common: { close: 'Close', cancel: 'Cancel', back: 'Back', settings: 'Settings' },
   hero: {
+    partner: "The other one won't be staying home. {name} will be working the case with you.",
     title: 'Who are you?', trade: 'Trade', pi: 'Private detective', rep: 'Investigative reporter',
     piText: `An ex-cop with a license about to expire and fists that aren't. He knows the street and the street knows him.`,
     repText: `Night desk at the New York Courier. Keeps asking questions until somebody gets the answer wrong.`,
@@ -17,7 +18,7 @@ export default {
     keepsake: `What's in your pocket?`, begin: 'Step into the rain', needPoints: 'Spend one more point to begin. | Spend {n} more points to begin.',
     needName: 'Give a last name to begin.', less: 'Lower {skill}', more: 'Raise {skill}'
   },
-  names: { pi: ['Nick', 'Dolan'], rep: ['Sam', 'Keller'] },
+  names: { pi: ['Nick', 'Dolan'], rep: ['Leo', 'Keller'], spare: ['Jack', 'Murphy'] },
   skill: { fists: 'Fists', nose: 'Nose', charm: 'Charm', street: 'Street', nerve: 'Nerve' },
   skillText: {
     fists: 'Fights, fences, and arguments without words.',
@@ -50,15 +51,18 @@ export default {
     caseAt: 'Your case got as far as: {level}'
   },
   change: {
+    sent: '{name} is out on a lead: {place}',
     clue: 'New clue: {name}', loseClue: 'Clue lost: {name}', item: 'Taken: {name}', hp: '{n} health', luck: '{n} luck',
     heat: '{n} heat', point: 'New skill point', act: '{name}', up: '{name} trusts you more', down: '{name} trusts you less'
   },
   dice: {
+    assist: 'Do it like {name}: {skill} {n} instead of {m}', assistOn: 'The way {name} would do it: {skill} {n}', assistOff: 'My own way',
     need: 'You need {n} or more on two dice', always: 'Only snake eyes can sink you', only: 'Only double six will save you',
     skill: 'Skill', gun: 'Revolver', heat: 'Heat', target: 'Difficulty', roll: 'Roll the dice', rolling: 'Rolling…',
     ok: 'Success', fail: 'Failure', next: 'Continue', luck: 'Roll again for 1 luck', leftover: '{n} left', cancel: 'Think again'
   },
   map: {
+    mate: '{name} is here',
     here: 'You are here', go: 'Go there', center: 'Find me', zoomIn: 'Zoom in', zoomOut: 'Zoom out', visited: `You've been here`, label: 'Map of New York',
     lead: 'Lead', trail: 'Your trail'
   },
@@ -70,6 +74,8 @@ export default {
     clues: 'Clues', theories: 'Conclusions', weight: 'Evidence', remaining: 'One more link is waiting to be found. | {n} more links are waiting to be found.', allFound: 'You found every link.'
   },
   profile: {
+    partner: 'Partner', partnerPi: "Goes in where they don't open. Left the force with a clean conscience and no pension.", partnerRep: 'Asks until somebody gets the answer wrong. His pencil is sharper than his tongue, but not by much.',
+    away: 'Out on a lead right now: {place}.', here: 'Waiting for you to say where.', assist: 'Once an act you can roll with his skill instead of yours.', assistUsed: "You've already used his advice in this act.",
     skills: 'Skills', points: 'You have {n} skill point | You have {n} skill points', xp: 'Experience to the next point', pocket: 'In your pocket', drink: 'Take a swallow',
     people: 'People', nobody: `You haven't met anyone worth remembering yet.`, log: 'Chronicle', logEmpty: 'Your choices will be written down here.', raise: 'Raise {skill}',
     trust: [`Doesn't trust you`, 'Wary', 'Still making up their mind', 'Trusts you', 'Would stand behind you']
@@ -91,7 +97,7 @@ export default {
     none: 'Articles from the paper will show up here once you start a game.', now: 'This game', album: 'Album', count: 'Clippings collected: {n} of {total}',
     albumText: 'Clippings from all your games. What the paper prints depends on what you do.', missing: 'Missing', missingText: 'These ran in another version of the story.',
     issue: 'No. {n}', price: '5 cents', late: 'Late edition', morning: 'Morning edition', page: 'Page {n}', margin: 'Note in the margin', dates: 'Dates of publication', city: 'New York',
-    by: 'By {name}', walt: 'Walt Pruitt', desk: 'From our city desk',
+    by: 'By {name}', walt: 'Walt Pruitt', staff: 'a Courier reporter', desk: 'From our city desk',
     weather: { clear: 'Fair, light winds', rain: 'Rain, no change in sight', drizzle: 'Light rain', fog: 'Fog off the harbor', snow: 'Snow', cold: 'Clear and cold' }
   },
   paths: {
@@ -129,12 +135,14 @@ export default {
     hayes: 'Knows an ink by its smell.', judge: 'Threw her own brother out of her courtroom.'
   },
   place: {
+    diner: 'Eighth Avenue',
     office: '44th Street', courier: 'Park Row', morgue: 'Bellevue morgue', club: 'The Blue Canary', wallst: 'Wall Street', un: 'United Nations',
     mansion: 'Fifth Avenue', penn: 'Penn Station', police: 'Centre Street', harlem: 'Harlem', coney: 'Coney Island', tower: 'Park Avenue',
     bridge: 'Brooklyn Bridge', idlewild: 'Idlewild', pier: 'Red Hook', warehouse: 'Gowanus',
     bar: 'The Last Column', radio: 'Studio Three', grave: 'Green-Wood', pens: 'Fourth Avenue', prison: 'Greenwich Village', ellis: 'Ellis Island', loft: 'Canal Street', grand: 'Grand Central', court: 'Foley Square'
   },
   placeText: {
+    diner: "Dot's diner, which never closes",
     office: 'The office, two steps from Times Square', courier: 'City room of the New York Courier', morgue: 'First Avenue and 26th', club: '52nd Street, below the sidewalk',
     wallst: 'Continental Maritime Trust', un: 'First Avenue, above the East River', mansion: 'The Crane house, facing the park', penn: 'Locker 317, lower level',
     police: 'Police headquarters', harlem: `135th Street, over the shoemaker's`, coney: 'The Pappas carousel', tower: 'The Montclair, top floor',
