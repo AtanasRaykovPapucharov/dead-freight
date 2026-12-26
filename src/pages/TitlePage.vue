@@ -17,10 +17,10 @@
     <footer>
       <div>
         <q-btn flat no-caps class="small" to="/endings">{{ t('title.endings') }} {{ library.endings.length }}/{{ TOTAL }}</q-btn>
-        <q-btn flat class="small" to="/paper" :icon="symOutlinedNewspaper" :label="$q.screen.gt.xs ? t('nav.paper') : undefined" no-caps :aria-label="t('paper.title')" />
+        <q-btn flat class="small" to="/paper" :icon="symOutlinedNewspaper" :label="$q.screen.gt.xs ? t('nav.paper') : undefined" no-caps :aria-label="$q.screen.gt.xs ? undefined : t('paper.title')" />
       </div>
       <div>
-        <q-btn flat no-caps class="small" :label="settings.locale === 'bg' ? 'English' : 'Български'" @click="settings.changeLocale(settings.locale === 'bg' ? 'en' : 'bg')" />
+        <q-btn flat no-caps class="small" :label="settings.locale === 'bg' ? 'English' : $q.screen.width < 420 ? 'БГ' : 'Български'" :aria-label="$q.screen.width < 420 && settings.locale === 'en' ? 'БГ, Български' : undefined" @click="settings.changeLocale(settings.locale === 'bg' ? 'en' : 'bg')" />
         <q-btn flat class="small" :icon="settings.dark ? symOutlinedLightMode : symOutlinedDarkMode" :aria-label="t(settings.dark ? 'settings.light' : 'settings.dark')" @click="settings.setDark(!settings.dark)" />
         <q-btn flat class="small" :icon="loud ? symOutlinedVolumeUp : symOutlinedVolumeOff" :aria-label="t('settings.audio')" :aria-pressed="loud" @click="settings.sound = settings.music = !loud" />
         <q-btn v-if="way" flat class="small" :icon="symOutlinedDownload" :aria-label="t('settings.install')" @click="way === 'button' ? install() : (open = true)" />
@@ -82,9 +82,9 @@ const secondCase = () => ask(() => { game.startSecondCase(); router.push('/play'
 .scene { position: relative; flex: 1; min-height: 0; }
 .art { position: absolute; inset: 0; }
 .words { position: relative; z-index: 2; padding: clamp(24px, 5vh, 64px) clamp(20px, 5vw, 80px); max-width: 860px; }
-.logo { font-size: clamp(5.5rem, min(13vw, 22.5vh), 12rem); }
+.logo { font-size: clamp(4.5rem, min(9.6vw, 17vh), 9rem); }
 .line { margin-top: 1.4rem; font-weight: 700; font-size: 1.25rem; line-height: 1.25; max-width: 22rem; }
-.lead { margin-top: .7rem; font: 500 1.125rem/1.45 var(--prose); max-width: 25rem; }
+.lead { margin-top: .7rem; font: 500 1.125rem/1.45 var(--prose); max-width: min(25rem, 33vw); }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.5rem; max-width: 26rem; .quiet-btn { background: var(--page) !important; } }
 footer { position: relative; z-index: 2; display: flex; justify-content: space-between; padding: 8px clamp(8px, 4vw, 68px) 12px; background: #060f14; color: #dfe7e4; }
 .small { min-height: 44px; min-width: 44px; font-size: 1.0625rem; font-weight: 600; padding: 4px 12px; &:hover { color: var(--taxi); } }
@@ -93,8 +93,9 @@ footer { position: relative; z-index: 2; display: flex; justify-content: space-b
   footer { padding-inline: 8px; > div { white-space: nowrap; } }
   .small { padding-inline: 8px; }
   .words { padding-top: 22px; }
-  .logo { font-size: min(31.5vw, 20.5vh); }
+  .logo { font-size: min(25vw, 16vh); }
   .line { margin-top: 1rem; font-size: 1.125rem; max-width: 15rem; }
   .lead { font-size: 1.0625rem; max-width: 17rem; line-height: 1.35; }
 }
+@media (max-width: 379px) { footer { padding-inline: 4px; } footer .small { padding-inline: 4px; min-width: 38px; font-size: 1rem; } }
 </style>

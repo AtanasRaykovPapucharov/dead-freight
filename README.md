@@ -46,6 +46,7 @@ npm run check:story    # проверява сюжета и двата прев�
 | `src/i18n/bg`, `src/i18n/en` | Всички текстове: `ui.js` за интерфейса, `story/` за историята |
 | `src/stores` | Pinia: `game`, `settings`, `library` (финали и записи) |
 | `src/three/atmosphere.js` | Дъжд, сняг, мъгла и силует на града с three.js |
+| `src/components/figures.js` | Силуетите на хората в корицата и рисунките: частите им се застъпват, за да няма откъснати глави и ръце |
 | `src/components/BrandMark.vue`, `BrandLogo.vue` | Знакът и логото. Иконите в `public/icons` са от същия знак |
 | `src/components/CityMap.vue` | Картата, с данни от `src/data/newyork.json` |
 | `src/css/app.scss` | Цветовете на двете теми |

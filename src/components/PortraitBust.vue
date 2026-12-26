@@ -18,7 +18,7 @@
       <path v-if="HATS[p.hat][1]" :d="HATS[p.hat][1]" :fill="p.band || 'var(--coat)'" />
     </template>
     <template v-for="x in p.extra || []" :key="x">
-      <g v-if="x === 'glasses'" fill="none" :stroke="p.metal || '#e9efe9'" stroke-width="1.5"><circle cx="33.5" cy="38" r="5" /><circle cx="47.5" cy="38" r="5" /><path d="M38.500 38h4" /></g>
+      <g v-if="x === 'glasses'" fill="none" :stroke="p.metal || '#e9efe9'" stroke-width="1.5"><g stroke="#cfd9d6"><circle cx="33.5" cy="38" r="5" /><path d="M38.500 38h4M28.500 37l-2-1" /></g><circle cx="47.5" cy="38" r="5" /></g>
       <path v-else-if="x === 'moustache'" d="M33 48q7-4 14 0q-1 2-7 1q-6 1-7-1z" fill="var(--hair)" />
       <path v-else-if="x === 'beard'" d="M27 44q3 8 13 6q10 2 13-6q1 14-5 20q-8 8-16 0q-6-6-5-20z" fill="var(--hair)" />
       <path v-else-if="x === 'scarf'" d="M26 60q14 10 28 0l3 7q-8 5-14 5l3 8H34l1-9q-8 0-12-5z" fill="#e9efe9" />
@@ -27,11 +27,11 @@
       <path v-else-if="x === 'tie'" d="M38 68h4l2 12h-8z" :fill="p.tie || 'var(--lipstick)'" />
       <path v-else-if="x === 'bow'" d="M32 66l8 3 8-3v8l-8-3-8 3z" fill="var(--lipstick)" />
       <path v-else-if="x === 'cigarette'" d="M46 51l11 2v2l-11-2z" fill="#e9efe9" />
-      <path v-else-if="x === 'pin'" d="M47 10l14 10-1.500 1.500L46 12z" fill="#e9efe9" />
+      <path v-else-if="x === 'pin'" d="M21.500 8.500L46 23.500L45 25L20.500 10z" fill="#e9efe9" />
       <g v-else-if="x === 'medals'" fill="var(--taxi)"><circle cx="56" cy="71" r="2.500" /><circle cx="62" cy="73" r="2.500" /><circle cx="59" cy="77" r="2" /></g>
-      <circle v-else-if="x === 'earring'" cx="54" cy="49" r="2.200" fill="var(--taxi)" />
-      <path v-else-if="x === 'press'" d="M44 10l9 2-2 9-9-2z" fill="#e9efe9" />
-      <path v-else-if="x === 'umbrella'" d="M66 80V46q0-6 5-6t5 5" fill="none" stroke="#e9efe9" stroke-width="2.200" />
+      <circle v-else-if="x === 'earring'" cx="52.500" cy="47.500" r="2.200" fill="var(--taxi)" />
+      <path v-else-if="x === 'press'" d="M43.500 13l9 2.500-2.500 9.500-9-2.500z" fill="#e9efe9" />
+      <g v-else-if="x === 'umbrella'"><path d="M61 80V46q0-6 5-6t5 5" fill="none" stroke="#e9efe9" stroke-width="2.400" /><path d="M55 69q0-4 4-4h6q3 0 3 3t-3 3q3 0 3 3t-3 3h-10z" fill="var(--skin)" /></g>
     </template>
   </svg>
 </template>
@@ -58,18 +58,20 @@ const HAIR = {
   updo: 'M26 36C20 16 34 7 44 10C58 10 60 26 54 36C53 29 48 26 42 26C36 26 29 28 26 36Z',
   parted: 'M26 35C24 20 32 15 41 16C52 15 56 23 54 35C53 29 51 26 46 25C39 27 32 25 29 27Z',
   short: 'M25 38C21 20 33 14 42 15C55 15 58 26 55 38C54 31 52 27 48 25L44 28L40 24L34 28L30 26C28 29 27 33 25 38Z',
-  slick: 'M27 32C26 18 54 18 53 32C50 25 46 23 40 23S30 25 27 32Z'
+  slick: 'M25 39C20 14 60 14 55 39C54 32 52 28 47 26C41 29 33 28 29 30C27 33 26 36 25 39Z'
 }
 const BEHIND = {
   long: 'M22 60C16 34 22 16 40 16S64 34 58 60C52 66 28 66 22 60Z',
-  bun: 'M38 15a10 9 0 1 1 18 4z'
+  // both overlap the hair on the head, so the knot never hangs in the air
+  bun: 'M23 17a9.500 9.500 0 1 0 19 0a9.500 9.500 0 1 0-19 0Z',
+  knot: 'M38 18a10 9 0 1 1 18 4z'
 }
 
 const CAST = {
   pi: { ground: '#ebc04a', skin: '#e7c3a0', hair: '#2a1d17', coat: '#8b7350', hat: 'fedora', hatColor: '#4d3f30', band: INK, extra: ['collar', 'tie'], tie: '#17313d' },
   rep: { ground: '#ebc04a', skin: '#e7c3a0', hair: '#5b3a22', coat: '#2f5a6b', hat: 'fedora', hatColor: '#5d6f74', band: INK, extra: ['press', 'collar', 'tie', 'glasses'], metal: INK },
   vivian: { ground: '#b8324a', skin: '#f0d3bb', hair: '#1a1416', coat: INK, behind: 'long', hairTop: 'waves', lips: true, extra: ['fur'] },
-  ruby: { ground: '#1f5946', skin: '#f0cfb4', hair: '#b4482c', coat: '#0f3a2c', hairTop: 'updo', behind: 'bun', lips: true, extra: ['earring'] },
+  ruby: { ground: '#1f5946', skin: '#f0cfb4', hair: '#b4482c', coat: '#0f3a2c', hairTop: 'updo', behind: 'knot', lips: true, extra: ['earring'] },
   brannigan: { ground: '#5d7a84', skin: '#dfb496', hair: '#777', coat: '#8f8468', hat: 'fedora', hatColor: '#3b4b52', band: INK, wide: true, extra: ['collar', 'tie'], tie: '#3b4b52' },
   lena: { ground: '#7fa9b5', skin: '#efcfb4', hair: '#231815', coat: '#24404c', behind: 'bun', hairTop: 'slick', lips: true, extra: ['pin', 'collar'] },
   hattie: { ground: '#d9883e', skin: '#edcbb0', hair: '#c9d0cf', coat: '#28333a', hairTop: 'short', extra: ['cigarette', 'collar'] },

@@ -2,7 +2,7 @@
   <!-- The whole story in one picture: a ship riding high, its red waterline in the air, and two men who see it. -->
   <svg class="cover" :viewBox="$q.screen.lt.sm ? '262 -330 560 1130' : '0 0 1200 800'" :preserveAspectRatio="$q.screen.lt.sm ? 'xMidYMax slice' : 'xMaxYMax slice'" aria-hidden="true">
     <rect y="-600" width="1200" height="1400" fill="var(--sky-1)" />
-    <path d="M0 330 L1200 250 V800 H0Z" fill="var(--sky-2)" />
+    <path d="M0 330 L1200 250 V800 H0Z" fill="var(--sky-2)" opacity=".35" />
 
     <!-- far Manhattan -->
     <path fill="var(--city-1)" d="M0 610V500h34v-40h30v60h26V430h22v-26h18v26h20v110h30v-60h40v-34h26v90h28V400h16v-34h14v-30h10v-46h4v46h10v30h14v34h16v140h30v-90h36v50h30V470h34v70h30v-46h44v66h36v-36h50v86z" />
@@ -17,56 +17,49 @@
       <path d="M40 662h120M210 676h70M330 658h90M470 680h110M90 700h60" />
     </g>
 
-    <!-- the Meridian Star -->
+    <!-- the Meridian Star: hull, rail on its posts, anchor hanging from the hawsehole, mooring rope to the bollard -->
     <g transform="translate(34 0)">
-    <path fill="var(--hull)" d="M612 214 L1200 120 V676 H742 C706 560 654 380 612 214Z" />
-    <path fill="var(--hull-lit)" d="M612 214 L742 676 H796 C760 540 706 350 668 205Z" opacity=".75" />
-    <path fill="var(--lipstick)" d="M690 494 L1200 494 V640 H732Z" />
-    <path fill="#8e2438" d="M690 494 L732 640 H782 L744 494Z" />
-    <path stroke="var(--hull-lit)" stroke-width="3" d="M690 494H1200" />
-    <g fill="var(--hull-lit)"><circle cx="830" cy="300" r="9" /><circle cx="900" cy="290" r="9" /><circle cx="970" cy="280" r="9" /></g>
-    <path fill="none" stroke="var(--hull-lit)" stroke-width="5" d="M716 330 q22 6 20 40 m-14 -8 q14 22 30 0" />
-    <path fill="none" stroke="var(--hull-lit)" stroke-width="4" d="M660 212V178H1200" opacity=".7" />
+      <path d="M612 214L1200 120V676H742C706 560 654 380 612 214Z" fill="var(--hull)" />
+      <path d="M612 214L742 676H796C760 540 706 350 668 205Z" fill="var(--hull-lit)" opacity=".75" />
+      <path d="M690 494H1200V640H732Z" fill="var(--lipstick)" /><path d="M690 494L732 640H782L744 494Z" fill="#8e2438" /><path d="M690 494H1200" stroke="var(--hull-lit)" stroke-width="3" />
+      <g fill="none" stroke="var(--hull-lit)" stroke-width="4"><path d="M616 178L1200 85M616 195L1200 102" /><path v-for="i in 12" :key="i" :d="`M${566 + i * 50} ${230 - i * 8}V${186 - i * 8}`" /></g>
+      <g fill="var(--hull-lit)"><circle cx="850" cy="300" r="9" /><circle cx="920" cy="290" r="9" /><circle cx="990" cy="280" r="9" /></g>
+      <circle cx="744" cy="312" r="11" fill="var(--hull-lit)" /><circle cx="744" cy="312" r="5" fill="var(--hull)" />
+      <g fill="none" stroke="var(--hull-lit)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M744 312V384M732 338H756M718 362Q722 384 744 386Q766 384 770 362" /><path d="M712 372L718 360L727 369M776 372L770 360L761 369" stroke-width="5" /></g>
     </g>
-    <path v-if="$q.screen.gt.xs" fill="none" stroke="var(--hull)" stroke-width="5" d="M640 262 C560 470 470 640 404 712" />
+    <g v-if="$q.screen.gt.xs"><circle cx="694" cy="296" r="7" fill="var(--hull)" /><path fill="none" stroke="var(--hull)" stroke-width="5" d="M694 296C610 500 480 640 370 700" /></g>
 
-    <!-- lamp and light -->
-    <path fill="var(--lamp)" opacity=".2" d="M548 424 L330 800 H850Z" />
-    <path fill="var(--lamp)" opacity=".28" d="M548 424 L430 800 H700Z" />
+    <!-- the lamp: base, post, arm, shade and bulb are one piece, and the light starts at the bulb -->
+    <path fill="var(--lamp)" opacity=".2" d="M524 430H572L850 800H330Z" /><path fill="var(--lamp)" opacity=".28" d="M534 430H562L700 800H430Z" />
     <path fill="var(--figure)" d="M0 716H1200V800H0Z" opacity=".55" />
-    <path fill="var(--figure)" d="M596 740V416q0-22-22-22h-30v10h26q16 0 16 16V740z" />
-    <path fill="var(--figure)" d="M526 406h44l10 20h-64z" />
-    <ellipse cx="548" cy="428" rx="26" ry="6" fill="var(--lamp)" />
+    <path d="M588 744V432Q588 392 562 392Q548 392 548 412" fill="none" stroke="var(--figure)" stroke-width="13" /><path d="M570 748L578 716H598L606 748Z" fill="var(--figure)" />
+    <path d="M538 402H558L580 432H516Z" fill="var(--figure)" /><path d="M526 431H570Q566 443 548 443T526 431Z" fill="var(--lamp)" />
 
-    <!-- the man -->
-    <path fill="var(--figure)" opacity=".5" d="M478 752 L300 800 H410 L506 752Z" />
-    <g fill="var(--figure)">
-      <path d="M452 560q22-14 46-12q28 0 44 14q6 60 4 96l8 44h-22l2 52h-24l-10-46l-12 46h-24l4-54l-18-2q-8-70 2-138z" />
-      <path d="M454 566q-20 30-18 82l10 22q10-4 12-10l2-60z" />
-      <path d="M480 552q-4-22 0-32h34q6 12 0 32q-16 10-34 0z" />
-      <path d="M458 522q14-10 24-12q2-26 16-26q6 4 12 0q14 0 14 26q14 4 22 12q-40 10-88 0z" />
-      <path d="M474 548l24 14l24-14l8 22l-32 6l-30-6z" />
+    <!-- the man, and the light of the lamp along his side -->
+    <path fill="var(--figure)" opacity=".5" d="M462 752L300 800H424L534 752Z" />
+    <g transform="translate(440 521) scale(1.12)">
+      <PaperFigure who="man" fill="var(--figure)" />
+      <path d="M69 25Q78 26 85 30M71 63C80 65 86 68 89.500 77C94 90 97 102 97 112C96 120 91 127 84 132L87.500 169" fill="none" stroke="var(--lamp)" stroke-width="2.600" stroke-linejoin="round" />
     </g>
-    <path stroke="var(--lamp)" stroke-width="3" fill="none" opacity=".9" d="M524 512q12 3 20 9M542 566q5 50 4 92l7 42" />
-    <!-- his partner, leaning on the lamp post -->
-    <path fill="var(--figure)" opacity=".45" d="M652 750 L790 800 H700 L632 752Z" />
-    <g fill="var(--figure)">
-      <path d="M622 578q18-13 38-12q23 0 36 13q8 34 6 74l-9 3l-1 18l-10 78h-20l-3-62l-9-22l-10 30l-14 54l-19-1l9-72l2-34q-4-36 4-67z" />
-      <path d="M622 580q-9 24-6 44l24 14l5-13l-13-11l6-24z" />
-      <path d="M646 560q-4-20 0-28h28q6 12 1 28q-14 9-29 0z" />
-      <path d="M628 531q12-8 20-10q1-22 13-22q5 3 10 0q12 1 13 23q11 4 17 11q-34 7-73-2z" />
-      <path d="M602 742h32v8h-36zM662 744h32v8h-32z" />
+    <!-- his partner, reading from a notebook he holds in his hand -->
+    <path fill="var(--figure)" opacity=".45" d="M632 752L700 800H806L704 752Z" />
+    <g transform="translate(722 529) scale(-1.08 1.08)">
+      <PaperFigure who="reach" fill="var(--figure)" />
+      <path d="M96 74L116 80L109 104L89 98Z" fill="#c9d6d3" /><path d="M99 82L111 85.500M97 88L109 91.500" stroke="var(--figure)" stroke-width="1.600" />
+      <path d="M80 76L88 112L101 101" fill="none" stroke="var(--figure)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M69 25Q78 26 85 30M71 63Q82 66 87 74M93 116Q97 113 105 107M84 130L87.500 169" fill="none" stroke="var(--lamp)" stroke-width="2.600" stroke-linecap="round" />
     </g>
-    <path d="M628 606l22-8l6 22l-22 8z" fill="var(--hull-lit)" />
-    <path stroke="var(--lamp)" stroke-width="3" fill="none" opacity=".9" d="M650 519q-10 3-19 9M628 580q-7 20-6 40" />
-    <rect x="352" y="704" width="36" height="40" fill="var(--figure)" /><rect x="342" y="696" width="56" height="12" fill="var(--figure)" />
+
+    <!-- the bollard that holds the rope -->
+    <path d="M352 746V704H342V692H398V704H388V746Z" fill="var(--figure)" />
   </svg>
 </template>
 
 <script setup>
-const windows = [[74, 470], [112, 450], [120, 480], [170, 560], [232, 480], [262, 520], [330, 430], [342, 470], [330, 500], [420, 520], [480, 500], [20, 600],
-  [66, 556], [150, 540], [152, 570], [286, 540], [300, 566], [392, 570], [520, 580], [604, 560], [560, 590], [440, 590]]
-  .filter(([x, y]) => x > 380 || y < 440 || y > 595) // keep the lights out from behind the words
+import { PaperFigure } from './figures.js'
+
+/** Lit windows of the near row of houses, away from the words. */
+const windows = [[20, 600], [62, 622], [150, 612], [236, 596], [286, 566], [300, 610], [392, 606], [404, 612], [440, 612], [470, 616], [520, 612], [560, 590], [630, 618]]
 </script>
 
 <style scoped>
