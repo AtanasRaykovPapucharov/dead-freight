@@ -4,7 +4,7 @@
       <div class="face"><PortraitBust who="me" /></div>
       <div>
         <h2>{{ hero.full }}</h2>
-        <p class="muted">{{ t(`hero.${game.s.trade}`) }}. {{ t(`endings.case${game.caseNo}`) }}, {{ t(`act.${game.s.act}`) }}.</p>
+        <p class="muted">{{ t(`hero.${game.s.trade}`) }}. {{ t(`endings.case${game.caseNo}`) }}, {{ t(`act.${game.s.act}`) }}. {{ t(`level.${game.s.level}`) }}.</p>
       </div>
     </header>
 

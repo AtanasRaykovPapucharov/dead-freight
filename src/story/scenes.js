@@ -13,7 +13,7 @@
  *   ending  id of the ending
  *
  * Choice
- *   to      next scene ('hub' returns to the open chapter)
+ *   to      next scene ('hub' returns to the open chapter), or { pi, rep }
  *   if      condition, see engine.js > test()
  *   check   [skill, difficulty, options]; then `ok` and `fail` replace `to`
  *   send    { lead, skill, dc, ease }: the partner takes a lead alone, see partner.js
@@ -324,7 +324,9 @@ export const scenes = {
       go('f_press', { lead: 'courier' }),
       go('f_un', { lead: 'un', if: 'f.lena_ready' }),
       go('j3_radio', { lead: 'radio', if: 'rep & f.air | rep & f.decoy' }),
-      go('d3_plan', { if: 'f.partner & !f.sent_hub3' })
+      go('d3_plan', { if: 'f.partner & !f.sent_hub3 & t.partner>=0' }),
+      go('f_pair', { lead: 'court', if: 'f.forgiven & t.partner>=2 & !f.sent_hub3' }),
+      go('d3_quarrel', { if: 'f.partner & t.partner<0 & !s.d3_quarrel' })
     ] },
 
   f_pier: { loc: 'pier', mood: 'snow', at: ['thu', '22:30'], choices: [
@@ -392,16 +394,26 @@ export const scenes = {
     ['f.onair & proof>=6', 'end_air'],
     ['f.world & proof>=6', 'end_assembly'],
     ['f.testifies & proof>=7', 'end_witness'],
-    ['f.printed & proof>=9', 'end_edition'],
-    ['f.stopped & f.hattie & proof>=9', 'end_edition'],
+    ['f.printed & proof>=8', 'end_edition'],
+    ['f.stopped & f.hattie & proof>=8', 'end_edition'],
     ['f.stopped', 'end_harbor'],
     ['f.world | f.onair', 'end_small'],
     ['f.printed', 'end_small'],
     ['f.testifies', 'end_small'],
-    ['proof>=8', 'end_small'],
+    ['proof>=8', 'a4_last'], // a strong case and nowhere to tell it: one more door
     ['', 'end_war']
   ] }] },
 
+  a4_last: { loc: home, mood: 'snow', at: ['fri', '06:25'], choices: [
+    go('end_edition', { if: 'f.hattie & !f.no_hub3_courier & !s.f_injunction' }),
+    roll('nerve', 9, 'end_edition', 'end_small', { if: '!f.hattie & !f.no_hub3_courier & !s.f_injunction' }),
+    go('a4_oath', { if: 'f.forgiven & t.partner>=2' }),
+    roll('charm', 9, 'a4_clerk', 'end_small'),
+    go('end_small'),
+    go('a4_voice', { if: 'f.lena_ready & !s.f_un' })
+  ] },
+  a4_voice: { loc: 'un', mood: 'snow', at: ['fri', '10:00'], fx: { flag: ['world'] }, choices: [go('end_assembly')] },
+  a4_clerk: { loc: 'court', mood: 'snow', at: ['fri', '08:40'], fx: { luck: 1 }, choices: [go('end_edition')] },
   end_edition: { loc: home, mood: 'snow', at: ['fri', '07:00'], ending: 'edition', choices: [] },
   end_assembly: { loc: 'un', mood: 'snow', at: ['fri', '07:00'], ending: 'assembly', choices: [] },
   end_witness: { loc: 'police', mood: 'snow', at: ['fri', '09:00'], ending: 'witness', choices: [] },
@@ -419,8 +431,8 @@ export const scenes = {
 
 /** Endings of each case. `air` belongs to the reporter alone. */
 export const ENDINGS = {
-  1: ['edition', 'assembly', 'witness', 'air', 'harbor', 'small', 'lisbon', 'florida', 'war', 'river'],
+  1: ['edition', 'assembly', 'witness', 'pair', 'air', 'harbor', 'small', 'lisbon', 'florida', 'war', 'river'],
   2: ENDINGS2
 }
 /** Endings that leave a hero in New York with something to come back to. */
-export const OPENS_CASE_2 = ['edition', 'assembly', 'witness', 'air', 'harbor', 'small', 'war']
+export const OPENS_CASE_2 = ['edition', 'assembly', 'witness', 'pair', 'air', 'harbor', 'small', 'war']

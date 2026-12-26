@@ -7,7 +7,7 @@
       </strong>
     </p>
 
-    <div v-if="ART[game.s.scene]" class="picture"><SceneArt :id="ART[game.s.scene]" /></div>
+    <div v-if="picture" class="picture"><SceneArt :id="picture" /></div>
     <h1 ref="heading" tabindex="-1">{{ title }}</h1>
     <q-btn
       v-if="voice.supported" flat no-caps class="listen" :icon="voice.reading.value ? symOutlinedStop : symOutlinedRecordVoiceOver"
@@ -27,6 +27,8 @@
       <li v-for="(c, i) in changes" :key="i" :class="c.tone"><q-icon :name="c.icon" size="20px" aria-hidden="true" />{{ c.text }}</li>
     </ul>
 
+    <TipCard v-if="game.openLinks && !game.s.ended" id="links" :action="t('tips.linksGo')" @act="emit('notes')" />
+
     <section v-if="game.s.ended" class="ending">
       <p>{{ endingNo ? `${t('play.ending')} ${endingNo} / ${endings.length}. ` : '' }}{{ t('play.caseAt', { level: tm('notes.levels')[game.caseLevel] }) }}.</p>
       <q-btn v-if="secondCase" unelevated no-caps class="main-btn" :label="`${t('title.second')}: ${t('endings.case2')}`" @click="game.startSecondCase()" />
@@ -38,6 +40,8 @@
     </section>
 
     <nav v-else class="choices" :aria-label="t('play.echo')">
+      <TipCard v-if="game.leads.length" id="hub" />
+      <TipCard v-if="game.choices.some((c) => c.send)" id="partner" />
       <p v-if="game.leads.length" class="time">{{ t('play.leads', game.leadsLeft) }}. {{ t('play.leadsHint') }}</p>
       <button v-for="(c, i) in game.choices" :key="c.index + game.s.scene" type="button" class="choice" @click="emit('pick', c)">
         <kbd aria-hidden="true">{{ i + 1 }}</kbd>
@@ -61,6 +65,7 @@ import {
   symOutlinedDirectionsWalk, symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedNewspaper, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedRecordVoiceOver, symOutlinedStar, symOutlinedStop, symOutlinedVpnKey, symOutlinedCasino
 } from '@quasar/extras/material-symbols-outlined'
 import PortraitBust from './PortraitBust.vue'
+import TipCard from './TipCard.vue'
 import { useFormat } from '@/composables/useFormat'
 import { usePersonName, useStory } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
@@ -71,7 +76,7 @@ import { ENDINGS, OPENS_CASE_2 } from '@/story/scenes'
 
 const SceneArt = defineAsyncComponent(() => import('./SceneArt.vue'))
 
-const emit = defineEmits(['pick'])
+const emit = defineEmits(['pick', 'notes'])
 const { t, tm, locale } = useI18n()
 const $q = useQuasar()
 const voice = useVoice()
@@ -81,6 +86,7 @@ const { title, hero, blocks, choiceText } = useStory()
 const personName = usePersonName()
 const { money } = useFormat()
 const heading = ref(null)
+const picture = computed(() => { const a = ART[game.s.scene]; return typeof a === 'object' ? a[game.s.trade] : a })
 
 const endings = computed(() => ENDINGS[game.caseNo])
 const endingNo = computed(() => endings.value.indexOf(game.s.ended) + 1)

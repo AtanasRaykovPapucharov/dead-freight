@@ -10,7 +10,7 @@
       <ul>
         <li v-for="id in ENDINGS[n]" :key="id" :class="{ got: got(id) }">
           <h3>{{ got(id) ? t(`endings.${id}`) : '?' }}</h3>
-          <p>{{ got(id) ? t(`endingHint.${id}`) : id === 'air' ? t('endings.onlyRep') : t('endings.hidden') }}</p>
+          <p>{{ got(id) ? t(`endingHint.${id}`) : id === 'air' ? t('endings.onlyRep') : id === 'pair' ? t('endings.onlyPair') : t('endings.hidden') }}</p>
         </li>
       </ul>
     </section>

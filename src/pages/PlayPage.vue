@@ -28,7 +28,7 @@
         <span class="cap"><b>{{ t(`place.${game.s.loc}`) }}</b>{{ clock(game.s.time) }}</span>
       </button>
 
-      <StoryView class="text" @pick="pick" />
+      <StoryView class="text" @pick="pick" @notes="show('notes')" />
     </div>
 
     <nav v-if="narrow" class="bottom">

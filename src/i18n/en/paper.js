@@ -100,6 +100,16 @@ export default {
     b: [`A few steps from the Lisbon plane Vivian Crane, wife of the president of Continental Maritime Trust, surrendered of her own accord and declared that she keeps the true accounts of the relief ships.`, `According to her, eleven ships sailed empty and part of the money went into Senator Warren Haldane's campaign. "It all comes out to the penny," she said. "That's what's wrong with it."`, `Consul Emil Sandor was detained on the steps of the airplane. Mrs. Crane's statement is expected to take several days.`],
     n: `She asked for a stenographer before she asked for a lawyer.`
   },
+  herring: {
+    h: `The herring can wait`, d: `Interpreter leaves the morning session without an agenda`,
+    b: [`The General Assembly was discussing the herring catch this morning when a telegram from the hospital at Porto Sale came over the earphones: "Two hundred fourteen children. Not one crate of medicine since June. Where are the ships."`, `Lena Markova, an interpreter, read without a break for eleven minutes. She named the sums, the Continental Maritime Trust and Senator Warren Haldane. Consul Emil Sandor was not in the hall to reply.`, `The question of the herring was postponed unanimously.`],
+    n: `I was one night late. She had waited.`
+  },
+  oath: {
+    h: `Two men swear themselves in`, d: `Grand jury testimony lays bare eleven empty ships`,
+    b: [`With no charge and no lawyer, two men asked this morning to be heard under oath. {first} {last} and {pfirst} {plast} described eleven relief sailings to Litoria that carried no cargo, and named Senator Warren Haldane, the banker Julian Crane and the attorney Lucius Thorne.`, `#pi# {plast}, a reporter for this newspaper, admitted that in June he held back a picture that might have stopped the ships. The editors learned of it along with their readers.`, `#rep# {plast}, a former policeman, admitted that in 1949 he signed off as an accident the death of another Red Hook tally clerk. The case is being reopened.`, `The first warrants were issued at noon.`],
+    n: `Two signatures, one under the other. Mine's the ugly one.`
+  },
   air: {
     h: `Ten million hear the truth about the ships`, d: `Walt Pruitt gives up his microphone and confesses`,
     b: [`"For two years I've been lying to you for money." With those words Walt Pruitt opened his program last night and handed the microphone to {first} {last}, a reporter for this newspaper.`, `In the next half hour the country learned about eleven empty ships, about the Daybreak Fund, and about the tally clerk Thomas Reese, who had written to this paper and whose letter had been hidden.`, `By midnight the station's switchboard had overheated. There is still a line at the door of people with letters.`],

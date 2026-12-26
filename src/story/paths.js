@@ -13,7 +13,7 @@ const CHAPTERS = {
 const TRADE = { pi: 'rep', rep: 'pi' }
 /** A choice that belongs to the other trade only. */
 const foreign = (c, trade) => c.if?.split(/\W/)[0] === TRADE[trade]
-const next = (id, trade) => scenes[id].choices.filter((c) => !foreign(c, trade)).flatMap((c) => (c.route ? c.route.map((r) => r[1]) : [c.to, c.ok, c.fail])).filter((t) => t && t !== 'hub')
+const next = (id, trade) => scenes[id].choices.filter((c) => !foreign(c, trade)).flatMap((c) => (c.route ? c.route.map((r) => r[1]) : [typeof c.to === 'object' ? c.to[trade] : c.to, c.ok, c.fail])).filter((t) => t && t !== 'hub')
 const REPORTER_ONLY = ['end_air']
 
 function tree (root, stops, trade) {

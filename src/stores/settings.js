@@ -12,13 +12,15 @@ export const useSettingsStore = defineStore('settings', {
     sound: false,
     music: false,
     volume: 60,
-    voice: false // read every new scene aloud
+    voice: false, // read every new scene aloud
+    tips: [] // first-time hints already read
   }),
   actions: {
     async changeLocale (locale) {
       await setLocale(locale)
       this.locale = locale
     },
+    tipSeen (id) { if (!this.tips.includes(id)) this.tips.push(id) },
     setDark (dark) {
       this.dark = dark
       this.applyTheme()

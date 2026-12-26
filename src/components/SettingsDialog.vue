@@ -18,6 +18,12 @@
       <h3>{{ t('settings.text') }}</h3>
       <div class="pick"><button v-for="(s, i) in tm('settings.textSizes')" :key="i" type="button" :aria-pressed="settings.textSize === i" @click="settings.textSize = i">{{ s }}</button></div>
 
+      <template v-if="game.active">
+        <h3>{{ t('level.title') }}</h3>
+        <div class="pick"><button v-for="l in Object.keys(LEVELS)" :key="l" type="button" :aria-pressed="game.s.level === l" @click="game.s.level = l">{{ t(`level.${l}`) }}</button></div>
+        <p class="muted small">{{ t(`level.${game.s.level}Text`) }}</p>
+      </template>
+
       <label class="switch"><span><strong>{{ t('settings.atmosphere') }}</strong><small class="muted">{{ t('settings.atmosphereText') }}</small></span><q-toggle v-model="settings.atmosphere" color="primary" keep-color :aria-label="t('settings.atmosphere')" /></label>
       <label class="switch"><span><strong>{{ t('settings.sound') }}</strong><small class="muted">{{ t('settings.soundText') }}</small></span><q-toggle v-model="settings.sound" color="primary" keep-color :aria-label="t('settings.sound')" /></label>
 
@@ -41,6 +47,7 @@
         </li>
       </ul>
 
+      <q-btn v-if="settings.tips.length" flat no-caps class="quiet-btn quit" :label="t('tips.again')" @click="again" />
       <q-btn v-if="route.name !== 'title'" v-close-popup flat no-caps class="quiet-btn quit" :label="t('settings.quit')" to="/" />
     </div>
   </q-dialog>
@@ -56,6 +63,7 @@ import { useVoice } from '@/composables/useVoice'
 import { useSettingsStore } from '@/stores/settings'
 import { useLibraryStore } from '@/stores/library'
 import { useGameStore } from '@/stores/game'
+import { LEVELS } from '@/story/data'
 import { useFormat } from '@/composables/useFormat'
 import { useHeroName } from '@/composables/useStory'
 
@@ -73,6 +81,10 @@ const nameOf = useHeroName()
 const { clock } = useFormat()
 
 const describe = (slot) => (slot ? `${nameOf(slot.game.s).last}. ${clock(slot.game.s.time)}. ${t(`place.${slot.game.s.loc}`)}` : t('settings.emptySlot'))
+function again () {
+  settings.tips = []
+  $q.notify({ message: t('tips.shown'), color: 'secondary', timeout: 1400 })
+}
 function save (i) {
   library.write(i, { s: game.s, checkpoint: game.checkpoint })
   $q.notify({ message: t('settings.saved'), color: 'secondary', timeout: 1400 })
@@ -99,6 +111,7 @@ li { display: flex; gap: 8px; align-items: center; padding: 12px 0; border-top: 
 ul { margin-top: 12px; }
 ul { margin-bottom: 8px; }
 .volume { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-top: 10px; }
+.small { margin-top: 8px; line-height: 1.35; }
 .wide { width: 100%; margin-top: 12px; }
 .quit { width: 100%; margin-top: 20px; }
 </style>

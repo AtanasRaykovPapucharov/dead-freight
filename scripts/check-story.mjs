@@ -13,7 +13,7 @@ const probe = newState()
 probe.hub = { id: 'hub1', done: [] }
 
 for (const [id, scene] of Object.entries(scenes)) {
-  const targets = scene.choices.flatMap((c) => c.route ? c.route.map((r) => r[1]) : [c.to, c.ok, c.fail]).filter(Boolean)
+  const targets = scene.choices.flatMap((c) => c.route ? c.route.map((r) => r[1]) : [c.to, c.ok, c.fail].flatMap((t) => (t && typeof t === 'object' ? Object.values(t) : t))).filter(Boolean)
   if (scene.hub) targets.push(...(typeof scene.hub.next === 'object' ? Object.values(scene.hub.next) : [scene.hub.next]))
   for (const t of targets) { if (t !== 'hub' && !scenes[t]) errors.push(`${id}: unknown target ${t}`); reach.add(t) }
   if (!scene.ending && !scene.choices.length) errors.push(`${id}: dead end`)
@@ -69,6 +69,12 @@ for (const a of ARTICLES) {
   for (const [, id] of (a.if || '').matchAll(/s\.(\w+)/g)) if (!scenes[id]) errors.push(`article ${a.id}: no scene ${id}`)
 }
 for (const l of ['bg', 'en']) for (const id of Object.keys(press[l])) if (!ARTICLES.some((a) => a.id === id)) errors.push(`${l}: orphan article ${id}`)
+// ---- the notebook's hints
+const { ADVICE } = await import('../src/story/advice.js')
+for (const [id, , cond] of ADVICE) {
+  if (!ui.bg.advice[id] || !ui.en.advice[id]) errors.push(`advice ${id}: missing text`)
+  try { test(probe, cond) } catch (e) { errors.push(`advice ${id}: ${e.message}`) }
+}
 const printed = new Set()
 function readPaper (s) {
   const list = published(s)
@@ -113,7 +119,7 @@ function note (key, s, n) {
 }
 for (let g = 0; g < GAMES; g++) {
   const trade = g % 2 ? 'pi' : 'rep'
-  const s = newState({ trade, first: 'A', last: 'B', keepsake: keep[Math.floor(g / 2) % 4] })
+  const s = newState({ trade, first: 'A', last: 'B', keepsake: keep[Math.floor(g / 2) % 4], level: ['normal', 'normal', 'story', 'hard'][Math.floor(g / 8) % 4] })
   for (const k of ['nose', 'nerve', 'street']) s.skills[k]++
   note(`case 1, ${trade}`, s, play(s))
   if (!OPENS_CASE_2.includes(s.ended)) continue

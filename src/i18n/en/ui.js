@@ -106,16 +106,37 @@ export default {
     turns: 'Your turnings', turnsText: 'The places where it could have gone another way.', chose: 'You chose', other: 'The rest', untried: 'never tried', tried: 'tried before', hidden: 'One more choice was hidden from you. | {n} more choices were hidden from you.',
     unknown: `You haven't gotten here yet`, chapterOf: '{act}'
   },
+  level: {
+    title: 'How hard should it be', story: 'Story', normal: 'Standard', hard: 'Hard case',
+    storyText: 'Every check is 2 easier. For people who are here for the tale.', normalText: 'The way it was meant to be.', hardText: 'Every check is 1 harder. The city does not forgive.',
+    change: 'You can change it any time in the settings.'
+  },
+  tips: {
+    ok: 'Got it', again: 'Show the first tips again', shown: 'The tips will show up again.',
+    dice: 'The two dice plus your skill have to reach the difficulty. Two sixes always work, two ones never do. If it fails, luck buys another roll.',
+    hub: 'You only have time for a few places, and the rest goes cold. The percentage on the right is your chance. You can choose from the map too.',
+    partner: 'Your partner can take one lead while you are on another. He rolls for himself, with his own skills, and reports to you at the end.',
+    links: 'Two of your clues have something in common. Connect them in the notebook: it strengthens the case and earns experience.', linksGo: 'Open the notebook'
+  },
+  advice: {
+    title: 'What is still missing',
+    key: 'A key, number 317. Penn Station is not far.', ruby: 'Tommy must have left something with his sister. Harlem.', gus: 'Gus knows what happened on Saturday. The summer winters at Coney Island.',
+    hattie: 'Nobody is holding a front page for me yet.', ally: 'Brannigan knows more than he would like to. He has not picked a side.', voice: 'Somebody at the UN translates what the consul says. I have not heard that voice.',
+    walt: 'Walt has air time on Thursday, and a bad conscience.', fund: 'The money from Washington goes somewhere. I still do not know where.', secret: '{pfirst} is keeping something quiet. Ask him when we sit down on Wednesday.',
+    quarrel: '{pfirst} and I are not speaking. Eighth Avenue is just around the corner.', pair: '{pfirst} is ready to talk under oath. Night court never closes.', thin: 'The folder is still thin. Whatever I pick tonight has to bring in some proof too.', ready: 'The folder will stand up. All it needs is a place to be opened.',
+    real: 'I need real letters of Tommy\'s to compare.', tool: 'What was the letter written with? And what did Tommy write with?', who: 'I still do not know who the craftsman is. The studio on Canal Street probably does.', island: 'The man who writes is on the island. The boat leaves from the Battery.',
+    deal: 'Fein confessed to me. He has not promised to say it to a judge.', escort: 'If Thorne brings somebody to a meeting, I will need a man of my own behind a newspaper. Centre Street.'
+  },
   endings: {
-    title: 'Endings', intro: 'Ten ways for one week in December to end.', case1: 'Dead Freight', case2: `Another Man's Hand`, onlyRep: 'For the reporter only', hidden: `You haven't gotten here yet`,
-    edition: 'First edition', assembly: 'Sixty languages', witness: 'The witness', harbor: 'A clean harbor', small: 'Small fry',
+    title: 'Endings', intro: 'Eleven ways for one week in December to end.', case1: 'Dead Freight', case2: `Another Man's Hand`, onlyRep: 'For the reporter only', hidden: `You haven't gotten here yet`,
+    edition: 'First edition', assembly: 'Sixty languages', pair: 'Two witnesses', onlyPair: 'Only if your partner trusts you all the way', witness: 'The witness', harbor: 'A clean harbor', small: 'Small fry',
     lisbon: 'The Lisbon flight', florida: 'The man in Florida', war: `Somebody else's war`, river: `The river doesn't ask`, air: 'Live',
     hand: 'His own hand', price: 'The price of a signature', silence: 'Of my own free will', forgery: `Another man's hand`
   },
   endingHint: {
     air: 'The red light is on and nobody dares come in.', hand: 'A man signs his name for the first time in thirty years.', price: 'The truth wins and sends the bill.',
     silence: 'You sign with your right hand.', forgery: 'It all comes out to the penny.',
-    edition: 'The truth runs seven columns wide.', assembly: 'One voice from the booth reaches the whole world.', witness: 'The woman who counts decides to dictate.',
+    edition: 'The truth runs seven columns wide.', assembly: 'One voice from the booth reaches the whole world.', pair: 'Two men say out loud what one of them kept quiet.', witness: 'The woman who counts decides to dictate.',
     harbor: `One ship doesn't sail.`, small: 'Half the truth, on page five.', lisbon: 'Two tickets and a suitcase.', florida: `You sign with another man's pen.`,
     war: 'Number twelve gets there on time.', river: 'Fitz reads the tag twice.'
   },
@@ -152,6 +173,7 @@ export default {
   },
   borough: { manhattan: 'Manhattan', brooklyn: 'Brooklyn', queens: 'Queens', bronx: 'The Bronx', staten: 'Staten Island', jersey: 'New Jersey', hudson: 'Hudson River', east: 'East River', bay: 'Upper Bay' },
   clue: {
+    oath: ['Two under oath', 'You and your partner said all of it out loud and signed. Including the part he had kept quiet.'],
     story: [`Vivian's story`, 'She says Tommy Reese was her brother. She wants the killer and the notebook. Mostly the notebook.'],
     band: ['The bank band', `Her cash is wrapped in a Continental Maritime Trust band. Those don't walk out of the vault by themselves.`],
     lungs: ['Dry lungs', 'Tommy "drowned" with no water in his lungs. He was killed somewhere else and put in the harbor.'],

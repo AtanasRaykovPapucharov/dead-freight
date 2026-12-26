@@ -3,6 +3,7 @@ import { OPENS_CASE_2, scenes } from '@/story/scenes'
 import * as engine from '@/story/engine'
 import { DEDUCTIONS, PARTNERS, PEOPLE, deductionsFor, partnerTrade } from '@/story/data'
 import { published } from '@/story/paper'
+import { adviceFor } from '@/story/advice'
 import { useLibraryStore } from './library'
 
 const clone = (o) => JSON.parse(JSON.stringify(o))
@@ -30,6 +31,8 @@ export const useGameStore = defineStore('game', {
     allLinks: (st) => deductionsFor(st.s).every((id) => st.s.deductions.includes(id)),
     /** The other hero, once the two have shaken hands. */
     partner: (st) => (st.s?.flags.includes('partner') ? { trade: partnerTrade(st.s), skills: PARTNERS[partnerTrade(st.s)] } : null),
+    /** What the hero would jot down as still missing. */
+    advice: (st) => (st.s && !st.s.ended ? adviceFor(st.s) : []),
     people: (st) => PEOPLE.filter((id) => st.s?.met.includes(id))
   },
 

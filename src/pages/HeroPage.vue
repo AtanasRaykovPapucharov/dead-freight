@@ -28,6 +28,11 @@
         </div>
 
         <div>
+          <h2>{{ t('level.title') }}</h2>
+          <div class="things" role="radiogroup" :aria-label="t('level.title')">
+            <button v-for="l in Object.keys(LEVELS)" :key="l" type="button" role="radio" :aria-checked="level === l" @click="level = l"><strong>{{ t(`level.${l}`) }}</strong>{{ t(`level.${l}Text`) }}</button>
+          </div>
+          <p class="muted later">{{ t('level.change') }}</p>
           <h2>{{ t('hero.skills') }}</h2>
           <p class="points" role="status">{{ left ? t('hero.points', left) : t('hero.pointsDone') }}</p>
           <ul>
@@ -57,7 +62,7 @@ import { symOutlinedAdd, symOutlinedArrowBack, symOutlinedRemove } from '@quasar
 import PortraitBust from '@/components/PortraitBust.vue'
 import { useHeroName } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
-import { FREE_POINTS, KEEPSAKES, SKILLS, TRADES } from '@/story/data'
+import { FREE_POINTS, KEEPSAKES, LEVELS, SKILLS, TRADES } from '@/story/data'
 
 const { t, tm, locale } = useI18n()
 const router = useRouter()
@@ -65,6 +70,7 @@ const game = useGameStore()
 
 const trade = ref('pi')
 const keepsake = ref('revolver')
+const level = ref('normal')
 const extra = reactive({ fists: 0, nose: 0, charm: 0, street: 0, nerve: 0 })
 const base = computed(() => TRADES[trade.value])
 const left = computed(() => FREE_POINTS - Object.values(extra).reduce((a, b) => a + b, 0))
@@ -85,7 +91,7 @@ const mate = computed(() => heroName({ trade: trade.value, named: true, first: f
 const blocker = computed(() => (!last.value ? t('hero.needName') : left.value ? t('hero.needPoints', left.value) : ''))
 function begin () {
   const skills = Object.fromEntries(SKILLS.map((k) => [k, base.value[k] + extra[k]]))
-  game.start({ trade: trade.value, first: first.value, last: last.value, named: named.value, skills, keepsake: keepsake.value })
+  game.start({ trade: trade.value, first: first.value, last: last.value, named: named.value, skills, keepsake: keepsake.value, level: level.value })
   router.push('/play')
 }
 </script>
@@ -108,6 +114,7 @@ strong { display: block; font-size: 1.1875rem; line-height: 1.2; }
 .things button { display: block; width: 100%; text-align: left; padding: 12px 16px; background: none; border: 0; border-top: 1px solid var(--line); color: var(--text); cursor: pointer; font: 400 1.0625rem/1.35 var(--ui);
   &:hover { background: var(--surface); } &[aria-checked='true'] { background: var(--taxi); color: var(--taxi-ink); }
 }
+.later { margin-top: 10px; }
 .points { color: var(--mark); font-weight: 700; margin-bottom: 8px; }
 li { display: grid; grid-template-columns: 1fr 44px 1.6ch 44px; gap: 6px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); line-height: 1.3; b { font: 800 2.25rem/1 var(--display); text-align: center; } }
 .step { width: 44px; height: 44px; border: 1px solid var(--line); }

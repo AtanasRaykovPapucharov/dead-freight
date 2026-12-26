@@ -184,8 +184,9 @@ export default {
       `#f.ruby_saved# Thursdays I go to the Blue Canary. I order tea. Ruby sings and doesn't look at me, but the bartender's quit asking who the second cup is for.`,
       `#f.ruby_dead# Thursdays I go to the Blue Canary and order two teas. Nobody asks me who they're for.`,
       `#f.ruby_safe# Thursdays I go to the Blue Canary and order tea. Ruby's back from Baltimore, and she says I take it too strong.`,
-      `#f.partner & !f.sent_hub3# There was one more man in the corridor outside the studio that night. {pfirst} held the back door shut for half an hour with his shoulders. He claims there was just a draft.`,
+      `#f.partner & t.partner>=0 & !f.sent_hub3# There was one more man in the corridor outside the studio that night. {pfirst} held the back door shut for half an hour with his shoulders. He claims there was just a draft.`,
       `#f.sent_hub3# {pfirst} heard it in a cab. He made the driver pull over and the two of them sat at the curb with the meter running. Neither of them looked at it.`,
+      `#f.partner & t.partner<0# {pfirst} didn't call. I saw him once on Eighth Avenue, through the glass. There were two cups in front of him, and both of them were his.`,
       `I read my own mail now. Every morning, down to the last envelope. Mostly it's recipes for apple pie.`
     ], c: []
   }

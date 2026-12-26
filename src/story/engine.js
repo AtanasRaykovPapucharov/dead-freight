@@ -1,19 +1,19 @@
 /** Pure game rules: no Vue, no storage. The Pinia store and scripts/check-story.mjs share this file. */
 import { scenes, STARTS } from './scenes.js'
-import { CLUES, DEDUCTIONS, HP_MAX, PARTNERS, TRADES, XP_STEP, SKILL_MAX, partnerTrade } from './data.js'
+import { CLUES, DEDUCTIONS, HP_MAX, LEVELS, PARTNERS, TRADES, XP_STEP, SKILL_MAX, partnerTrade } from './data.js'
 
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n))
 const add = (list, id) => (list.includes(id) ? false : (list.push(id), true))
 
-export function newState ({ trade = 'pi', first = '', last = '', named = true, skills, keepsake = 'revolver', caseNo = 1, past = null } = {}) {
+export function newState ({ trade = 'pi', first = '', last = '', named = true, skills, keepsake = 'revolver', level = 'normal', caseNo = 1, past = null } = {}) {
   const state = {
     case: caseNo, past,
-    trade, first, last, named, keepsake,
+    trade, first, last, named, keepsake, level,
     skills: { ...(skills || TRADES[trade]) },
     hp: HP_MAX, luck: keepsake === 'dollar' ? 5 : 3, money: 40, heat: 0,
     xp: 0, points: 0, flask: keepsake === 'flask' ? 2 : 0,
     clues: [], items: [keepsake], flags: [], deductions: [], met: [],
-    trust: { partner: caseNo === 1 ? 0 : past?.flags.includes('pair') ? 2 : 1, vivian: 0, ruby: 0, brannigan: 0, lena: 0 },
+    trust: { partner: caseNo === 1 || past?.flags.includes('apart') ? 0 : past?.flags.includes('pair') ? 2 : 1, vivian: 0, ruby: 0, brannigan: 0, lena: 0 },
     assist: 0, away: null,
     scene: STARTS[caseNo], time: ['mon', '23:10'], loc: null, route: [], act: 1,
     hub: null, visits: {}, changes: [], echo: null, log: [], ended: null
@@ -28,6 +28,7 @@ export function upgrade (s) {
   s.trust.partner ??= 0
   s.assist ??= 0
   s.away ??= null
+  s.level ??= 'normal'
   if (s.hub) s.hub.sent ??= null
   return s
 }
@@ -39,10 +40,11 @@ export function carryOver (s) {
   if (been('u2_lena', 'u2_wary', 'f_un')) flags.push('met_lena')
   if (been('f_un_cut')) flags.push('lena_cut')
   if (been('m1_brannigan', 'b2_police', 'a3_cops', 'f_raid')) flags.push('met_brannigan')
-  if (['edition', 'assembly', 'witness', 'air'].includes(s.ended)) flags.push('fell')
+  if (['edition', 'assembly', 'witness', 'air', 'pair'].includes(s.ended)) flags.push('fell')
   if (s.trust.partner >= 3) flags.push('pair')
-  const { trade, first, last, named, keepsake, skills } = s
-  return { trade, first, last, named, keepsake, skills: { ...skills }, past: { ending: s.ended, flags } }
+  if (s.trust.partner < 0) flags.push('apart')
+  const { trade, first, last, named, keepsake, level, skills } = s
+  return { trade, first, last, named, keepsake, level, skills: { ...skills }, past: { ending: s.ended, flags } }
 }
 
 export const proof = (s) =>
@@ -102,6 +104,10 @@ function apply (s, fx) {
   num('luck', 0, 9)
   num('heat', 0, 10)
   if (fx.assist) s.assist = fx.assist
+  if (fx.mend && s.trust.partner < 1) { // a quarrel made up
+    s.changes.push({ type: 'trust', id: 'partner', n: 1 - s.trust.partner })
+    s.trust.partner = 1
+  }
   for (const id of fx.clue || []) if (add(s.clues, id)) s.changes.push({ type: 'clue', id })
   for (const id of fx.loseClue || []) {
     s.clues = s.clues.filter((c) => c !== id)
@@ -147,6 +153,7 @@ function enter (s, id) {
 }
 
 function resolveTarget (s, to) {
+  if (typeof to === 'object') return to[s.trade]
   if (to !== 'hub') return to
   const hub = scenes[s.hub.id].hub
   if (s.hub.done.length < hub.slots.length) return s.hub.id
@@ -173,7 +180,8 @@ export const canAssist = (s, choice) => s.assist > 0 && partnerSkill(s, choice.c
 
 /** The number to beat, after the hero's skill, gun and the heat on him. */
 export function odds (s, choice, assist = false) {
-  const { skill, dc } = choice.check
+  const { skill } = choice.check
+  const dc = choice.check.dc + LEVELS[s.level]
   const gun = choice.gun && s.items.includes('revolver') ? 2 : 0
   const heat = ['charm', 'street'].includes(skill) ? (s.heat >= 6 ? 2 : s.heat >= 3 ? 1 : 0) : 0
   const base = assist ? partnerSkill(s, skill) : s.skills[skill]

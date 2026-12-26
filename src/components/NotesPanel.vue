@@ -7,6 +7,11 @@
       </ol>
     </header>
 
+    <template v-if="game.advice.length">
+      <h3>{{ t('advice.title') }}</h3>
+      <ul class="todo"><li v-for="id in game.advice" :key="id">{{ t(`advice.${id}`, hero) }}</li></ul>
+    </template>
+
     <p v-if="!game.s.clues.length" class="muted">{{ t('notes.empty') }}</p>
     <template v-else>
       <h3>{{ t('notes.clues') }}</h3>
@@ -42,11 +47,13 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useStory } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 import { CLUES, DEDUCTIONS } from '@/story/data'
 
 const { t, tm } = useI18n()
 const game = useGameStore()
+const { hero } = useStory()
 const pair = ref([])
 const message = ref('')
 const clues = computed(() => [...game.s.clues].reverse())
@@ -73,6 +80,7 @@ h3 { margin: 32px 0 8px; }
   li { border-top: 8px solid var(--line); padding-top: 6px; color: var(--muted); line-height: 1.15; }
   .on { border-color: var(--trail); } .now { color: var(--text); font-weight: 700; }
 }
+.todo { font: italic 500 1.125rem/1.4 var(--prose); li { padding: 8px 0 8px 18px; position: relative; &::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 9px; height: 2px; background: var(--trail); } } }
 .links { color: var(--mark); font-weight: 600; margin: 6px 0 12px; &:empty { display: none; } }
 .clue { display: block; width: calc(100% + 24px); margin: 0 -12px; padding: 13px 12px; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); color: var(--text); cursor: pointer; font: 400 1.0625rem/1.4 var(--ui);
   strong { display: block; font-weight: 750; font-size: 1.1875rem; }

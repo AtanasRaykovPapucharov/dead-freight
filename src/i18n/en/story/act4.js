@@ -17,7 +17,8 @@ export default {
       `#f.lisbon# There was a ticket to Lisbon in my pocket. It was light as a feather. I felt for it every ten minutes.`,
       `A man can only be in one place. From here on, whatever I picked was going to be for good.`,
       `#f.partner & !f.sent_hub3# partner> Two men can be in two. I worked it out in my head.`,
-      `#f.sent_hub3# {pfirst} had already gone. His gloves were hanging on the back of the chair. He always forgets them when he's in a hurry.`
+      `#f.sent_hub3# {pfirst} had already gone. His gloves were hanging on the back of the chair. He always forgets them when he's in a hurry.`,
+      `#f.partner & t.partner<0# There was nothing from {pfirst}. I called twice. The second time somebody picked up, kept quiet, and hung up.`
     ],
     c: [
       `Red Hook. The twelfth ship must not sail.`,
@@ -25,7 +26,9 @@ export default {
       `The Courier. The truth has to get on paper before somebody buys it.`,
       `The United Nations. Lena's in the booth, and there are sixty delegations in the hall.`,
       `Studio Three, nine thirty. The whole country tunes in to Walt Pruitt.`,
-      `There are two of us. Spread the map out in front of {pfirst}.`
+      `There are two of us. Spread the map out in front of {pfirst}.`,
+      `Night court. {pfirst} and I, under oath, with everything he kept quiet about.`,
+      `Eighth Avenue first. {pfirst} isn't picking up, but Dot is.`
     ]
   },
 
@@ -273,6 +276,7 @@ export default {
       `Consul Sandor took the rostrum. His plane was at ten, his speech at nine. He was a man who liked to leave after the applause.`,
       `sandor> Ladies and gentlemen, the people of Litoria will never forget…`,
       `Behind the glass of the booth Lena Markova leaned toward the microphone. The silver pin was in her hair. She saw me at the back of the hall and opened her hand: give it to me.`,
+      `#!s.u2_lena & !s.u2_wary# I knew her by the silver pin. {pfirst} had forgotten to mention the eyes.`,
       `Two guards in gray-blue were already coming up the aisle.`
     ],
     c: [
@@ -334,7 +338,8 @@ export default {
       `#f.no_hub3_idlewild# partner> The plane took off. The consul waved to me from the window. With that hand, the one with the suitcase.`,
       `#f.ok_hub3_courier# partner> I stood next to Hattie Sloane until the presses rolled. Thorne came with an injunction and two friends. One of them is still reading the front page, close up.`,
       `#f.no_hub3_courier# partner> Thorne brought an injunction. Hattie Sloane read it twice and sat down. The front page is a flood in Queens.`,
-      `#f.partner & !f.sent_hub3# {pfirst} came with two coffees and sat down on my other side without asking. That's an answer too.`,
+      `#f.partner & t.partner>=0 & !f.sent_hub3# {pfirst} came with two coffees and sat down on my other side without asking. That's an answer too.`,
+      `#f.partner & t.partner<0# I bought the second coffee out of habit. I left it on the step with the snow.`,
       `On the corner the newsboy untied his bundle. He read the headline. Then he read it again.`
     ],
     c: [`Flip him a coin and open the paper.`]
@@ -344,6 +349,7 @@ export default {
     t: `First edition`,
     b: [
       `"THE SENATOR'S EMPTY SHIPS." By noon there wasn't a Courier left on any stand in town. By evening Warren Haldane wasn't a senator.`,
+      `#s.a4_last# The extra came out at nine. The newsboy who'd sold me the flood that morning sold me this one too. He charged me double.`,
       `They arrested Thorne while he was buying a ticket. It was snowing, and he was holding the umbrella closed, like an exhibit. The banker Julian Crane turned himself in and asked for tea. Dutch Kessler asked for a lawyer, but the only one he knew was in the next cell.`,
       `In January a ship came into Porto Sale. She was riding low. The doctor at the hospital, a man named Orelli, sent a telegram: "They have arrived. We counted them."`,
       `#f.ruby_saved# Every Thursday at the Blue Canary there's a cup of tea on table three that nobody drinks. Ruby sings about the man who was going to come back. Sometimes, on the last verse, she looks over at me.`,
@@ -354,22 +360,25 @@ export default {
       `#f.walt_broke# Walt Pruitt resigned the same morning. He left a cigar and a pen on my desk. I gave the cigar to Ozzie.`,
       `#f.thorne_broke# Thorne's umbrella is in the evidence locker. Exhibit one.`,
       `#f.gus_safe# Gus sent me a postcard from Boston with a horse drawn on it. On the back it said: "Sugar's been asking for you."`,
-      `#pi & f.partner# Under the headline was the name of {pfirst} {plast}. He wanted it to be two names. I told him that in my line of work a name on the front page counts as a wound.`,
-      `#rep & f.partner# {pfirst} {plast} got his police badge back, with a letter from the new commissioner. He returned the badge. He kept the letter, to have something to laugh at.`,
+      `#pi & f.partner & t.partner>=0# Under the headline was the name of {pfirst} {plast}. He wanted it to be two names. I told him that in my line of work a name on the front page counts as a wound.`,
+      `#rep & f.partner & t.partner>=0# {pfirst} {plast} got his police badge back, with a letter from the new commissioner. He returned the badge. He kept the letter, to have something to laugh at.`,
       `I'm no hero. I just counted to twelve one time and didn't stop at eleven.`,
+      `#f.partner & t.partner<0# {pfirst} didn't call. I saw him once on Eighth Avenue, through the glass. There were two cups in front of him, and both of them were his.`,
       `The telephone's ringing. It's raining again. Somebody has lost something else that isn't there.`
     ], c: []
   },
   end_assembly: {
     t: `Sixty languages`,
     b: [
-      `By morning they knew it in London, Cairo and Buenos Aires. By noon there were three thousand people in front of the glass building, and every one of them was carrying an empty box.`,
+      `#!s.a4_voice# By morning they knew it in London, Cairo and Buenos Aires. By noon there were three thousand people in front of the glass building, and every one of them was carrying an empty box.`,
+      `#s.a4_voice# By noon they knew it in London and Cairo, by evening in Buenos Aires. Three thousand people gathered in front of the glass building, and every one of them was carrying an empty box.`,
       `The scandal had no borders, because the money hadn't had any either. One and a half governments fell. Haldane withdrew "for reasons of health," and then it turned out the reasons had account numbers. In Litoria a former schoolteacher went on being president, and the first thing he did was go to the typhus ward and not say anything there.`,
       `It wasn't all clean. When you shout the truth in sixty languages, in some of them it sounds like an excuse. There were speeches, notes, ships looking at each other through binoculars. For a few weeks the world walked on tiptoe.`,
       `They didn't send Lena back. They gave her asylum and a gloomy apartment with a view of bricks. She hung her hairpin on the wall, like a medal.`,
       `lena> Do you know how one says "dead freight" in my language, {last}? One doesn't. There is no such expression. Now I will have to invent it.`,
       `#f.ruby_dead# I told her about Ruby. She looked for a word for a long time, and in the end she didn't say anything. It was the most exact translation I ever heard.`,
-      `#f.partner & !f.sent_hub3# {pfirst} waited downstairs that night, by the coat check. He didn't hear a word of it, he said, but he saw the faces coming out. That was enough for him.`,
+      `#f.partner & t.partner>=0 & !f.sent_hub3# {pfirst} waited downstairs that night, by the coat check. He didn't hear a word of it, he said, but he saw the faces coming out. That was enough for him.`,
+      `#f.partner & t.partner<0# {pfirst} didn't call. I saw him once on Eighth Avenue, through the glass. There were two cups in front of him, and both of them were his.`,
       `We sit in the interpreters' cafeteria. Outside, sixty flags are fighting the wind. This morning I think they're winning.`
     ], c: []
   },
@@ -385,7 +394,8 @@ export default {
       `vivian> Not to marry a name.`,
       `#f.kissed# Then she put her palm to the glass. It was cold on my side. I put mine there too. No remainder, she'd say. I think there is one.`,
       `#!f.kissed# It's raining outside. She always asks if it's raining. I tell her the truth. It's gotten to be a habit with us.`,
-      `#f.partner# {pfirst} waits for me outside, in the car. He never comes in. He says some accounts are for two.`
+      `#f.partner & t.partner>=0# {pfirst} waits for me outside, in the car. He never comes in. He says some accounts are for two.`,
+      `#f.partner & t.partner<0# {pfirst} didn't call. I saw him once on Eighth Avenue, through the glass. There were two cups in front of him, and both of them were his.`
     ], c: []
   },
   end_harbor: {
@@ -401,7 +411,8 @@ export default {
       `#t.brannigan>=2# Brannigan sent me a drawing of Katie's. A policeman with a very big badge. Underneath it said: "Not all of them, but some."`,
       `#f.gus_safe# Gus sent me a postcard from Boston with a horse drawn on it. On the back it said: "Sugar's been asking for you."`,
       `#f.ok_hub3_pier# {pfirst} claims he knows nothing about any valves. His shoes are still drying on my radiator.`,
-      `#f.partner & !f.ok_hub3_pier# {pfirst} hung the photograph over his desk, upside down. That way, he says, the ship looks like she's floating.`,
+      `#f.partner & t.partner>=0 & !f.ok_hub3_pier# {pfirst} hung the photograph over his desk, upside down. That way, he says, the ship looks like she's floating.`,
+      `#f.partner & t.partner<0# {pfirst} didn't call. I saw him once on Eighth Avenue, through the glass. There were two cups in front of him, and both of them were his.`,
       `And somewhere in Washington a man still sleeps soundly. I'm patient. Tommy taught me that: if you keep counting, sooner or later you get to the name.`
     ], c: []
   },
@@ -417,9 +428,10 @@ export default {
       `#f.ruby_dead# The green scarf is still on the chair. I don't move it.`,
       `#f.ruby_safe# Ruby called from Baltimore. I read her the item. She was quiet, and then she asked if it was raining in New York.`,
       `#f.testifies# Vivian Crane dictated for four days. Then the transcript got lost somewhere on its way to the district attorney. They didn't lose her: five years, for false bookkeeping. Hers, the only true books in the whole business.`,
-      `#pi & f.partner# {pfirst} had written four pages. Eleven lines were left. He cut them out and carries them in his wallet, where other men keep their children.`,
-      `#rep & f.partner# {pfirst} read the item out loud in the diner. Dot asked if that was all of it. He left her a double tip and didn't answer.`,
+      `#pi & f.partner & t.partner>=0# {pfirst} had written four pages. Eleven lines were left. He cut them out and carries them in his wallet, where other men keep their children.`,
+      `#rep & f.partner & t.partner>=0# {pfirst} read the item out loud in the diner. Dot asked if that was all of it. He left her a double tip and didn't answer.`,
       `Part of the truth is like half a bridge. It's handsome, and you can stand on it. You just can't get across.`,
+      `#f.partner & t.partner<0# {pfirst} didn't call. I saw him once on Eighth Avenue, through the glass. There were two cups in front of him, and both of them were his.`,
       `The file's in the bottom drawer. I haven't locked it.`
     ], c: []
   },
@@ -433,8 +445,9 @@ export default {
       `#f.ruby_dead# Some nights I walk across the bridge. The cables still play. Nobody sings.`,
       `#f.ruby_saved# Ruby quit singing that song. She said she knows now that he's not coming back.`,
       `#f.ruby_safe# Ruby stayed in Baltimore. She sings in church, with her aunt. She writes that a choir drowns out thinking.`,
-      `#f.partner# {pfirst} comes by some evenings. Once he brought a map of Litoria. We looked at it until the coffee went cold, and neither of us pointed at the harbor.`,
+      `#f.partner & t.partner>=0# {pfirst} comes by some evenings. Once he brought a map of Litoria. We looked at it until the coffee went cold, and neither of us pointed at the harbor.`,
       `I've got a box. There's a photograph in it, a few sheets of paper, and a name. I tell myself that some day somebody will need them. The rain knocks on the glass and doesn't argue.`,
+      `#f.partner & t.partner<0# {pfirst} didn't call. I saw him once on Eighth Avenue, through the glass. There were two cups in front of him, and both of them were his.`,
       `But I remember one thing: it was twelve ships, not eleven. Somebody had to write it down. I wrote it down.`
     ], c: []
   },

@@ -82,13 +82,17 @@ export default {
       `#!f.sent_hub2# partner> Two days I've walked in your footsteps, {last}. Somebody else was walking in them too. He changed his hat but not his shoes.`,
       `#f.ok_hub2_wallst# partner> They asked me to wait at the bank and forgot me in a room with an open book. Eleven payments from Washington. Three and a half million each. I copied them on my cuff.`,
       `#f.no_hub2_wallst# partner> At the bank they asked if I had an account. I said I had several to settle. They didn't laugh.`,
-      `#f.ok_hub2_un# partner> The Litorian consul likes a toast. He raised one "to a loud spring" with a man who carried an umbrella indoors. An interpreter went white. I asked her what it meant. She said: a coup.`,
+      `#f.ok_hub2_un# partner> The Litorian consul likes a toast. He raised one "to a loud spring" with a man who carried an umbrella indoors. An interpreter went white. I asked her what it meant. She said: a coup. Then she told me her name, Lena Markova. Thursday night she's in the booth. Bring her proof and she'll read it to sixty delegations.`,
       `#f.no_hub2_un# partner> At the United Nations they threw me out in five languages. Two of them were courteous.`,
       `#pi & f.ok_hub2_police# partner> I sat in Brannigan's corridor for three hours and read the notice board. His secretary threw out a carbon. The Reese case is closed on an order from the commissioner's office. Copy to L. Thorne, attorney.`,
       `#rep & f.ok_hub2_police# partner> Brannigan didn't tell me a thing. He just went out to buy mints and left a sheet of paper on the desk. An order from the commissioner to close it. Copy to L. Thorne, attorney. Mike always did get absent-minded when his conscience hurt.`,
       `#f.no_hub2_police# partner> Brannigan looked at me as if I were a promise he'd forgotten. Then he saw me out.`,
       `#f.ok_hub2_courier# partner> Envelope "H" in our files. A garden party in June: Haldane, Crane, the consul, and one with an umbrella, in full sunshine too. Somebody wrote on the back "Do not publish." I know the handwriting. I wish I didn't.`,
       `#f.no_hub2_courier# partner> In our files Haldane's envelope is empty. Somebody got there before me with a clean cloth. One of ours.`,
+      `#f.gus_safe# partner> I hear you put the old man on the Boston bus. Twenty dollars. Smartest money anybody spent this week.`,
+      `#s.g2_witness & !f.gus_safe# partner> So Gus's signature is in your pocket, and Gus is back with the horses. Alone. Tell me you thought about that.`,
+      `#f.ruby_safe# partner> Ruby Lake's in Baltimore. Good. One less person to listen for at night.`,
+      `#f.kissed# partner> You smell of expensive perfume, {last}. She's married to the banker who pays. Make sure you know which side of the envelope you're on.`,
       `#pi# partner> There's something else. Tommy Reese wrote to me. Three weeks ago, personally. Somebody picked the letter up before it reached my desk. He signed for it: W. P. The man who taught me to ask who's paying.`,
       `#pi# He looked at his coffee as if that had been addressed to him too. I didn't say anything. There's only one right answer to a thing like that, and it's to pick up the check.`,
       `#rep & f.walt_broke# partner> I heard about Pruitt. Want me to have a talk with him?`,
@@ -98,7 +102,7 @@ export default {
       `me> I know.`,
       `partner> I just wanted somebody to have said it out loud.`
     ],
-    c: [`I pay for the coffee. Outside the rain is coming back.`, `I pay for the coffee. The paper has been calling for me. From the ninth floor.`]
+    c: [`I pay for the coffee. Outside the rain is coming back.`, `I pay for the coffee. The paper has been calling for me. From the ninth floor.`, `I don't get up. "What aren't you telling me, {pfirst}?"`]
   },
   d3_rescue: {
     t: 'I didn\'t order a fire',
@@ -219,5 +223,176 @@ export default {
       `His umbrella went away across the marble, tap, tap, tap, like a clock that knows it's running late.`
     ],
     c: [`Mina takes both of us by the hand. We walk slower that way, but nobody thinks of stopping us.`]
+  },
+
+  // ---- what he signed, the quarrel, and two men under oath
+  d2_ask: {
+    t: `What you're not saying`,
+    b: [
+      `His cup stopped halfway. I know men who lie with words. {pfirst} lied with his coffee: he was stirring it, and he takes it without sugar.`,
+      `partner> Nothing that would help the case.`,
+      `me> I didn't ask about the case.`,
+      `#pi & c.archive# I took out the picture from the garden party and turned it over. "Do not publish." Pencil, leaning left. Next to it I put the napkin where he'd written down the time to meet. Same pencil. Same lean.`,
+      `#rep & c.order# I told him what the order on Reese said. I got as far as "close," and he finished the sentence for me, word for word. He'd read another one like it.`,
+      `Dot stopped polishing the counter. Then she remembered she had something to do in back.`
+    ],
+    c: [[`#pi# "Is that your handwriting, {pfirst}?"`, `"When did you read the other one, {pfirst}?"`], `"Whatever it is, I'll be sitting at this table tomorrow too."`, `I say nothing and look at him until the coffee goes cold.`, `I get up. Everybody's entitled to one closed door.`]
+  },
+  d2_truth: {
+    t: `What he signed`,
+    b: [
+      `#pi# partner> June. The first ship. I was on the pier with a photographer, the band was playing. I saw the red line, {last}. All of it, out of the water. I asked Walt Pruitt what it meant and he said, "It means you're observant. How'd you like a desk by the window?"`,
+      `#pi# partner> Advertising asked for the picture not to run. I wrote it on the back. With my pencil.`,
+      `#pi# me> Tommy started counting in June.`,
+      `#pi# partner> If I'd run it, there'd have been nothing to count. I think about that every morning. By the window.`,
+      `#rep# partner> Forty-nine. Red Hook. A tally clerk, Pete Larkin. The doctor said "drowned," then he said "with dry lungs," then a man showed up with an umbrella and an envelope. I didn't take the envelope, {last}. But I signed the report. "Accidental." Mike drove. I wrote.`,
+      `#rep# partner> A month later I quit. Everybody figured it was pride. I let them figure.`,
+      `#rep# me> Tommy Reese stood on the same pier.`,
+      `#rep# partner> And somebody signed again. Only this time it wasn't me. It doesn't help as much as you'd think.`,
+      `An empty bus went by outside, lit up like an aquarium. {pfirst} was looking at me the way you look at a judge you voted for yourself.`
+    ],
+    c: [`"Then we've got two witnesses and not one. Will you say it out loud, under oath?"`, `"Go home, {pfirst}. Tomorrow I need you awake, not guilty."`, `"Tommy would be alive." I leave the money for the coffee and walk out.`]
+  },
+  d2_silent: {
+    t: `His back to the door`,
+    b: [
+      `partner> Leave it, {last}. It's not your story.`,
+      `me> Everything this week is my story.`,
+      `partner> That's just why.`,
+      `He put on his hat and straightened it in the dark window longer than he needed to. Some doors aren't held shut by a lock. They're held by a man standing with his back to them.`
+    ],
+    c: [`I pay for both of us. Tomorrow's Thursday, and I know there's something I don't know.`]
+  },
+  d3_quarrel: {
+    t: `Two cups, both of them his`,
+    b: [
+      `{pfirst} was sitting with his back to the door, which an old soldier never does unless he's stopped caring. Dot showed me the stool next to him with a look. Then with another look she warned me.`,
+      `#f.broken# partner> You had it right. Tommy would be alive. Just explain to me what a man does with a sentence like that after somebody's said it to him.`,
+      `#!f.broken & f.bought & !f.returned# partner> "A retainer from the client." Five thousand, in a bank band. All week I listen to people lie to me, {last}. I thought at this table, at least, I'd get a rest.`,
+      `#!f.broken & !f.bought | !f.broken & f.returned# partner> All week you decide things by yourself. Who to leave, who to pick up, who to believe. I'm the last to hear, and I hear it from the waitress.`,
+      `Outside the snow was coming straight down, in no hurry. The speech, the plane and the ship were a few hours off.`
+    ],
+    c: [`"I was wrong. I don't say it often, so listen closely."`, `I put Thorne's envelope down between the cups. "There's a hospital in Porto Sale. You send it, so I know it got there."`, `I let him be. Tonight's a one-man job anyway.`]
+  },
+  d3_mended: {
+    t: `Half a pie`,
+    b: [
+      `He didn't say anything for a long time. Then he picked up the knife and cut the pie in two. One half was plainly bigger. That's the one he pushed over to me.`,
+      `partner> I'm not over it, {last}. But there's work to do, and I can't keep quiet and work at the same time.`,
+      `#!s.d2_truth & pi# partner> And I owe you something. That "Do not publish" on the picture from June, I wrote it. For a desk by the window. If you need a second man under oath, you've got one.`,
+      `#!s.d2_truth & rep# partner> And I owe you something. In forty-nine I signed that a man with dry lungs had drowned. Red Hook. An umbrella. If you need a second man under oath, you've got one.`,
+      `#s.d2_truth# partner> What I told you Wednesday, I can say out loud. Under oath, if I have to. Don't ask me twice, it might wear off.`,
+      `Dot came by and put a third fork on the table without explaining who it was for.`
+    ],
+    c: [`We eat it standing up. Outside it's already getting dark.`]
+  },
+  d3_gone: {
+    t: `A stool still turning`,
+    b: [
+      `partner> I heard you. I really did. It's just not enough.`,
+      `He got up, left money for both of us and went out into the snow without his gloves. His stool turned a little longer and stopped facing me.`,
+      `Dot watched him through the glass until he was around the corner.`,
+      `voice> He'll be back. They always come back. The question is who I'll be saving the table for.`
+    ],
+    c: [`I take his gloves off the counter. Someday I'll give them to him.`]
+  },
+  f_pair: {
+    t: `Night court`,
+    b: [
+      `Night court ran for as long as the city sinned, which is to say it never closed. On the benches sat two pickpockets, a Santa Claus with a bloody nose, and a woman minding a parrot in a cage.`,
+      `The old magistrate didn't look up from his list. "Guilty? Three days. Next."`,
+      `{pfirst} took off his hat. I'd known him five years and I'd never seen him so bareheaded.`,
+      `voice> What's the charge?`,
+      `partner> There isn't one. I came to charge myself. Under oath, if you don't mind.`,
+      `A murmur went along the benches. Even the parrot shut up. The bailiff stopped chewing, and for the first time that night somebody looked up from the list.`
+    ],
+    c: [`I put the folder in front of the magistrate. "He'll tell you who kept quiet. This will tell you for how much."`, `I stand next to him. "I'm the second witness. We're both late, but we're here."`]
+  },
+  f_pair_ok: {
+    t: `Under oath`,
+    b: [
+      `#pi# partner> My name is {pfirst} {plast}. In June I saw a ship sail empty, and I wrote "Do not publish" on the picture. They paid me with a desk by the window. I'm saying so before I sit down at it one more time.`,
+      `#rep# partner> My name is {pfirst} {plast}. In forty-nine I signed that a man with dry lungs had drowned. They paid me with silence. I'm giving it back.`,
+      `Then I talked. Eleven ships, in order, and one that was heavy. The stenographer asked me twice to repeat the figure, and both times it was the same.`,
+      `The magistrate took off his glasses. For eighteen years he'd been sending people away for three days.`,
+      `voice> This isn't night work, gentlemen. The grand jury sits at nine. You two will stay here, where it's warm. If anybody comes looking for you, I've been blind from birth.`,
+      `They gave us one blanket and one coffee between us. Santa Claus wished us luck.`
+    ],
+    c: [`We split the coffee. Down the middle, as is proper.`]
+  },
+  f_pair_no: {
+    t: `Not on the list`,
+    b: [
+      `voice> We try drunks here, gentlemen. For conscience, come in the morning, second floor.`,
+      `The gavel came down. The next man was already getting up.`,
+      `{pfirst} said it anyway, in the corridor, to a stenographer who was asleep and to the woman with the parrot. From beginning to end, with the names. She listened very closely, and when he was done she handed him a handkerchief.`,
+      `partner> At least I said it, {last}. You know how long I've been practicing?`,
+      `The parrot repeated just one word. It was "Reese."`
+    ],
+    c: [`We go out into the snow. He's walking lighter than I am.`]
+  },
+  a4_oath: {
+    t: `The courthouse steps`,
+    b: [
+      `We waited on the steps until nine. The janitor shoveled the snow around us as if we were statues.`,
+      `A young man with a folder under his arm came up fast, saw us, passed us, and came back.`,
+      `voice> Gentlemen, the grand jury's inside. What is this about?`,
+      `#pi# partner> A picture that should have run in June.`,
+      `#rep# partner> A report I shouldn't have signed.`,
+      `me> And twelve ships. We brought both.`,
+      `He looked at my folder, then at our hands, blue with cold. He opened the door and held it.`
+    ],
+    c: [`We go in. {pfirst} first.`]
+  },
+  end_pair: {
+    t: `Two witnesses`,
+    b: [
+      `My testimony took thirty-one pages. His fit on one. Some sentences are short because a man has been carrying them a long time.`,
+      `By evening there were warrants with names I'd only seen on posters. Warren Haldane said he didn't know either of us. Then they read him the dates and he remembered the weather.`,
+      `Lucius Thorne came alone and asked to see the signatures. They showed him, two of them, one under the other. He looked for a long time, like a man trying to find where the price was written.`,
+      `Dutch Kessler asked for guarantees. The prosecutor wanted to know if he'd like them in writing.`,
+      `#pi# The Courier fired {pfirst} for hiding the picture, and a week later took him back to write about why he'd hidden it. At his own request the piece ran on page seventeen. Five lines. All New York read it.`,
+      `#rep# In Red Hook they opened an old card too. Pete Larkin, tally clerk, 1949. Now it says "homicide." {pfirst} took some violets out there, stood a while, and left with his back straight. I'd never seen him like that.`,
+      `#f.ruby_saved# Ruby keeps a table for us at the Blue Canary, with three chairs. She says the third is for the tea.`,
+      `#f.ruby_dead# We don't go to the Blue Canary. Once a week we walk across the bridge, keep quiet, and count the cables.`,
+      `#f.ruby_safe# From Baltimore Ruby sent a drawing of two ships, one of them smiling. The other one, she writes, hasn't made up its mind.`,
+      `Dot saves us the table by the window. We order two coffees and one slice of pie and cut it by eye. Nobody checks the halves anymore.`
+    ],
+    c: []
+  },
+  a4_last: {
+    t: `The last door`,
+    b: [
+      `The newsboy handed me a copy. A flood in Queens, a tree, a smiling senator. I had everything except a place to say it.`,
+      `The folder was lying on the step beside me. I'd been filling it for three days: figures, names, pictures of nothing. Snow kept falling on it and I kept wiping it off with my sleeve, as if somebody were asleep in there.`,
+      `Nobody wins a case sitting on a stoop. But at twenty-five past six in the morning in New York, somebody somewhere is already making coffee and doesn't know yet that he'll have to decide something today.`,
+      `One door. I didn't have the strength for more.`
+    ],
+    c: [`Hattie never sleeps after an edition. "Get out an extra. I've got all of it, to the last line."`, `I go up to the Courier, sit down on the city editor's desk, and don't get up until she's read to the end.`, `{pfirst} already has his hat on. "Court opens at nine. We'll wait for them on the steps."`, `The District Attorney's on Centre Street. There's a clerk there who comes in first and goes home last. That's the kind you talk to.`, `I put the folder away in the bottom drawer.`, `Lena. The hall sits on Friday mornings too, and it's the same microphone.`]
+  },
+  a4_clerk: {
+    t: `The man who comes in first`,
+    b: [
+      `The clerk's name was Hubert, and he was warming his hands on a cup of tea. The office was still dark. Only his desk was lit, like the one window on a whole street.`,
+      `voice> We open at nine. And only with a form.`,
+      `me> How many folders like this have you filed, Hubert?`,
+      `voice> Sixty-three thousand.`,
+      `me> And how many did you read?`,
+      `He looked at me, then at the folder. He took off his scarf. By twenty to nine he was at the eleventh ship, and his tea had gone cold without his touching it.`,
+      `voice> I only file, mister. But sometimes I telephone the right person. And I have a cousin at the Courier, on the switchboard.`
+    ],
+    c: [`He dials. Three phones are already ringing at once.`]
+  },
+  a4_voice: {
+    t: `Morning session`,
+    b: [
+      `On Friday mornings the hall argued about herring in the North Sea. Forty delegations had come, and half of them were reading newspapers.`,
+      `Lena Markova was waiting outside the booth with a coat over her shoulders. I think she'd been standing there since last night.`,
+      `lena> I was expecting you, Mr. {last}. I translated his speech word for word. It was the most accurate lie of my life.`,
+      `I handed her the folder. She read the first page, then the last, then took off her coat.`,
+      `lena> The herring can wait.`,
+      `She sat down and switched on the microphone. One by one the delegations folded their newspapers.`
+    ],
+    c: [`I stand behind the glass and watch a whole hall stop breathing.`]
   }
 }

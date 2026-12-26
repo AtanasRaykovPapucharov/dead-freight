@@ -6,7 +6,9 @@
 const go = (to, extra = {}) => ({ to, ...extra })
 const send = (lead, skill, dc, cond, ease) => ({ to: 'hub', send: { lead, skill, dc, ease }, if: [`!h.${lead}`, cond].filter(Boolean).join(' & ') })
 const home = { pi: 'office', rep: 'courier' }
+const roll = (skill, dc, ok, fail, extra = {}) => ({ check: { skill, dc }, ok, fail, ...extra })
 const back = go('hub')
+const onward = { pi: 'a3_car', rep: 'j_publisher' }
 
 /** Effects of what the partner found, applied when he reports. */
 const found = (hub, lead, fx) => [`f.ok_${hub}_${lead}`, { trust: { partner: 1 }, ...fx }]
@@ -34,10 +36,45 @@ export default {
   ] },
   d2_report: { loc: 'diner', mood: 'rain', solo: { pi: 'a3_car', rep: 'j_publisher' }, at: ['wed', '20:00'], grants: [
     found('hub2', 'wallst', { clue: ['payments'] }),
-    found('hub2', 'un', { clue: ['toast'] }),
+    found('hub2', 'un', { clue: ['toast'], flag: ['lena_ready'] }),
     found('hub2', 'police', { clue: ['order'] }),
-    found('hub2', 'courier', { clue: ['archive'] })
-  ], choices: [go('a3_car', { if: 'pi' }), go('j_publisher', { if: 'rep' })] },
+    found('hub2', 'courier', { clue: ['archive'] }),
+    // he has heard what you did, and he has an opinion
+    ['f.gus_safe', { trust: { partner: 1 } }],
+    ['s.g2_witness & !f.gus_safe', { trust: { partner: -1 } }],
+    ['f.ruby_safe', { trust: { partner: 1 } }],
+    ['f.kissed', { trust: { partner: -1 } }]
+  ], choices: [go('a3_car', { if: 'pi' }), go('j_publisher', { if: 'rep' }), go('d2_ask')] },
+
+  // ---- what he signed, long before you
+  d2_ask: { loc: 'diner', mood: 'rain', at: ['wed', '20:40'], choices: [
+    go('d2_truth', { if: 'pi & c.archive | rep & c.order' }),
+    go('d2_truth', { if: 't.partner>=4' }),
+    roll('nerve', 8, 'd2_truth', 'd2_silent'),
+    go(onward)
+  ] },
+  d2_truth: { loc: 'diner', mood: 'rain', choices: [
+    go(onward, { fx: { flag: ['forgiven'], trust: { partner: 2 } } }),
+    go(onward, { fx: { trust: { partner: 1 } } }),
+    go(onward, { fx: { flag: ['broken'], trust: { partner: -5 } } })
+  ] },
+  d2_silent: { loc: 'diner', mood: 'rain', choices: [go(onward)] },
+  d3_quarrel: { loc: 'diner', mood: 'snow', choices: [
+    roll('charm', 8, 'd3_mended', 'd3_gone'),
+    go('d3_mended', { if: 'f.bought & !f.returned & money>=5000', fx: { money: -5000, flag: ['returned'] } }),
+    back
+  ] },
+  d3_mended: { loc: 'diner', mood: 'snow', fx: { mend: true, flag: ['forgiven'] }, choices: [back] },
+  d3_gone: { loc: 'diner', mood: 'snow', choices: [back] },
+  f_pair: { loc: 'court', mood: 'smoke', at: ['thu', '21:40'], choices: [
+    go('f_pair_ok', { if: 'c.ledger | c.books | c.payments' }),
+    roll('nerve', 8, 'f_pair_ok', 'f_pair_no')
+  ] },
+  f_pair_ok: { loc: 'court', mood: 'smoke', fx: { clue: ['oath'], trust: { partner: 1 } }, choices: [{ route: [['proof>=6', 'end_pair'], ['', 'end_small']] }] },
+  f_pair_no: { loc: 'court', mood: 'smoke', fx: { trust: { partner: 1 } }, choices: [go('a4_dawn')] },
+  a4_oath: { loc: 'court', mood: 'snow', at: ['fri', '09:00'], fx: { clue: ['oath'] }, choices: [go('end_pair')] },
+  end_pair: { loc: 'diner', mood: 'snow', at: ['fri', '19:00'], ending: 'pair', choices: [] },
+
   d3_rescue: { loc: 'warehouse', mood: 'smoke', fx: { flag: ['rescued'], trust: { partner: 1 } }, choices: [go('a3_senator')] },
   d3_bridge: { loc: 'bridge', mood: 'fog', fx: { flag: ['ruby_saved', 'pair_bridge'], trust: { ruby: 1, partner: 1 } }, choices: [go('hub3')] },
   d3_plan: { loc: home, mood: 'snow', choices: [

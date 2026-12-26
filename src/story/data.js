@@ -14,6 +14,9 @@ export const PARTNERS = {
 }
 export const partnerTrade = (s) => (s.trade === 'pi' ? 'rep' : 'pi')
 
+/** How hard the dice are: added to every difficulty. */
+export const LEVELS = { story: -2, normal: 0, hard: 1 }
+
 /** What the hero carries. Exactly one is chosen at the start. */
 export const KEEPSAKES = ['revolver', 'camera', 'flask', 'dollar']
 
@@ -22,6 +25,7 @@ export const CLUES = {
   story: 0, band: 0, lungs: 1, waterline: 0, empty_hold: 1, photos: 2, twelve: 0, sister: 0,
   card: 0, payments: 2, fund: 2, telegram: 1, toast: 0, books: 2, ledger: 3, page: 1,
   order: 1, archive: 1, witness: 2, letter: 2, confession: 2, rifles: 2, suitcase: 2,
+  oath: 3,
   // the reporter's own
   maillog: 1, tommy_letter: 2, mortgage: 1,
   // the second case

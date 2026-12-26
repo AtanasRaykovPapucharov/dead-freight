@@ -52,7 +52,8 @@ export default {
     b: [
       `#v.0# A forger is like any other craftsman. He's got materials, he's got habits, he's got somebody waiting for him at home. All I had to do was find one of the three.`,
       `#v.0# I had this evening and tomorrow morning. Two doors before the trail dried.`,
-      `#v.0 & f.partner & !f.sent_khub1# {pfirst} {plast} showed up without being asked, with a wet hat and two coffees. Miss Abel had called him first. "Down the middle," he said. "Same as December."`,
+      `#v.0 & f.partner & !w.apart & !f.sent_khub1# {pfirst} {plast} showed up without being asked, with a wet hat and two coffees. Miss Abel had called him first. "Down the middle," he said. "Same as December."`,
+      `#v.0 & f.partner & w.apart & !f.sent_khub1# {pfirst} {plast} showed up without being asked. We hadn't talked since December. "It's for Tommy," he said. "Not for you." Then he put down two coffees and not one.`,
       `#v.1# Saturday morning. The rain had thinned out to that fine drizzle that doesn't wet you, it persuades you. I had time for one more stop.`
     ],
     c: [
@@ -617,6 +618,18 @@ export default {
       `judge> The letters are not admitted. And I'll ask you not to leave the room, Mr. Thorne. I'd like to hear more about gardening.`
     ],
     c: [`Miss Abel opens her handbag. There are violets in it. She gives one to the judge.`]
+  },
+
+  k_c3: {
+    t: `One hour`,
+    b: [
+      `judge> If there is a man somewhere who wrote them, this court would like to hear from him too. You have one hour. Not an hour and five minutes.`,
+      `The boat from the Battery leaves on the hour. The island is a mile out, but for the people looking at it from inside it's a thirty-year trip.`,
+      `Mina put up her hand, the way you do in class.`,
+      `mina> Daddy's on the third bench from the left. I know how to get in. The sparrows showed me.`,
+      `#f.partner & t.partner>=3# {pfirst} was already at the door with his hat on the back of his head.`
+    ],
+    c: [`"Take Mina and run." {pfirst} knows where. I'll talk until they get back.`, `I run for the Battery. Mina counts the blocks out loud.`, `That's enough. Tommy's an honest man again. Let's not get greedy.`]
   },
 
   kend_hand: {

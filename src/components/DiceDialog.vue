@@ -5,6 +5,7 @@
   >
     <div v-if="choice" class="sheet dice">
       <p class="deed">{{ text }}</p>
+      <TipCard id="dice" />
 
       <div class="table" aria-hidden="true">
         <div v-for="i in 2" :key="i" class="cube" :class="{ rolling }" :style="{ transform: pose(i - 1) }">
@@ -58,6 +59,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useGameStore } from '@/stores/game'
 import PortraitBust from './PortraitBust.vue'
+import TipCard from './TipCard.vue'
 import { useSound } from '@/composables/useSound'
 import { useStory } from '@/composables/useStory'
 

@@ -166,11 +166,14 @@
         <path d="M42 80h8v7h-8z" fill="#f0cfb4" /><path d="M42 92v-6h10v6" fill="none" stroke="var(--figure)" stroke-width="3" /><path d="M32 91h34v21H32z" fill="#a98758" /><path d="M38 91v21M60 91v21" stroke="var(--figure)" stroke-width="2" opacity=".5" />
       </g>
     </template>
+
+    <SceneArtMore v-else :id="id" />
   </svg>
 </template>
 
 <script setup>
 import { PaperFigure } from './figures.js'
+import SceneArtMore from './SceneArtMore.vue'
 
 defineProps({ id: { type: String, required: true } })
 

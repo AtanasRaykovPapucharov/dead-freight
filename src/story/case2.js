@@ -6,6 +6,8 @@ const go = (to, extra = {}) => ({ to, ...extra })
 const roll = (skill, dc, ok, fail, extra = {}) => ({ check: { skill, dc }, ok, fail, ...extra })
 const home = { pi: 'office', rep: 'courier' }
 const back = [go('hub')]
+/** The case is won; there is an hour to bring the man himself, if his girl is safe with you. */
+const recess = { route: [['f.mina_safe', 'k_c3'], ['', 'kend_price']] }
 
 export const START2 = 'k_start'
 export const ENDINGS2 = ['hand', 'price', 'silence', 'forgery']
@@ -103,10 +105,15 @@ export default {
     go('k_c2_fein', { if: 'f.fein & f.mina_safe' }),
     go('kend_forgery')
   ] },
-  k_c2_fein: { loc: 'court', mood: 'smoke', fx: { flag: ['stood'] }, choices: [{ route: [['f.fein_deal | proof>=9', 'kend_hand'], ['', 'kend_price']] }] },
-  k_c2_trap: { loc: 'court', mood: 'smoke', choices: [go('kend_price')] },
-  k_c2_trap2: { loc: 'court', mood: 'smoke', choices: [go('kend_price')] },
-  k_c2_mark: { loc: 'court', mood: 'smoke', choices: [go('kend_price')] },
+  k_c2_fein: { loc: 'court', mood: 'smoke', fx: { flag: ['stood'] }, choices: [{ route: [['f.fein_deal | proof>=8', 'kend_hand'], ['', 'kend_price']] }] },
+  k_c2_trap: { loc: 'court', mood: 'smoke', choices: [recess] },
+  k_c2_trap2: { loc: 'court', mood: 'smoke', choices: [recess] },
+  k_c2_mark: { loc: 'court', mood: 'smoke', choices: [recess] },
+  k_c3: { loc: 'court', mood: 'smoke', at: ['mon', '10:50'], choices: [
+    go('k_c2_fein', { if: 'f.partner & t.partner>=3' }),
+    roll('street', 9, 'k_c2_fein', 'kend_price'),
+    go('kend_price')
+  ] },
 
   kend_hand: { loc: 'grave', mood: 'fog', at: ['sun', '09:00'], ending: 'hand', choices: [] },
   kend_price: { loc: 'court', mood: 'rain', at: ['mon', '16:20'], ending: 'price', choices: [] },
