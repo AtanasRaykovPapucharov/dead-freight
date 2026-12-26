@@ -178,6 +178,7 @@ export default {
     b: [
       `By midnight there was a line outside the station. It wasn't for tickets. People were bringing letters.`,
       `One from Philadelphia: "I count boxcars and they are empty too." One from Baltimore. One from Washington, unsigned, with twelve account numbers. By Christmas Ozzie was asking for a second room and an assistant.`,
+      `#!f.stopped# The radio operator of the Meridian Star had been listening too. He got the engines stopped himself, a hundred and twenty miles out, and called the Coast Guard.`,
       `Haldane said my voice wasn't authentic. Then somebody played his, off the station's own recording, and he quit talking about authenticity. In February he resigned, over the radio. He had a wonderful voice.`,
       `#f.letter_read# Tommy's letter hangs in a frame in the mailroom. Under it Ozzie has tacked up a sign: "Everything gets opened by who it's to."`,
       `Walt Pruitt testified against the fund and lost everything but his habit of getting up early. He teaches a night class now for young reporters. The first hour he writes two questions on the blackboard: "Who's paying?" and "Who's waiting?"`,

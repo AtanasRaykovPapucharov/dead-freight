@@ -122,7 +122,7 @@ export default {
     title: 'What is still missing',
     key: 'A key, number 317. Penn Station is not far.', ruby: 'Tommy must have left something with his sister. Harlem.', gus: 'Gus knows what happened on Saturday. The summer winters at Coney Island.',
     hattie: 'Nobody is holding a front page for me yet.', ally: 'Brannigan knows more than he would like to. He has not picked a side.', voice: 'Somebody at the UN translates what the consul says. I have not heard that voice.',
-    walt: 'Walt has air time on Thursday, and a bad conscience.', fund: 'The money from Washington goes somewhere. I still do not know where.', secret: '{pfirst} is keeping something quiet. Ask him when we sit down on Wednesday.',
+    walt: 'Walt has air time on Thursday, and a bad conscience.', secret: '{pfirst} is keeping something quiet. Ask him when we sit down on Wednesday.',
     quarrel: '{pfirst} and I are not speaking. Eighth Avenue is just around the corner.', pair: '{pfirst} is ready to talk under oath. Night court never closes.', thin: 'The folder is still thin. Whatever I pick tonight has to bring in some proof too.', ready: 'The folder will stand up. All it needs is a place to be opened.',
     real: 'I need real letters of Tommy\'s to compare.', tool: 'What was the letter written with? And what did Tommy write with?', who: 'I still do not know who the craftsman is. The studio on Canal Street probably does.', island: 'The man who writes is on the island. The boat leaves from the Battery.',
     deal: 'Fein confessed to me. He has not promised to say it to a judge.', escort: 'If Thorne brings somebody to a meeting, I will need a man of my own behind a newspaper. Centre Street.'
@@ -143,7 +143,7 @@ export default {
   person: {
     me: 'Me', vivian: 'Vivian Crane', ruby: 'Ruby Lake', brannigan: 'Lieutenant Brannigan', lena: 'Lena Markova', hattie: 'Hattie Sloane', gus: 'Gus Pappas',
     dutch: 'Dutch Kessler', thorne: 'Lucius Thorne', crane: 'Julian Crane', sandor: 'Consul Sandor', haldane: 'Senator Haldane', abel: 'Miss Abel',
-    fitz: 'Fitz', driver: 'The driver', voice: 'A voice', note: 'Document', walt: 'Walt Pruitt', ozzie: 'Ozzie', grey: 'Amos Gray', mina: 'Mina Fein', fein: 'August Fein', hayes: 'Mrs. Hayes', judge: 'Judge Morse'
+    fitz: 'Fitz', driver: 'The driver', dot: 'Dot', voice: 'A voice', note: 'Document', walt: 'Walt Pruitt', ozzie: 'Ozzie', grey: 'Amos Gray', mina: 'Mina Fein', fein: 'August Fein', hayes: 'Mrs. Hayes', judge: 'Judge Morse'
   },
   personText: {
     vivian: 'Your client. Fox collar, dry eyes, figures a little too exact.', ruby: 'Sings at the Blue Canary. Raised her brother alone.',
@@ -153,7 +153,7 @@ export default {
     sandor: 'Consul of Litoria. Medals from three regimes.', haldane: 'Chairman of the relief committee. Has his eye on the White House.',
     abel: 'Twenty-six years at the bank. Brings violets on Sundays.', walt: `The Courier's star. Taught you to ask who's paying.`, ozzie: `Has run the paper's mailroom since the Crash.`,
     grey: `Publisher by inheritance. He kept his grandfather's debt.`, mina: 'Red beret, rubber boots, straight questions.', fein: 'An engraver with the cleanest hands in New York.',
-    hayes: 'Knows an ink by its smell.', judge: 'Threw her own brother out of her courtroom.'
+    dot: 'Waitress on Eighth Avenue. Remembers how everybody takes their coffee.', hayes: 'Knows an ink by its smell.', judge: 'Threw her own brother out of her courtroom.'
   },
   place: {
     diner: 'Eighth Avenue',

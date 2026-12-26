@@ -292,7 +292,7 @@ export default {
       `partner> I heard you. I really did. It's just not enough.`,
       `He got up, left money for both of us and went out into the snow without his gloves. His stool turned a little longer and stopped facing me.`,
       `Dot watched him through the glass until he was around the corner.`,
-      `voice> He'll be back. They always come back. The question is who I'll be saving the table for.`
+      `dot> He'll be back. They always come back. The question is who I'll be saving the table for.`
     ],
     c: [`I take his gloves off the counter. Someday I'll give them to him.`]
   },
@@ -349,6 +349,7 @@ export default {
     b: [
       `My testimony took thirty-one pages. His fit on one. Some sentences are short because a man has been carrying them a long time.`,
       `By evening there were warrants with names I'd only seen on posters. Warren Haldane said he didn't know either of us. Then they read him the dates and he remembered the weather.`,
+      `#!f.stopped# They brought the Meridian Star back on Saturday, under guard. She was sitting deep, and this time everybody knew why.`,
       `Lucius Thorne came alone and asked to see the signatures. They showed him, two of them, one under the other. He looked for a long time, like a man trying to find where the price was written.`,
       `Dutch Kessler asked for guarantees. The prosecutor wanted to know if he'd like them in writing.`,
       `#pi# The Courier fired {pfirst} for hiding the picture, and a week later took him back to write about why he'd hidden it. At his own request the piece ran on page seventeen. Five lines. All New York read it.`,
@@ -368,7 +369,7 @@ export default {
       `Nobody wins a case sitting on a stoop. But at twenty-five past six in the morning in New York, somebody somewhere is already making coffee and doesn't know yet that he'll have to decide something today.`,
       `One door. I didn't have the strength for more.`
     ],
-    c: [`Hattie never sleeps after an edition. "Get out an extra. I've got all of it, to the last line."`, `I go up to the Courier, sit down on the city editor's desk, and don't get up until she's read to the end.`, `{pfirst} already has his hat on. "Court opens at nine. We'll wait for them on the steps."`, `The District Attorney's on Centre Street. There's a clerk there who comes in first and goes home last. That's the kind you talk to.`, `I put the folder away in the bottom drawer.`, `Lena. The hall sits on Friday mornings too, and it's the same microphone.`]
+    c: [`Hattie never sleeps after an edition. "Get out an extra. I've got all of it, to the last line."`, `I go up to the Courier, sit down on the city editor's desk, and don't get up until she's read to the end.`, `{pfirst} already has his hat on. "Court opens at nine. We'll wait for them on the steps."`, `The District Attorney's, next to the courthouse. There's a clerk there who comes in first and goes home last. That's the kind you talk to.`, `I put the folder away in the bottom drawer.`, `Lena. The hall sits on Friday mornings too, and it's the same microphone.`]
   },
   a4_clerk: {
     t: `The man who comes in first`,

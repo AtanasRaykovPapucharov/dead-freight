@@ -89,6 +89,7 @@ const CAST = {
   fein: { ground: '#7d5aa6', skin: '#ead0bb', hair: '#e8ecea', coat: '#33343f', hairTop: 'slick', extra: ['beard', 'glasses'], metal: INK },
   hayes: { ground: '#b7c08a', skin: '#edd0bb', hair: '#e3e6e4', coat: '#4c3d55', behind: 'bun', hairTop: 'slick', lips: true, extra: ['collar', 'earring'] },
   judge: { ground: '#40566a', skin: '#e9cbb4', hair: '#b9bfbf', coat: '#0c1c24', hairTop: 'short', extra: ['glasses', 'collar'], metal: '#e9efe9' },
+  dot: { ground: '#d8a24a', skin: '#ecc9ae', hair: '#8a4b2a', coat: '#3c6f7a', hairTop: 'waves', lips: true, extra: ['collar'] },
   fitz: { ground: '#b9cfcf', skin: '#e6bd9f', hair: '#a4552c', coat: '#eef2ef', hairTop: 'short', extra: [] },
   driver: { ground: '#37505a', skin: '#d3a37f', hair: '#222', coat: '#15242b', hat: 'driver', hatColor: '#0f1b21', band: '#2a3d45', wide: true, extra: ['collar'] },
   voice: { ground: '#5b6d72', skin: '#5b6d72', hair: INK, coat: INK, hat: 'fedora', band: INK, extra: [] }

@@ -83,7 +83,11 @@ export const useGameStore = defineStore('game', {
     },
     raise (skill) { return engine.raise(this.s, skill) },
     drink () { return engine.drink(this.s) },
-    retry () { this.s = engine.upgrade(clone(this.checkpoint)) },
+    retry () {
+      const level = this.s.level // the way back keeps the difficulty chosen since
+      this.s = engine.upgrade(clone(this.checkpoint))
+      this.s.level = level
+    },
     load (game) {
       this.s = engine.upgrade(clone(game.s))
       this.checkpoint = clone(game.checkpoint)

@@ -92,7 +92,7 @@ const log = computed(() => game.s.log.filter((e) => e.index >= 0).map((e) => ({ 
 
 <style scoped lang="scss">
 .hero { padding: 28px 28px 40px; }
-header { display: flex; gap: 18px; align-items: center; .face { width: 96px; height: 96px; flex: none; } h2 { font-size: 2.75rem; margin-bottom: 4px; } }
+header { display: flex; gap: 18px; align-items: center; .face { width: 96px; height: 96px; flex: none; } > div:last-child { min-width: 0; } h2 { font-size: clamp(2rem, 9vw, 2.75rem); margin-bottom: 4px; overflow-wrap: anywhere; } }
 h3 { margin: 36px 0 10px; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 28px 0 0; line-height: 1.3;
   dt { font-weight: 700; } dd { margin: 0; } b { display: block; font: 800 2.75rem/1 var(--display); color: var(--mark); small { font-size: 1.5rem; } }

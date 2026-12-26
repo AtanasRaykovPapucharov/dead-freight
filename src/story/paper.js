@@ -48,8 +48,8 @@ export const ARTICLES = [
   A('resigns', 1, '1953-12-19', 1, 'lead', { end: ['edition'] }),
   A('vanished', 1, '1953-12-19', 1, 'lead', { art: 'airport', end: ['lisbon'] }),
   A('found_drowned', 1, '1953-12-19', 17, 'brief', { end: ['river'] }),
-  A('coup', 1, '1954-01-10', 1, 'lead', { end: ['war', 'florida'] }),
-  A('order_restored', 1, '1954-01-15', 8, 'brief', { end: ['war', 'florida'] }),
+  A('coup', 1, '1954-01-10', 1, 'lead', { if: '!f.stopped', end: ['war', 'florida', 'lisbon', 'small'] }),
+  A('order_restored', 1, '1954-01-15', 8, 'brief', { if: '!f.stopped', end: ['war', 'florida', 'lisbon', 'small'] }),
   A('full_ship', 1, '1954-01-23', 7, 'story', { end: ['edition'] }),
   A('radio_goodbye', 1, '1954-02-12', 1, 'lead', { end: ['air'] }),
 

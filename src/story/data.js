@@ -53,7 +53,7 @@ const SECOND = ['two_hands', 'one_bottle', 'the_island', 'violets']
 export const deductionsFor = (s) => Object.keys(DEDUCTIONS).filter((id) =>
   s.case === 2 ? SECOND.includes(id) : !SECOND.includes(id) && (id !== 'bought_ink' || s.trade === 'rep'))
 
-export const PEOPLE = ['vivian', 'ruby', 'brannigan', 'lena', 'hattie', 'gus', 'dutch', 'thorne', 'crane', 'sandor', 'haldane', 'walt', 'ozzie', 'grey', 'abel', 'mina', 'fein', 'hayes', 'judge']
+export const PEOPLE = ['vivian', 'ruby', 'brannigan', 'lena', 'hattie', 'dot', 'gus', 'dutch', 'thorne', 'crane', 'sandor', 'haldane', 'walt', 'ozzie', 'grey', 'abel', 'mina', 'fein', 'hayes', 'judge']
 
 export const HP_MAX = 10
 export const XP_STEP = 4

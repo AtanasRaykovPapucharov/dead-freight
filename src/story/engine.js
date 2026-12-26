@@ -40,6 +40,7 @@ export function carryOver (s) {
   if (been('u2_lena', 'u2_wary', 'f_un')) flags.push('met_lena')
   if (been('f_un_cut')) flags.push('lena_cut')
   if (been('m1_brannigan', 'b2_police', 'a3_cops', 'f_raid')) flags.push('met_brannigan')
+  if (s.ended === 'edition') flags.push('printed') // whichever door it went through
   if (['edition', 'assembly', 'witness', 'air', 'pair'].includes(s.ended)) flags.push('fell')
   if (s.trust.partner >= 3) flags.push('pair')
   if (s.trust.partner < 0) flags.push('apart')
@@ -104,6 +105,10 @@ function apply (s, fx) {
   num('luck', 0, 9)
   num('heat', 0, 10)
   if (fx.assist) s.assist = fx.assist
+  if (fx.rift && s.trust.partner > -1) { // some sentences no friendship is thick enough for
+    s.changes.push({ type: 'trust', id: 'partner', n: -1 - s.trust.partner })
+    s.trust.partner = -1
+  }
   if (fx.mend && s.trust.partner < 1) { // a quarrel made up
     s.changes.push({ type: 'trust', id: 'partner', n: 1 - s.trust.partner })
     s.trust.partner = 1

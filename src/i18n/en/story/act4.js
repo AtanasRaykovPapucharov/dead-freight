@@ -350,6 +350,7 @@ export default {
     b: [
       `"THE SENATOR'S EMPTY SHIPS." By noon there wasn't a Courier left on any stand in town. By evening Warren Haldane wasn't a senator.`,
       `#s.a4_last# The extra came out at nine. The newsboy who'd sold me the flood that morning sold me this one too. He charged me double.`,
+      `#!f.stopped# They caught up with the Meridian Star on the second day, on the open sea, by radio and with one Coast Guard cutter. The captain said he only drove. Under the grain they counted two thousand rifles.`,
       `They arrested Thorne while he was buying a ticket. It was snowing, and he was holding the umbrella closed, like an exhibit. The banker Julian Crane turned himself in and asked for tea. Dutch Kessler asked for a lawyer, but the only one he knew was in the next cell.`,
       `In January a ship came into Porto Sale. She was riding low. The doctor at the hospital, a man named Orelli, sent a telegram: "They have arrived. We counted them."`,
       `#f.ruby_saved# Every Thursday at the Blue Canary there's a cup of tea on table three that nobody drinks. Ruby sings about the man who was going to come back. Sometimes, on the last verse, she looks over at me.`,
@@ -372,6 +373,7 @@ export default {
     b: [
       `#!s.a4_voice# By morning they knew it in London, Cairo and Buenos Aires. By noon there were three thousand people in front of the glass building, and every one of them was carrying an empty box.`,
       `#s.a4_voice# By noon they knew it in London and Cairo, by evening in Buenos Aires. Three thousand people gathered in front of the glass building, and every one of them was carrying an empty box.`,
+      `#!f.stopped# The Meridian Star was turned back from the middle of the ocean. Nobody wanted to be the port that would take her in.`,
       `The scandal had no borders, because the money hadn't had any either. One and a half governments fell. Haldane withdrew "for reasons of health," and then it turned out the reasons had account numbers. In Litoria a former schoolteacher went on being president, and the first thing he did was go to the typhus ward and not say anything there.`,
       `It wasn't all clean. When you shout the truth in sixty languages, in some of them it sounds like an excuse. There were speeches, notes, ships looking at each other through binoculars. For a few weeks the world walked on tiptoe.`,
       `They didn't send Lena back. They gave her asylum and a gloomy apartment with a view of bricks. She hung her hairpin on the wall, like a medal.`,
@@ -387,6 +389,7 @@ export default {
     b: [
       `She dictated for four days. The stenographer went through three pencils and stepped out once to cry. Vivian didn't remember the dates. She read them off some wall inside her.`,
       `Eleven ships, right to the penny. When she came to the name of Senator Haldane the district attorney asked her to repeat it. She repeated it, and added the time, the hotel and the color of the ink.`,
+      `#!f.stopped# On the second day she dictated the twelfth ship too, with its course and the hour. The Coast Guard stopped it before the ink was dry.`,
       `They took Haldane out of the Senate by a side door. For the first time he didn't smile for the photographers. Thorne said he had no comment, and it was the last thing he said that anybody believed.`,
       `I visit her the first Friday of the month. The women's prison in Greenwich Village has windows like slits and one good chair. She got five years. She teaches arithmetic to thieves.`,
       `vivian> One of them multiplied four figures in her head today. Can you imagine?`,
@@ -422,6 +425,7 @@ export default {
       `#!f.printed# It ran on page five, among the ads for Christmas trees. "Irregularities in Relief Freight." They'd picked the word "irregularities" well. It sounds like something you could fix with an iron.`,
       `#f.printed# The seven columns lasted until noon. Then the bank asked for documents, and ours weren't enough, and the afternoon edition came out with a different headline. What was left was an item on page five, "Irregularities in aid shipping." They'd picked the word "irregularities" well: it sounds like something you can take out with an iron.`,
       `The banker Julian Crane resigned and went to Switzerland for his health. Two clerks went to jail for stealing a rubber stamp. Dutch Kessler wasn't seen on the docks anymore, and on the docks another man was seen, also with a scarf.`,
+      `#!f.stopped# The Meridian Star reached Porto Sale on the third of January. On the ninth there was a coup. That made the front page. Nobody asked where the rifles came from.`,
       `Senator Haldane thanked the vigilant press. He'll be running. His posters are already up. They've given him a new horizon.`,
       `#f.printed# hattie> We said it, {last}. The rest is up to whoever's reading.`,
       `#f.ruby_saved# Ruby opened the paper, read it, and folded it into a boat. She set it in the gutter and we both watched to see how far it would get.`,
@@ -472,6 +476,7 @@ export default {
       `The rain really is warmer there. We have rooms over a fish market. She insisted. At night I hear her counting in her sleep. She gets to eleven and wakes up.`,
       `#f.partner# Before I left I gave Dot an envelope for {pfirst}. It had everything I knew in it, except the last part. He hasn't written. Neither have I.`,
       `vivian> Are you happy, {last}?`,
+      `In January there was something in the paper about a coup in Litoria. She turned the page for me.`,
       `me> Are you?`,
       `She takes a long time working it out. The pistol with the pearl grip is still under her pillow. There's nothing under mine, but we both know that.`,
       `In February a man with an umbrella sat down at the café across the way. It wasn't raining.`

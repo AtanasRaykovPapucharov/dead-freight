@@ -91,4 +91,5 @@ h3 { margin: 32px 0 8px; }
 .theory { padding: 13px 0; border-top: 1px solid var(--line); line-height: 1.4; strong { display: block; font-size: 1.1875rem; color: var(--mark); } }
 .bar { position: sticky; bottom: 0; margin: 20px -28px -40px; padding: 16px 28px; background: var(--surface); border-top: 6px solid var(--taxi); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-weight: 600; }
 @media (max-width: 1023px) { .notes { padding: 24px 20px 32px; } .bar { margin: 20px -20px -32px; padding: 14px 20px; bottom: calc(64px + env(safe-area-inset-bottom)); } }
+@media (max-width: 1023px) and (max-height: 480px) { .bar { bottom: calc(46px + env(safe-area-inset-bottom)); } }
 </style>

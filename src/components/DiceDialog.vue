@@ -43,7 +43,7 @@
           <q-btn flat no-caps class="quiet-btn" :label="t('dice.cancel')" @click="emit('cancel')" />
         </template>
         <template v-else>
-          <q-btn unelevated no-caps class="main-btn" :disable="rolling" :label="t('dice.next')" @click="emit('done', choice, result)" />
+          <q-btn ref="next" unelevated no-caps class="main-btn" :disable="rolling" :label="t('dice.next')" @click="emit('done', choice, result)" />
           <q-btn
             v-if="!result.ok && game.s.luck > 0" flat no-caps class="quiet-btn" :disable="rolling"
             :label="`${t('dice.luck')} (${t('dice.leftover', { n: game.s.luck })})`" @click="again"
@@ -55,7 +55,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useGameStore } from '@/stores/game'
 import PortraitBust from './PortraitBust.vue'
@@ -71,6 +71,7 @@ const sound = useSound()
 
 const result = ref(null)
 const rolling = ref(false)
+const next = ref(null)
 const turns = ref(0)
 const assist = ref(false) // roll with the partner's skill
 const { hero } = useStory()
@@ -93,7 +94,11 @@ function roll () {
   rolling.value = true
   sound.dice()
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  setTimeout(() => { rolling.value = false }, calm ? 0 : 1000)
+  setTimeout(async () => {
+    rolling.value = false
+    await nextTick()
+    next.value?.$el.focus({ preventScroll: true }) // the roll button is gone, so hand the keyboard on
+  }, calm ? 0 : 1000)
 }
 function again () {
   game.spendLuck()
@@ -121,4 +126,5 @@ dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; mar
   .face-of { width: 48px; height: 48px; } em { display: block; font-style: normal; font-weight: 500; text-decoration: underline; } &:hover { box-shadow: 0 0 0 2px var(--trail); } &[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--taxi); }
 }
 .acts { display: flex; flex-direction: column; gap: 10px; }
+@media (max-height: 480px) { .dice { padding: 16px 20px; } .table { padding: 18px 0 16px; } .verdict { min-height: 0; } }
 </style>

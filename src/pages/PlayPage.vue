@@ -168,4 +168,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     .dot { position: absolute; top: 9px; left: calc(50% + 9px); }
   }
 }
+/* A phone lying on its side: the story gets the room, the map keeps a strip. */
+@media (max-width: 1023px) and (max-height: 480px) {
+  .play { padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
+  .play[data-view='map'] .pane { height: calc(100dvh - 46px - env(safe-area-inset-bottom)); }
+  .bar { min-height: 46px; }
+  .strip { height: 84px; min-height: 0; }
+  .cap { padding: 20px 20px 6px; display: flex; gap: 14px; align-items: baseline; b { font-size: 1.75rem; } }
+  .bottom button { min-height: 46px; grid-auto-flow: column; gap: 8px; align-items: center; justify-content: center; .dot { position: static; margin: 0; } }
+}
 </style>

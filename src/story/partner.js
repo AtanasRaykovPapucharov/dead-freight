@@ -56,7 +56,7 @@ export default {
   d2_truth: { loc: 'diner', mood: 'rain', choices: [
     go(onward, { fx: { flag: ['forgiven'], trust: { partner: 2 } } }),
     go(onward, { fx: { trust: { partner: 1 } } }),
-    go(onward, { fx: { flag: ['broken'], trust: { partner: -5 } } })
+    go(onward, { fx: { flag: ['broken'], rift: true } })
   ] },
   d2_silent: { loc: 'diner', mood: 'rain', choices: [go(onward)] },
   d3_quarrel: { loc: 'diner', mood: 'snow', choices: [

@@ -98,4 +98,12 @@ footer { position: relative; z-index: 2; display: flex; justify-content: space-b
   .lead { font-size: 1.0625rem; max-width: 17rem; line-height: 1.35; }
 }
 @media (max-width: 379px) { footer { padding-inline: 4px; } footer .small { padding-inline: 4px; min-width: 38px; font-size: 1rem; } }
+@media (max-height: 480px) {
+  .title { min-height: 320px !important; }
+  .words { padding-top: 14px; }
+  .logo { font-size: 4.25rem; }
+  .line { margin-top: .7rem; }
+  .lead { display: none; }
+  .acts { margin-top: .9rem; }
+}
 </style>
