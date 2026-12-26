@@ -103,6 +103,7 @@ export default {
       `grey> {last}, we like your work. We're opening a bureau in Washington. It's yours. Double the salary, an apartment, a secretary. The train is at midnight.`,
       `me> Tonight?`,
       `grey> News doesn't wait. Naturally, someone else will take over your current… activities. Mr. Pruitt has generously offered.`,
+      `#!f.walt# Walt Pruitt, the star of page three and the voice on the radio Thursdays. The man who taught me to ask who's paying. I hadn't known anybody was paying him to look after me.`,
       `The contract was lying on his desk. Beside it was a pen. Beside the pen, tucked under a folder a little too late, was a business card on which all I could read was "Counsel."`
     ],
     c: [`Stay on my feet. "Who gave you the train, Mr. Gray? And what does the ticket cost?"`, `Look at the portrait. "Would your grandfather have signed it?"`, `"I'll think it over." And go down before they show me out.`]
@@ -123,8 +124,8 @@ export default {
     t: `No desk`,
     b: [
       `grey> A pity. I mean that. Your pass is good until tomorrow morning.`,
-      `When I got down to four somebody had already emptied my drawers into a carton. On top was my mug, and in the mug my pencils, sharpened and lined up. That much consideration scared me more than Dutch and his hooks.`,
-      `Hattie was standing by my desk with her hands on her hips.`,
+      `When I got down to four somebody had already emptied my drawers into a carton. On top was my mug, and in the mug my pencils, sharpened and lined up. That much consideration scared me more than any threat had up to then.`,
+      `Hattie Sloane, the city editor, was standing by my desk with her hands on her hips.`,
       `hattie> Until tomorrow morning, he says. Do you know how many things I've printed by "tomorrow morning"?`
     ],
     c: [`Put the pencils in my pocket. A reporter doesn't need anything else.`]

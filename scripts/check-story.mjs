@@ -51,6 +51,33 @@ for (const s of Object.values(scenes)) {
   }
 }
 
+// ---- the newspaper
+const { ARTICLES, WEATHER, published } = await import('../src/story/paper.js')
+const press = { bg: (await import('../src/i18n/bg/paper.js')).default, en: (await import('../src/i18n/en/paper.js')).default }
+const condOf = (t) => parseBlock(t).cond
+for (const a of ARTICLES) {
+  const [bg, en] = [press.bg[a.id], press.en[a.id]]
+  if (!bg || !en) { errors.push(`article ${a.id}: missing text`); continue }
+  if (!WEATHER[a.date] || !ui.bg.paper.weather[WEATHER[a.date]]) errors.push(`article ${a.id}: no weather for ${a.date}`)
+  if (!!bg.d !== !!en.d || bg.b.map(condOf).join() !== en.b.map(condOf).join() || [bg.n].flat().map(condOf).join() !== [en.n].flat().map(condOf).join()) errors.push(`article ${a.id}: languages differ`)
+  for (const t of [bg, en]) for (const raw of [t.h, t.d || '', ...t.b, ...[t.n].flat()]) {
+    try { test(probe, condOf(raw)) } catch (e) { errors.push(`article ${a.id}: ${e.message}`) }
+    if (/[@|]/.test(parseBlock(raw).text) || /\{(?!first\}|last\})/.test(raw)) errors.push(`article ${a.id}: reserved character`)
+  }
+  for (const e of a.end || []) if (![...ENDINGS[1], ...ENDINGS[2]].includes(e)) errors.push(`article ${a.id}: unknown ending ${e}`)
+  for (const [, id] of (a.if || '').matchAll(/s\.(\w+)/g)) if (!scenes[id]) errors.push(`article ${a.id}: no scene ${id}`)
+}
+for (const l of ['bg', 'en']) for (const id of Object.keys(press[l])) if (!ARTICLES.some((a) => a.id === id)) errors.push(`${l}: orphan article ${id}`)
+const printed = new Set()
+function readPaper (s) {
+  const list = published(s)
+  const leads = {}
+  for (const a of list) {
+    printed.add(a.id)
+    if (a.size === 'lead' && (leads[a.date] = (leads[a.date] || 0) + 1) > 1 && !a.late && !list.some((b) => b.date === a.date && b.late)) errors.push(`two front pages on ${a.date}`)
+  }
+}
+
 const GAMES = +(process.argv[2] || 6000)
 const seen = new Set()
 const keep = ['revolver', 'camera', 'flask', 'dollar']
@@ -61,6 +88,7 @@ function play (s) {
   while (!s.ended) {
     if (++n > 90) { errors.push('endless game'); break }
     seen.add(s.scene)
+    readPaper(s)
     const opts = available(s)
     for (const o of opts) {
       if (o.index < 0 || o.route) continue
@@ -75,6 +103,7 @@ function play (s) {
     while (s.points && raise(s, ['nose', 'nerve', 'charm', 'street', 'fists'][Math.floor(Math.random() * 5)]));
   }
   seen.add(s.scene)
+  readPaper(s)
   return n
 }
 function note (key, s, n) {
@@ -90,9 +119,11 @@ for (let g = 0; g < GAMES; g++) {
   const s2 = newState({ ...carryOver(s), caseNo: 2 })
   note('case 2', s2, play(s2))
 }
+for (const a of ARTICLES) if (!printed.has(a.id)) errors.push(`article ${a.id} never printed`)
 for (const e of [...ENDINGS[1], ...ENDINGS[2]]) if (!Object.values(report).some((r) => r.ends[e])) errors.push(`ending ${e} never reached`)
 for (const id of Object.keys(scenes)) if (!seen.has(id)) errors.push(`${id}: never visited in ${GAMES} games`)
 const words = (l) => Object.values(langs[l]).flatMap((s) => [s.t, ...s.b, ...s.c.flat()]).join(' ').split(/\s+/).length
+console.log(`${ARTICLES.length} newspaper articles`)
 console.log(`${Object.keys(scenes).length} scenes, words: bg ${words('bg')}, en ${words('en')}`)
 for (const [key, r] of Object.entries(report)) {
   console.log(`\n${key}: ${r.games} random games, average ${(r.scenes / r.games).toFixed(1)} scenes, case strength ${(r.proof / r.games).toFixed(1)}`)

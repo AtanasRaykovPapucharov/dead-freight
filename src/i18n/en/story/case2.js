@@ -59,7 +59,7 @@ export default {
       `A pen shop on Fourth Avenue. Ink has a father.`,
       [`#!w.ruby_dead & w.ruby# Harlem. Ruby keeps his real letters.`, `#!w.ruby_dead# Harlem. Tommy has a sister who sings, and I never did find her in December.`, `Harlem. Ruby's room is still locked up, and the landlady's got a key.`],
       `The women's prison in Greenwich Village. Vivian reads numbers the way other people read faces.`,
-      `The United Nations. Lena Markova can hear an accent in a comma.`
+      [`#w.met_lena# The United Nations. Lena Markova can hear an accent in a comma.`, `The United Nations. They say there's an interpreter there who can hear an accent in a comma.`]
     ]
   },
   k_grave: {
@@ -186,7 +186,7 @@ export default {
   k_lena: {
     t: `Foreign syntax`,
     b: [
-      `#!w.met_lena# Hattie had recommended her: an interpreter with a silver pin in her hair who could tell from one comma where a person came from.`,
+      `#!w.met_lena# They'd recommended her to me at the Courier: an interpreter with a silver pin in her hair who could tell from one comma where a person came from.`,
       `#w.lena_cut# After that evening in the hall they'd moved her out of the booth and down to the basement, with the speeches nobody reads. She said it was quieter there, and more honest.`,
       `#w.world# She didn't translate speeches anymore. You can't go back to being only a voice once you've been a person. But they still kept her table for her in the cafeteria.`,
       `Lena Markova read the letter once to herself and once aloud, without sound, with only her lips.`,
@@ -269,7 +269,7 @@ export default {
       `The loft on Canal Street. Engravers never throw anything away.`,
       `The launch from the Battery to Ellis Island. The island with the birds.`,
       `Police headquarters. Brannigan can get a look at the island's visitors' book.`,
-      [`#pi# The Courier. Hattie has the best enlarger in town.`, `#rep# The photo lab downstairs. Hattie has a key and an opinion.`]
+      [`#pi# The Courier. The city editor, Hattie Sloane, has the best enlarger in town.`, `#rep# The photo lab downstairs. Hattie has a key and an opinion.`]
     ]
   },
   k_loft: {
@@ -295,7 +295,7 @@ export default {
   k_loft_trap: {
     t: `Quiet Hal and the door`,
     b: [
-      `Quiet Hal filled the doorway. He looked at the lines, the papers, me. Then slowly, like a man apologizing for the mess, he took out a box of matches.`,
+      `A man in a gray hat filled the doorway. They called him Quiet Hal, because he only talked with his hands. He looked at the lines, the papers, me. Then slowly, like a man apologizing for the mess, he took out a box of matches.`,
       `An engraver's loft is a hundred years of paper, varnish and turpentine. One match was all he needed.`,
       `He pointed at the papers. He pointed at me. He shrugged: my pick.`
     ],
@@ -328,7 +328,7 @@ export default {
       `me> Did you?`,
       `fein> I go into the person's hand. Otherwise it does not work. For three weeks I was Tommy Reese. Do you know what it is to be so good, for three whole weeks, and then to write that you are a liar?`,
       `A sparrow landed on the bench between us. He didn't move, so as not to scare it.`,
-      `fein> If I speak, they send us back, me and Mina. Where we come from there is not one door left that knows us. If I am silent, she grows up with a father who killed an honest man with a pen.`
+      `fein> If I speak, they send us back, me and my daughter, Mina. Where we come from there is not one door left that knows us. If I am silent, she grows up with a father who killed an honest man with a pen.`
     ],
     c: [`"Give me your word that you'll come. I give you mine that Mina will be there waiting."`, `"Write it down. Just once, in your own hand."`]
   },
@@ -361,18 +361,21 @@ export default {
       `#w.stopped# They'd made him a captain. His desk was bigger and his window looked out on a wall, but it was his wall.`,
       `#!w.stopped# They'd moved him to the basement with the old files. He said he liked it: dead cases at least don't telephone.`,
       `brannigan> It's Sunday, {last}. Katie's got a recital. Tell me it's important or tell me something funny.`,
-      `me> Thorne's holding a man on Ellis Island. And his daughter, somewhere in town. The man writes like the dead.`,
+      `#f.mina# me> Thorne's holding a man on Ellis Island. And his daughter, somewhere in town. The man writes like the dead.`,
+      `#!f.mina & c.ink | !f.mina & c.horn | !f.mina & f.ellis# me> Thorne's holding somebody on Ellis Island. The man writes like the dead. I want to know who visits him.`,
+      `#!f.mina & !c.ink & !c.horn & !f.ellis# me> Somebody's writing letters in Tommy Reese's hand. And in mine. Thorne's got him put away somewhere. I want to know where he goes when nobody's looking.`,
       `brannigan> That's not funny.`,
       `He had the program from the recital in his hand. There was a musical note on the cover, with legs.`
     ],
-    c: [`"You shook my hand last winter, Mike. I still remember it."`, `"The girl's ten. How old is Katie?"`, `Ask about the recital. The recital first.`]
+    c: [`"You shook my hand last winter, Mike. I still remember it."`, [`#f.mina# "The girl's ten. How old is Katie?"`, `"There's always a kid in it somewhere, Mike. How old is Katie?"`], `Ask about the recital. The recital first.`]
   },
   k_bran_ok: {
     t: `The visitors' book`,
     b: [
       `He dialed a number, said two words, and wrote it down on the back of the program, next to the note with the legs.`,
       `brannigan> Ellis Island, visitors' book. "L. Thorne, attorney." Four times in six weeks. Always the day before one of those letters turns up. And he always brings in the same thing: paper, one ream. Going out, the ream's thinner.`,
-      `me> And the girl?`,
+      `#f.mina# me> And the girl?`,
+      `#!f.mina# brannigan> And another thing. The detainee's name is Fein, an engraver. The form says he's got a daughter. Ten years old.`,
       `brannigan> Mina Fein, in care of a "guardian" on Lexington. I'll put two men on her window. Volunteers. The kind that can look in the mirror.`,
       `He got up and put on his raincoat. It was still tired, the raincoat.`,
       `brannigan> The recital's at seven. If anything happens, I'm the one in the third row, crying.`
@@ -498,7 +501,7 @@ export default {
   k_clock_bad: {
     t: `The stars backward`,
     b: [
-      `Quiet Hal was behind me. He's always behind somebody. I saw all four faces of the clock, eleven-oh-four, eleven-oh-four, eleven-oh-four, and then the ceiling with its mixed-up stars.`,
+      `Behind me was Quiet Hal, the gray hat Thorne sent around when he ran out of words. He's always behind somebody. I saw all four faces of the clock, eleven-oh-four, eleven-oh-four, eleven-oh-four, and then the ceiling with its mixed-up stars.`,
       `thorne> A pity. We shall have to make do with a reproduction.`,
       `I heard small rubber boots on the marble. They stopped by my head.`,
       `mina> Does it hurt?`,
@@ -603,7 +606,8 @@ export default {
       `judge> That's a flower.`,
       `me> It's in all four, Your Honor. In the last line. It's in the fifth one too. A dead man to a bookkeeper, and me to the whole world, and we both draw the same violet in the same place.`,
       `judge> A signature.`,
-      `me> And a call for help. From a man who's sitting a mile from Manhattan and isn't allowed to set foot on it.`,
+      `#c.fein | c.visitors | c.ink | c.horn | f.ellis | f.mina# me> And a call for help. From a man who's sitting a mile from Manhattan and isn't allowed to set foot on it.`,
+      `#!c.fein & !c.visitors & !c.ink & !c.horn & !f.ellis & !f.mina# me> And a call for help. From a man somebody's keeping under lock and key and making write.`,
       `She put down the glass very carefully.`,
       `judge> The letters are not admitted. And I'll ask you not to leave the room, Mr. Thorne. I'd like to hear more about gardening.`
     ],
@@ -619,7 +623,7 @@ export default {
       `#!w.fell# On Wednesday Warren Haldane withdrew the libel suit. On Friday he withdrew himself. They took the posters down in one night, and the horizon was finally left alone.`,
       `Judge Morse wrote a letter to Immigration. By hand. She wrote that the country could use a man who had written out four hundred lives. In June they put August Fein on the launch going the other way, and in November they closed the island too.`,
       `It's Sunday now. At Green-Wood there are three people with violets and one with tea. Mina is wiping the letters. Her father has made a new inscription for the stone, in pencil, and the stonecutter cut it just that way, with a little slant.`,
-      `#!w.ruby_dead# ruby> "Sorry for the trouble. Tommy Reese." That's him. Now that's him.`,
+      `#!w.ruby_dead & w.ruby | !w.ruby_dead & s.k_harlem# ruby> "Sorry for the trouble. Tommy Reese." That's him. Now that's him.`,
       `#w.ruby_dead# There's a second stone by his now. There are violets for that one too. It says "Lake" on the poster, and "Reese" here. Down below, the ships are waiting their turn, and they're riding low.`,
       `I still hurry in the middle of words. Fein says I'll get over it. He says it and watches me write, with those clean hands on his knees, and he doesn't reach out to fix a thing.`
     ], c: []

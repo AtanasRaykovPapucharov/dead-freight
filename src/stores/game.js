@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { OPENS_CASE_2, scenes } from '@/story/scenes'
 import * as engine from '@/story/engine'
 import { DEDUCTIONS, PEOPLE, deductionsFor } from '@/story/data'
+import { published } from '@/story/paper'
 import { useLibraryStore } from './library'
 
 const clone = (o) => JSON.parse(JSON.stringify(o))
@@ -11,7 +12,7 @@ export const useGameStore = defineStore('game', {
   state: () => ({
     s: null, // the engine state, see story/engine.js
     checkpoint: null, // a copy from the start of the current act
-    unread: { notes: false, hero: false }
+    unread: { notes: false, hero: false, paper: false }
   }),
 
   getters: {
@@ -34,7 +35,8 @@ export const useGameStore = defineStore('game', {
     start (hero) {
       this.s = engine.newState(hero)
       this.checkpoint = clone(this.s)
-      this.unread = { notes: false, hero: false }
+      this.unread = { notes: false, hero: false, paper: true }
+      useLibraryStore().clip(published(this.s))
     },
     startSecondCase () {
       const hero = useLibraryStore().hero
@@ -46,13 +48,20 @@ export const useGameStore = defineStore('game', {
 
     choose (choice, result) {
       const act = this.s.act
+      const read = new Set(published(this.s).map((a) => a.id))
       engine.choose(this.s, choice, result)
       const kinds = this.s.changes.map((c) => c.type)
       if (kinds.includes('clue')) this.unread.notes = true
       if (kinds.includes('point')) this.unread.hero = true
+      const papers = published(this.s)
+      if (papers.some((a) => !read.has(a.id))) {
+        this.unread.paper = true
+        this.s.changes.push({ type: 'paper' })
+      }
       if (this.s.act !== act) this.checkpoint = clone(this.s)
       const library = useLibraryStore()
       library.remember(this.s)
+      library.clip(papers)
       if (this.s.ended) library.foundEnding(this.s.ended)
       if (OPENS_CASE_2.includes(this.s.ended)) library.hero = engine.carryOver(this.s)
     },

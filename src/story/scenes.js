@@ -403,7 +403,7 @@ export const scenes = {
   ...case2
 }
 
-/** Endings of each case. `air` belongs to the reporter alone, `river` can end either case. */
+/** Endings of each case. `air` belongs to the reporter alone. */
 export const ENDINGS = {
   1: ['edition', 'assembly', 'witness', 'air', 'harbor', 'small', 'lisbon', 'florida', 'war', 'river'],
   2: ENDINGS2

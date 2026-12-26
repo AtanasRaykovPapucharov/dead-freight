@@ -3,7 +3,7 @@ export default {
     t: `Thursday`,
     b: [
       `Around noon on Thursday it started to snow. The first of the year. It fell on the garbage and on the Cadillacs with the same tenderness, and by dusk the city looked like something worth saving.`,
-      `I spread out everything I had on the table. Tonight three things were going to happen at once, in three different places. The ship would weigh anchor at eleven. Consul Sandor, according to the society page, was flying to Lisbon at ten, right after his speech. And the presses at the Courier would roll at midnight, with us or without us.`,
+      `I spread out everything I had on the table. Tonight three things were going to happen at once, in three different places. The ship would weigh anchor at eleven. The consul of Litoria, Emil Sandor, according to the society page, was flying to Lisbon at ten, right after his speech. And the presses at the Courier would roll at midnight, with us or without us.`,
       `#f.crane_scared# The afternoon edition said the banker Julian Crane had checked into a private clinic. Overwork.`,
       `#f.ally# Brannigan called from a pay phone: "The six are ready. We're on the pier. Just say the word."`,
       `#f.dutch_turned# Somebody had pushed a note under my door, unsigned: "Gates open. I'm sick."`,
@@ -45,7 +45,7 @@ export default {
     b: [
       `The hold was lit. I found a crowbar and raised a lid. There was grain on top, a foot or so, just in case. I put my arm in up to the elbow. My fingers touched metal.`,
       `Rifles. New, oiled, laid head to foot like kids in an orphanage. Two thousand in that hold, at least. On every crate: "Gift of the American People."`,
-      `Tommy had been afraid of this. He'd been right.`,
+      `#c.ledger# Tommy had been afraid of this. He'd been right.`,
       `In three weeks somebody would be handing them out in Porto Sale, and a week after that the typhus ward wouldn't be needing any penicillin.`,
       `The engines woke up under my feet. The ship shivered. I had a little time and some valves marked DO NOT TOUCH.`
     ],
@@ -210,7 +210,7 @@ export default {
     b: [
       `The pressroom was in the cellar: eight presses as tall as houses, oiled and silent. It smelled of ink and of something about to happen.`,
       `#f.hattie# Hattie was standing at the control board with her jacket over her shoulders. The front page lay on the table. Seven columns.`,
-      `#!f.hattie# Hattie came down the stairs, saw my face, and didn't say a word about the flood in Queens. She read my four pages standing up, right at the control board.`,
+      `#!f.hattie# Hattie Sloane, the city editor, came down the stairs, saw my face, and didn't say a word about the flood in Queens. She read my four pages standing up, right at the control board.`,
       `hattie> "THE SENATOR'S EMPTY SHIPS." Ten years I've been waiting to set a headline like that.`,
       `Then the door opened. Lucius Thorne came in, shook the snow off his umbrella, and hung it on the lever of the first press. Behind him were two men who hadn't come to read.`,
       `thorne> A court order. Signed twenty minutes ago. If these presses start, madam, tomorrow the newspaper will belong to the bank. And you will belong to history.`,
@@ -332,11 +332,12 @@ export default {
     t: `First edition`,
     b: [
       `"THE SENATOR'S EMPTY SHIPS." By noon there wasn't a Courier left on any stand in town. By evening Warren Haldane wasn't a senator.`,
-      `They arrested Thorne while he was buying a ticket. It was snowing, and he was holding the umbrella closed, like an exhibit. Julian Crane turned himself in and asked for tea. Dutch Kessler asked for a lawyer, but the only one he knew was in the next cell.`,
+      `They arrested Thorne while he was buying a ticket. It was snowing, and he was holding the umbrella closed, like an exhibit. The banker Julian Crane turned himself in and asked for tea. Dutch Kessler asked for a lawyer, but the only one he knew was in the next cell.`,
       `In January a ship came into Porto Sale. She was riding low. The doctor at the hospital, a man named Orelli, sent a telegram: "They have arrived. We counted them."`,
       `#f.ruby_saved# Every Thursday at the Blue Canary there's a cup of tea on table three that nobody drinks. Ruby sings about the man who was going to come back. Sometimes, on the last verse, she looks over at me.`,
       `#f.ruby_dead# At the Blue Canary they keep table three empty. The bartender goes on polishing a glass that's been clean for weeks. People call this a victory, and I guess they're right. I carry the bill around in my head.`,
-      `#!f.ruby# They gave Tommy Reese a nice stone. Somebody leaves violets by it every Sunday. Miss Abel claims she has no idea who.`,
+      `#!f.ruby# They gave Tommy Reese a nice stone. Somebody leaves violets by it every Sunday.`,
+      `#!f.ruby & s.w2_abel# Miss Abel claims she has no idea who.`,
       `#f.ruby_safe# Ruby came back from Baltimore with one suitcase and the two drawings. There's a cup of tea on table three at the Blue Canary that nobody drinks. Sometimes, on the last verse, she looks over at me.`,
       `#f.walt_broke# Walt Pruitt resigned the same morning. He left a cigar and a pen on my desk. I gave the cigar to Ozzie.`,
       `#f.thorne_broke# Thorne's umbrella is in the evidence locker. Exhibit one.`,
@@ -375,7 +376,7 @@ export default {
     t: `A clean harbor`,
     b: [
       `The picture of the rifles in the snow went all over town. A red cross, some grain and two thousand gun barrels. It didn't need a headline.`,
-      `The commissioner announced that he'd directed the operation in person. Dutch Kessler got the chair. Julian Crane got eight years. Thorne got a continuance, because lawyers always get a continuance.`,
+      `The commissioner announced that he'd directed the operation in person. Dutch Kessler got the chair. The banker, Julian Crane, got eight years. Thorne got a continuance, because lawyers always get a continuance.`,
       `The senator made a speech. He was "deeply shocked." He promised an investigation and put himself at the head of it. His voice was wonderful.`,
       `But in Porto Sale the spring came in quietly. The generals waited for a ship that didn't come, and one by one they went home. The schoolteacher went on being president. Nobody there knows my name, and that's just how I picture a good deed.`,
       `#f.ruby_saved# Ruby left violets on the pier, and a cup of tea. We stood there until the tea was cold.`,
@@ -390,12 +391,13 @@ export default {
     t: `Small fry`,
     b: [
       `It ran on page five, among the ads for Christmas trees. "Irregularities in Relief Freight." They'd picked the word "irregularities" well. It sounds like something you could fix with an iron.`,
-      `Julian Crane resigned and went to Switzerland for his health. Two clerks went to jail for stealing a rubber stamp. Dutch Kessler wasn't seen on the docks anymore, and on the docks another man was seen, also with a scarf.`,
+      `The banker Julian Crane resigned and went to Switzerland for his health. Two clerks went to jail for stealing a rubber stamp. Dutch Kessler wasn't seen on the docks anymore, and on the docks another man was seen, also with a scarf.`,
       `Senator Haldane thanked the vigilant press. He'll be running. His posters are already up. They've given him a new horizon.`,
       `#f.printed# hattie> We said it, {last}. The rest is up to whoever's reading.`,
       `#f.ruby_saved# Ruby opened the paper, read it, and folded it into a boat. She set it in the gutter and we both watched to see how far it would get.`,
       `#f.ruby_dead# The green scarf is still on the chair. I don't move it.`,
       `#f.ruby_safe# Ruby called from Baltimore. I read her the item. She was quiet, and then she asked if it was raining in New York.`,
+      `#f.testifies# Vivian Crane dictated for four days. Then the transcript got lost somewhere on its way to the district attorney. They didn't lose her: five years, for false bookkeeping. Hers, the only true books in the whole business.`,
       `Part of the truth is like half a bridge. It's handsome, and you can stand on it. You just can't get across.`,
       `The file's in the bottom drawer. I haven't locked it.`
     ], c: []
@@ -446,8 +448,7 @@ export default {
       `At the Bellevue morgue Fitz will put down his sandwich. He'll read the tag twice.`,
       `fitz> {first} {last}. And I was just getting to know the face.`,
       `Then, since there's nobody else to do it, he'll draw up the sheet and tuck me in the way it ought to be done.`,
-      `#!second# The twelfth ship will sail on time.`,
-      `#second# Monday at ten, at Foley Square, they'll admit five letters. There won't be anybody left to say they aren't his.`
+      `The twelfth ship will sail on time.`
     ], c: []
   }
 }

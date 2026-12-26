@@ -300,7 +300,7 @@ export default {
     ],
     c: [
       `Hit first. The second punch is hardly ever mine.`,
-      `"Before you order flowers, ask Thorne what one more drowned man costs this week."`,
+      [`#f.fear# "Before you order flowers, ask Thorne what one more drowned man costs this week."`, `"Before you order flowers, ask the man who pays you what one more drowned man costs this week."`],
       `Backward, into the water. It's cold, but it hasn't got hooks.`
     ]
   },
@@ -317,8 +317,10 @@ export default {
   p1_talk: {
     t: `A name with weight`,
     b: [
-      `The name did the job. I had no idea why, but the hooks came down a couple of inches, and that's a long way when they start level with your teeth.`,
+      `#f.fear# The name did the job. I had no idea why, but the hooks came down a couple of inches, and that's a long way when they start level with your teeth.`,
+      `#!f.fear# It was a shot in the dark. I didn't know who paid him, or if anybody did. But the hooks came down a couple of inches, and that's a long way when they start level with your teeth.`,
       `dutch> How do you know about Thorne?`,
+      `#!f.fear# Until that second I didn't. Now I had a name.`,
       `me> Same way he knows about me. Want to call him up together? He loves to be woken.`,
       `Dutch was thinking. You could tell he didn't do it often and that it hurt.`,
       `dutch> Beat it. And tell the lawyer drownings are extra. They ain't included.`,

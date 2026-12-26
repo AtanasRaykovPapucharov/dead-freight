@@ -34,7 +34,9 @@ export default {
     b: [
       `The warehouse was by the Gowanus Canal, where the city keeps the things it doesn't want to discuss. They tied me to a chair under a bare bulb. The bulb was swinging. Maybe it wanted to go home too.`,
       `#f.met_dutch# dutch> I remember you. I got a memory for faces.`,
-      `dutch> I gave you fog, I gave you water, I gave you a chance to beat it. And what do you do? Go knocking on the doors of decent people.`,
+      `#!f.met_dutch# The man in front of me was as wide as a garage door and wore a white silk scarf. Dutch Kessler, the lord of the pier. It was the first time we'd met, and neither of us cared for it.`,
+      `#f.met_dutch# dutch> I gave you fog, I gave you water, I gave you a chance to beat it. And what do you do? Go knocking on the doors of decent people.`,
+      `#!f.met_dutch# dutch> Since Monday all I hear is your name. You been knocking on the doors of decent people.`,
       `me> Which one was the decent one?`,
       `He hit me with the back of his hand. His ring left something like a signature.`,
       `dutch> They want you uptown, on Park Avenue. But nobody said in what condition.`,
@@ -159,6 +161,7 @@ export default {
     t: `Ten past one`,
     b: [
       `The telephone was ringing before I got the door unlocked. A telephone that rings at ten past one in the morning is never a wrong number.`,
+      `#f.ruby & !f.ruby_safe & !f.met_dutch & !s.a3_warehouse# The voice was gravel in a bucket. Dutch Kessler, the man who ran the docks. I'd only heard bad things about him, and those in a whisper.`,
       `#f.ruby & !f.ruby_safe# dutch> {last}? There's a little bird here wants to sing for you.`,
       `#f.ruby & !f.ruby_safe# ruby> Don't come. You hear me? Don't co…`,
       `#f.ruby & !f.ruby_safe# dutch> Brooklyn Bridge, the footwalk, two o'clock. You bring the notebook. You're late, we teach her to swim.`,
@@ -184,6 +187,7 @@ export default {
       `dutch> The notebook, {last}. Then she walks to you. Just like a wedding.`,
       `ruby> Don't give it to him. Tommy died for it.`,
       `dutch> That's just it, sweetheart. Let's not make it a habit.`,
+      `#f.ally# On the way over I'd gotten Brannigan out of bed. All he said was, "When it's time, take off your hat."`,
       `The wind was playing something in the cables. She could probably have sung it better.`
     ],
     c: [

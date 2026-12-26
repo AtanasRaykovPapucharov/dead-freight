@@ -15,7 +15,10 @@
     </div>
 
     <footer>
-      <q-btn flat no-caps class="small" to="/endings">{{ t('title.endings') }} {{ library.endings.length }}/{{ TOTAL }}</q-btn>
+      <div>
+        <q-btn flat no-caps class="small" to="/endings">{{ t('title.endings') }} {{ library.endings.length }}/{{ TOTAL }}</q-btn>
+        <q-btn flat class="small" to="/paper" :icon="symOutlinedNewspaper" :label="$q.screen.gt.xs ? t('nav.paper') : undefined" no-caps :aria-label="t('paper.title')" />
+      </div>
       <div>
         <q-btn flat no-caps class="small" :label="settings.locale === 'bg' ? 'English' : 'Български'" @click="settings.changeLocale(settings.locale === 'bg' ? 'en' : 'bg')" />
         <q-btn flat class="small" :icon="settings.dark ? symOutlinedLightMode : symOutlinedDarkMode" :aria-label="t(settings.dark ? 'settings.light' : 'settings.dark')" @click="settings.setDark(!settings.dark)" />
@@ -40,7 +43,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { symOutlinedDarkMode, symOutlinedDownload, symOutlinedLightMode, symOutlinedSettings, symOutlinedVolumeOff, symOutlinedVolumeUp } from '@quasar/extras/material-symbols-outlined'
+import { symOutlinedDarkMode, symOutlinedDownload, symOutlinedLightMode, symOutlinedNewspaper, symOutlinedSettings, symOutlinedVolumeOff, symOutlinedVolumeUp } from '@quasar/extras/material-symbols-outlined'
 import CoverArt from '@/components/CoverArt.vue'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import { useInstall } from '@/composables/useInstall'

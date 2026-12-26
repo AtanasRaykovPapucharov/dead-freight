@@ -10,6 +10,7 @@
       <div ref="pane" class="pane" :class="{ scroll: side !== 'map' }" :tabindex="side === 'map' || narrow ? null : 0" role="region" :aria-label="t(`nav.${side}`)">
         <MapPanel v-if="side === 'map'" @pick="pick" />
         <NotesPanel v-else-if="side === 'notes'" />
+        <PaperPanel v-else-if="side === 'paper'" />
         <HeroPanel v-else />
       </div>
     </aside>
@@ -47,13 +48,14 @@ import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  symOutlinedCasino, symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedMap, symOutlinedMenuBook, symOutlinedPayments, symOutlinedPerson, symOutlinedSettings
+  symOutlinedCasino, symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedMap, symOutlinedMenuBook, symOutlinedNewspaper, symOutlinedPayments, symOutlinedPerson, symOutlinedSettings
 } from '@quasar/extras/material-symbols-outlined'
 import CityMap from '@/components/CityMap.vue'
 import DiceDialog from '@/components/DiceDialog.vue'
 import HeroPanel from '@/components/HeroPanel.vue'
 import MapPanel from '@/components/MapPanel.vue'
 import NotesPanel from '@/components/NotesPanel.vue'
+import PaperPanel from '@/components/PaperPanel.vue'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import StoryView from '@/components/StoryView.vue'
 import { useFormat } from '@/composables/useFormat'
@@ -61,7 +63,7 @@ import { useStory } from '@/composables/useStory'
 import { useGameStore } from '@/stores/game'
 
 const ALL = [
-  { id: 'story', icon: symOutlinedMenuBook }, { id: 'map', icon: symOutlinedMap }, { id: 'notes', icon: symOutlinedFingerprint }, { id: 'hero', icon: symOutlinedPerson }
+  { id: 'story', icon: symOutlinedMenuBook }, { id: 'map', icon: symOutlinedMap }, { id: 'notes', icon: symOutlinedFingerprint }, { id: 'paper', icon: symOutlinedNewspaper }, { id: 'hero', icon: symOutlinedPerson }
 ]
 const SIDE = ALL.slice(1)
 

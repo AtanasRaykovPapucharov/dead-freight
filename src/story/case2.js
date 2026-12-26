@@ -47,7 +47,7 @@ export default {
 
   khub2: { loc: home, mood: 'fog', hub: { slots: [['sun', '09:00'], ['sun', '13:30'], ['sun', '17:00']], next: 'k_call' }, choices: [
     go('k_loft', { lead: 'loft' }),
-    go('k_ellis', { lead: 'ellis', if: 'c.ink | c.horn | f.mina | f.ellis' }),
+    go('k_ellis', { lead: 'ellis', if: 'c.ink | c.horn | c.visitors | f.mina | f.ellis' }),
     go('k_brannigan', { lead: 'police' }),
     go('k_hattie', { lead: 'courier' })
   ] },

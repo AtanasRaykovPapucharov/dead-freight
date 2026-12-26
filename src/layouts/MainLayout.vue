@@ -1,6 +1,6 @@
 <template>
   <q-layout view="hHh lpR fFf">
-    <WeatherLayer :mood="mood" :skyline="['hero', 'endings', 'paths'].includes(route.name)" />
+    <WeatherLayer :mood="mood" :skyline="['hero', 'endings', 'paths', 'paper'].includes(route.name)" />
     <q-page-container>
       <router-view />
     </q-page-container>

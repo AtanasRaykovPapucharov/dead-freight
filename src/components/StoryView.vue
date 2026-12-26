@@ -31,6 +31,7 @@
       <p>{{ endingNo ? `${t('play.ending')} ${endingNo} / ${endings.length}. ` : '' }}{{ t('play.caseAt', { level: tm('notes.levels')[game.caseLevel] }) }}.</p>
       <q-btn v-if="secondCase" unelevated no-caps class="main-btn" :label="`${t('title.second')}: ${t('endings.case2')}`" @click="game.startSecondCase()" />
       <q-btn :unelevated="!secondCase" :flat="secondCase" no-caps :class="secondCase ? 'quiet-btn' : 'main-btn'" :label="t('paths.see')" to="/paths" />
+      <q-btn flat no-caps class="quiet-btn" :label="t('paper.open')" to="/paper" />
       <q-btn flat no-caps class="quiet-btn" :label="t('play.retry')" @click="game.retry()" />
       <q-btn flat no-caps class="quiet-btn" :label="t('play.again')" to="/hero" />
       <q-btn flat no-caps class="quiet-btn" :label="t('endings.title')" to="/endings" />
@@ -56,7 +57,7 @@ import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import {
-  symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedRecordVoiceOver, symOutlinedStar, symOutlinedStop, symOutlinedVpnKey, symOutlinedCasino
+  symOutlinedFavorite, symOutlinedFingerprint, symOutlinedLocalFireDepartment, symOutlinedNewspaper, symOutlinedPayments, symOutlinedPerson, symOutlinedPersonOff, symOutlinedRecordVoiceOver, symOutlinedStar, symOutlinedStop, symOutlinedVpnKey, symOutlinedCasino
 } from '@quasar/extras/material-symbols-outlined'
 import PortraitBust from './PortraitBust.vue'
 import { useFormat } from '@/composables/useFormat'
@@ -110,6 +111,7 @@ const changes = computed(() => game.s.changes.map((c) => {
     case 'heat': return { icon: symOutlinedLocalFireDepartment, tone: c.n > 0 ? 'bad' : 'good', text: t('change.heat', { n: signed(c.n) }) }
     case 'point': return { icon: symOutlinedStar, tone: 'mark', text: t('change.point') }
     case 'trust': return { icon: c.n > 0 ? symOutlinedPerson : symOutlinedPersonOff, tone: c.n > 0 ? 'good' : 'bad', text: t(c.n > 0 ? 'change.up' : 'change.down', { name: t(`person.${c.id}`) }) }
+    case 'paper': return { icon: symOutlinedNewspaper, tone: 'mark', text: t('paper.fresh') }
     default: return null
   }
 }).filter(Boolean))

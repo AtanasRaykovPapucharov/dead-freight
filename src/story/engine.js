@@ -36,7 +36,7 @@ export function carryOver (s) {
 export const proof = (s) =>
   s.clues.reduce((sum, id) => sum + (CLUES[id] || 0), 0) + s.deductions.length
 
-/** Condition language: tokens joined with &, alternatives with |. pi, rep, second (the second case), c.clue, d.deduction, i.item, f.flag, s.scene (visited), v.N (leads done), money>=N, t.ruby>=1, w.flag (from the first case) ... */
+/** Condition language: tokens joined with &, alternatives with |. pi, rep, c.clue, d.deduction, i.item, f.flag, s.scene (visited), v.N (leads done), money>=N, t.ruby>=1, w.flag (from the first case) ... */
 export function test (s, cond) {
   if (!cond) return true
   if (cond.includes('|')) return cond.split('|').some((part) => test(s, part))
@@ -52,7 +52,6 @@ export function test (s, cond) {
       if (typeof val !== 'number') throw new Error(`Unknown value in condition: ${tok}`)
       ok = op === '>=' ? val >= +num : op === '<=' ? val <= +num : op === '<' ? val < +num : val > +num
     } else if (tok === 'pi' || tok === 'rep') ok = s.trade === tok
-    else if (tok === 'second') ok = s.case === 2
     else {
       const [kind, id] = tok.split('.')
       if (kind === 'c') ok = s.clues.includes(id)

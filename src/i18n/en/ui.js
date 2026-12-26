@@ -39,7 +39,7 @@ export default {
     hpText: 'At zero they find you in the river.', luckText: 'One luck buys another roll.', moneyText: 'Bribes, copies, tickets.',
     heatText: 'How closely you are being watched. From 3 up, Charm and Street get harder.'
   },
-  nav: { story: 'Story', map: 'Map', notes: 'Notebook', hero: 'Hero', menu: 'Menu' },
+  nav: { story: 'Story', map: 'Map', notes: 'Notebook', paper: 'Paper', hero: 'Hero', menu: 'Menu' },
   day: { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' },
   act: { 1: 'Act one', 2: 'Act two', 3: 'Act three', 4: 'Act four' },
   play: {
@@ -85,6 +85,15 @@ export default {
     save: 'Save', load: 'Load', saved: 'Saved', loaded: 'Loaded', quit: 'Back to the cover'
   },
   voice: { read: 'Read it to me', stop: 'Stop reading', none: 'This device has no English voice. You can add one in its language and speech settings.' },
+  paper: {
+    name: 'New York Courier', title: 'The newspaper', open: 'Read the Courier', full: 'Open full page', fresh: 'A new issue of the Courier is on the stands.',
+    intro: 'Articles from the New York Courier that touch the case, by date of publication. What the hero thinks of them is in the margin.',
+    none: 'Articles from the paper will show up here once you start a game.', now: 'This game', album: 'Album', count: 'Clippings collected: {n} of {total}',
+    albumText: 'Clippings from all your games. What the paper prints depends on what you do.', missing: 'Missing', missingText: 'These ran in another version of the story.',
+    issue: 'No. {n}', price: '5 cents', late: 'Late edition', morning: 'Morning edition', page: 'Page {n}', margin: 'Note in the margin', dates: 'Dates of publication', city: 'New York',
+    by: 'By {name}', walt: 'Walt Pruitt', desk: 'From our city desk',
+    weather: { clear: 'Fair, light winds', rain: 'Rain, no change in sight', drizzle: 'Light rain', fog: 'Fog off the harbor', snow: 'Snow', cold: 'Clear and cold' }
+  },
   paths: {
     title: 'The paths', see: 'See the paths', none: 'Play at least one scene and your path will show up here.',
     intro: 'Every dot is a scene. Tap one to see which.', seen: `You've seen {n} of {total} scenes in this case.`, now: 'This time', before: 'Another time', never: 'Not yet',

@@ -155,7 +155,7 @@ export default {
       `me> I'm not pushing you.`,
       `lena> I know. That is why I am thinking.`,
       `She drew the pin out of her hair, turned it in her fingers, and put it back.`,
-      `lena> On Thursday evening Sandor gives a speech about gratitude. I am in the booth. Bring me proof, and a voice will come into that hall that has a person in it.`
+      `lena> On Thursday evening Consul Sandor gives a speech about gratitude. I am in the booth. Bring me proof, and a voice will come into that hall that has a person in it.`
     ],
     c: [`Leave her my number. Her handshake is as firm as a decision.`]
   },
@@ -269,7 +269,7 @@ export default {
     t: `The man who stayed under his umbrella`,
     b: [
       `I hit her with it square in the face without lifting a hand. She didn't look away.`,
-      `vivian> Kessler held him. Thorne stood off to one side and watched. He never came out from under his umbrella, can you imagine? He was concerned about getting wet.`,
+      `vivian> Dutch Kessler, from the docks, held him. Thorne stood off to one side and watched. He never came out from under his umbrella, can you imagine? He was concerned about getting wet.`,
       `me> How do you know?`,
       `vivian> He told me about it over dinner. Between the soup and the fish. He wanted me to be familiar with the menu.`,
       `She put down the glass. There was no lipstick on the rim. She'd bitten it off.`,
@@ -381,7 +381,9 @@ export default {
     t: `Centre Street`,
     b: [
       `Headquarters on Centre Street had a dome like an opera house and smelled like a locker room. On the third floor Brannigan sat behind a desk with nothing on it but a telephone, a picture of a little girl and a roll of peppermints.`,
-      `brannigan> You again. If you want to turn yourself in, the line's downstairs.`,
+      `#!s.m1_brannigan# Lieutenant Mike Brannigan was a big man with twenty-two years in Homicide, and he wore every one of them on his face.`,
+      `#s.m1_brannigan# brannigan> You again. If you want to turn yourself in, the line's downstairs.`,
+      `#!s.m1_brannigan# brannigan> {last}, isn't it? I hear you've been asking around. If you want to turn yourself in, the line's downstairs.`,
       `me> I want to talk about Tommy Reese.`,
       `brannigan> Who's Tommy Reese?`,
       `He said it without looking at me. There was a sheet of paper with a seal on it under his elbow, and he covered it with his hand, the way a kid hides a bad report card.`
@@ -521,7 +523,7 @@ export default {
   g2_saved: {
     t: `The horse with the chipped ear`,
     b: [
-      `The second set led behind the band organ. One of Dutch's boys was standing there with a hook in his hand and the patience of a man who's paid by the day.`,
+      `The second set led behind the band organ. One of the boys who worked for Dutch Kessler, the lord of the pier, was standing there with a hook in his hand and the patience of a man who's paid by the day.`,
       `I pulled the lever. The carousel woke up shrieking, two hundred bulbs came on, and twenty-four horses galloped into December. One of them caught him on the temple, graceful and precise.`,
       `When the music stopped he was asleep, and Gus Pappas was coming out from behind the ticket booth with a saucepan raised like a sword.`,
       `gus> That was Sugar. She always had a temper.`
@@ -533,7 +535,7 @@ export default {
     b: [
       `We were sitting in one of those swans for two, and he was talking to his hands.`,
       `#f.gus_owes# gus> You started the music for me. First time since September. So I'll tell you.`,
-      `gus> It was Saturday, after midnight. Tommy went down in the hold with a flashlight. Dutch was waiting for him. Tommy didn't yell. All he said was, "I only count them, Mr. Kessler."`,
+      `gus> It was Saturday, after midnight. Tommy went down in the hold with a flashlight. Dutch Kessler was waiting for him. Tommy didn't yell. All he said was, "I only count them, Mr. Kessler."`,
       `gus> Then Dutch hit him, once. With the hook, the blunt end. And the other one's standing there. The lawyer. With an umbrella, in the hold, you understand, inside! He says, "Mind my shoes."`,
       `Somewhere overhead the wind was rocking the cars on the wheel, and they creaked one after another, like someone turning pages.`,
       `me> Will you say that in court?`,
