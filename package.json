@@ -18,6 +18,8 @@
     "@fontsource-variable/sofia-sans-semi-condensed": "^6.0.0",
     "@fontsource-variable/vollkorn": "^6.0.0",
     "@quasar/extras": "^2.1.0",
+    "@vercel/functions": "^4.0.8",
+    "jose": "^6.3.1",
     "pinia": "^4.1.1",
     "quasar": "^2.37.0",
     "three": "^0.188.0",

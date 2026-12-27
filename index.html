@@ -9,6 +9,39 @@
     <meta name="theme-color" content="#0e222c">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+      <!-- Game Book Hub: официалният адрес е https://gamebookhub.com/deadfreight/ -->
+    <link rel="canonical" href="https://gamebookhub.com/deadfreight/" />
+    <meta property="og:url" content="https://gamebookhub.com/deadfreight/" />
+    <meta property="og:image" content="https://gamebookhub.com/og/dead-freight.jpg" />
+    <script>
+      // служебният адрес (*.vercel.app): махаме стария service worker и презареждаме веднъж – тогава заявката
+      // стига до сървъра и пазачът (middleware.js) пренасочва към адреса в хъба
+      ;(function () {
+        if (!/\.vercel\.app$/.test(location.hostname) || !('serviceWorker' in navigator)) return
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          if (!regs.length) return
+          Promise.all(regs.map(function (r) { return r.unregister() })).then(function () {
+            try {
+              if (sessionStorage.getItem('gbh.swgone')) return
+              sessionStorage.setItem('gbh.swgone', '1')
+            } catch (e) {}
+            location.reload()
+          })
+        })
+      })()
+    </script>
+    <script>
+      // пазачът (middleware.js) слага ?gbh_c=1 при пренасочване от служебния адрес – махаме го от адреса
+      ;(function () {
+        try {
+          var u = new URL(location.href)
+          if (u.searchParams.has('gbh_c')) {
+            u.searchParams.delete('gbh_c')
+            history.replaceState(history.state, '', u.pathname + u.search + u.hash)
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <!-- quasar:entry-point -->

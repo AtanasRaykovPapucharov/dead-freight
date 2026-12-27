@@ -3,7 +3,7 @@ import { defineConfig } from '#q-app'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 
 export default defineConfig(() => ({
-  boot: ['i18n'],
+  boot: ['gbh', 'i18n'],
   css: ['app.scss'],
   extras: [], // icons are imported one by one as SVG, fonts come from @fontsource
 

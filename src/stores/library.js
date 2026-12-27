@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { reportEnding } from '../hub.js'
 
 /** What outlives a single game: endings found and the hero's manual saves. */
 export const useLibraryStore = defineStore('library', {
@@ -13,7 +14,10 @@ export const useLibraryStore = defineStore('library', {
   }),
   actions: {
     foundEnding (id) {
-      if (!this.endings.includes(id)) this.endings.push(id)
+      if (!this.endings.includes(id)) {
+        this.endings.push(id)
+        reportEnding(id) // Game Book Hub: откритият финал в профила
+      }
     },
     remember (s) {
       for (const id of Object.keys(s.visits)) this.seen[id] = 1

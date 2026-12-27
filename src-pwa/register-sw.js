@@ -1,6 +1,7 @@
 // Offline play. A new version waits in the background until the player agrees to reload,
 // so a game in progress never loses the files it was started with.
-if ('serviceWorker' in navigator) {
+// Game Book Hub: на служебния адрес (*.vercel.app) без service worker – иначе пазачът не може да пренасочи към хъба
+if ('serviceWorker' in navigator && !/\.vercel\.app$/.test(location.hostname)) {
   const sw = navigator.serviceWorker
   let mine = !!sw.controller // false on the very first visit, when there is nothing to update yet
   let told = false
