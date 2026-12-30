@@ -1,6 +1,6 @@
 <template>
   <q-layout view="hHh lpR fFf">
-    <HubBack float right />
+    <gbh-hub-link floating corner="tr"></gbh-hub-link>
     <WeatherLayer :mood="mood" :skyline="['hero', 'endings', 'paths', 'paper'].includes(route.name)" />
     <q-page-container>
       <router-view />
@@ -9,7 +9,6 @@
 </template>
 
 <script setup>
-import HubBack from '../components/HubBack.vue'
 import { computed, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'

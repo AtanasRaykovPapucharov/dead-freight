@@ -8,6 +8,10 @@ export default defineConfig(() => ({
   extras: [], // icons are imported one by one as SVG, fonts come from @fontsource
 
   build: {
+    // <gbh-hub-link> е custom element от gamebookhub.com/embed/hub-link.js
+    viteVuePluginOptions: {
+      template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('gbh-') } }
+    },
     vueRouterMode: 'hash',
     publicPath: './', // the built game runs from any folder or static host
 
